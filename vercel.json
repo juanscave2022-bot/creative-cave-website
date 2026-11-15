@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/bear.html", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/bear.html",
