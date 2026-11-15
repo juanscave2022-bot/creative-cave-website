@@ -283,7 +283,7 @@ Live: https://creativecave.io (deployed with the Vercel CLI from this folder: `v
 - Meta description mentions all four cities and the Nov 25 launch
 - Canonical: https://www.creativecave.io/
 - Share image: `og-image.png` (1200 x 630). Edit `tools/og/og.html`, then rebuild from the repo root:
-  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=4000 --screenshot=og-image.png "file://$PWD/tools/og/og.html"`
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=4000 --screenshot=og-image-2026-11.png "file://$PWD/tools/og/og.html"`
 - Structured data (JSON-LD in the page head): Organization (with founding year 2022, the four cities, Instagram and LinkedIn), WebSite and FAQPage. Update the FAQPage block whenever FAQ copy changes.
 - `robots.txt` allows everything and points to `sitemap.xml`. Update `<lastmod>` in the sitemap when the page changes a lot.
 - `vercel.json` marks the old `bear.html` as noindex and caches images for a week.
