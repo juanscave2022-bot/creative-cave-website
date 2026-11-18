@@ -2,9 +2,16 @@
   "redirects": [
     { "source": "/bear.html", "destination": "/", "permanent": true }
   ],
+  "rewrites": [
+    { "source": "/thanks", "destination": "/thanks.html" }
+  ],
   "headers": [
     {
       "source": "/bear.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/thanks(.html)?",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {

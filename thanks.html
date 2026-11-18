@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Thank you | Creative Cave</title>
+<!-- Where the HoneyBook "Get a founder seat" form lands after a submit. Not for search. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#DBF2FC">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Palette: Seal Blue #DBF2FC, Navy Blue #072D59, Coral Red #FD614B */
+  --seal:#DBF2FC;--navy:#072D59;--coral:#FD614B;--coral-hi:#ff7f6c;
+  --dim:rgba(7,45,89,.74);
+  --ff:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter','Segoe UI',Roboto,sans-serif;
+  --ff-script:'Yellowtail','Brush Script MT',cursive;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--seal);-webkit-font-smoothing:antialiased}
+body{
+  min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(2.5rem + env(safe-area-inset-top)) 1.25rem calc(2.5rem + env(safe-area-inset-bottom));
+  font-family:var(--ff);font-size:1rem;line-height:1.5;color:var(--navy);
+  background:
+    radial-gradient(ellipse 45% 40% at 92% 12%,rgba(253,97,75,.22),transparent 70%),
+    radial-gradient(ellipse 50% 45% at 8% 8%,rgba(255,255,255,.7),transparent 70%),
+    var(--seal);
+}
+a{color:inherit}
+.logo{
+  width:170px;aspect-ratio:668/158;background:var(--navy);margin-bottom:2.25rem;
+  -webkit-mask:url(cc-logo.png) center/contain no-repeat;mask:url(cc-logo.png) center/contain no-repeat;
+}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:-.025em;line-height:1.08;margin-bottom:1rem}
+p{max-width:30rem;font-size:1.0625rem;color:var(--dim)}
+p + p{margin-top:.85rem}
+.cta{
+  display:inline-flex;align-items:center;height:44px;padding:0 1.35rem;margin-top:1.75rem;
+  border-radius:999px;background:var(--coral);color:var(--navy);font-weight:700;letter-spacing:-.01em;text-decoration:none;
+  box-shadow:0 6px 16px -8px rgba(253,97,75,.9);transition:background .2s ease,transform .1s ease-out;
+}
+.cta:hover{background:var(--coral-hi)}
+.cta:active{transform:scale(.98)}
+.cta:focus-visible,.back:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.sign{font-family:var(--ff-script);font-size:1.6rem;line-height:1;color:var(--dim);margin-top:2.25rem}
+.back{margin-top:1.5rem;font-size:.875rem;font-weight:500;color:var(--dim);text-underline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<a href="/" aria-label="Creative Cave home"><div class="logo" role="img" aria-label="Creative Cave"></div></a>
+<main>
+  <h1>Got it. Thank you.</h1>
+  <p>Juan will reach out to you personally to talk about your business and the show you could make.</p>
+  <p>No pitch deck, no pressure. Just a real conversation.</p>
+  <a class="cta" href="https://www.instagram.com/creativecave.io/" target="_blank" rel="noopener noreferrer">See what we make</a>
+  <p class="sign">see you in the cave</p>
+</main>
+<a class="back" href="/">Back to creativecave.io</a>
+</body>
+</html>
