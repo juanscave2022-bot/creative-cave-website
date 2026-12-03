@@ -318,11 +318,11 @@ h2 em{font-style:normal;color:rgba(7,45,89,.45)}
 .belief__art video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:16px 0 0 0;box-shadow:var(--shadow-lg)}
 .belief .tags li{background:rgba(255,255,255,.8)}
 
-.foot__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 40px;flex:1;max-width:620px}
+.foot__cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 24px}
 .foot__col h4{margin:0 0 10px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .foot__col a{display:block;padding:4px 0;font-size:14px;color:var(--dim);text-decoration:none}
 .foot__col a:hover{color:var(--navy)}
-.foot__mini{display:flex;gap:2px;margin-left:auto}
+.foot__mini{display:flex;gap:2px}
 .foot__mini a{padding:6px 10px;border-radius:8px;color:var(--dim);text-decoration:none;white-space:nowrap}
 .foot__mini a:hover{background:rgba(7,45,89,.06);color:var(--navy)}
 
@@ -368,13 +368,14 @@ h2 em{font-style:normal;color:rgba(7,45,89,.45)}
 
 /* FOOTER */
 footer{margin-top:96px;padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.foot{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:flex-start;justify-content:space-between}
+.foot{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:32px 56px;align-items:start}
 .foot__brand img{height:24px;width:auto}
 .foot__brand p{margin-top:14px;max-width:22em;font-size:14px;line-height:1.6;color:var(--dim)}
 .foot__links{display:flex;gap:6px;flex-wrap:wrap}
 .foot__links a{padding:7px 11px;border-radius:8px;font-size:14px;color:var(--dim);text-decoration:none}
 .foot__links a:hover{background:rgba(7,45,89,.06);color:var(--navy)}
-.foot__base{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-top:36px;font-size:13px;color:var(--mute)}
+.foot__base{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.foot__note{margin-left:auto}
 .foot__socials{display:flex;gap:6px;list-style:none;margin:0;padding:0}
 .foot__socials a{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:var(--dim)}
 .foot__socials a:hover{background:rgba(7,45,89,.06);color:var(--navy)}
@@ -441,18 +442,16 @@ footer{margin-top:96px;padding:40px 0 calc(40px + env(safe-area-inset-bottom));b
   .frame{padding:22px 0 0 22px}
   .after ul,.checks--2,.how__steps{grid-template-columns:1fr}
   footer{margin-top:72px;padding-top:36px}
-  .foot{flex-direction:column;gap:32px}
-  .foot__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;max-width:none;width:100%;flex:none}
-  .foot__col:last-child{grid-column:1/-1;columns:2;column-gap:24px}       /* third group runs full width, in two columns */
-  .foot__col:last-child h4{column-span:all}
+  .foot{grid-template-columns:minmax(0,1fr);gap:28px}
+  .foot__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
   .foot__col h4{margin-bottom:8px}
-  .foot__col a{padding:7px 0;font-size:15px;break-inside:avoid}
-  .foot__base{flex-direction:column;align-items:flex-start;gap:14px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
-  .foot__mini{order:1;margin-left:-10px}
+  .foot__col a{padding:6px 0;font-size:15px}
+  .foot__base{flex-direction:column;align-items:flex-start;gap:8px}
+  .foot__mini{margin-left:-10px}
   .foot__mini a{font-size:15px;padding:8px 10px}
   .foot__socials{order:2;margin-left:-8px}
   .foot__socials a{width:40px;height:40px}
-  .foot__note{order:3}
+  .foot__note{margin-left:0}
   .hero__bg img,.hero__bg video{object-position:8% 0}
 }
 @media (max-width:380px){
@@ -596,7 +595,12 @@ html.is-locked{overflow:hidden}
 .worklogo{max-height:64px;width:auto}
 
 /* ---- footer: the extra columns ---- */
-.foot__more{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 32px;margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
+.foot__bar{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;margin-top:40px;padding:10px 16px;border-radius:var(--r-lg);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.foot__group{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+.foot__group b{margin-right:8px;font-size:14px;font-weight:500;color:var(--navy)}
+.foot__group a{padding:8px 10px;border-radius:8px;font-size:14px;color:var(--dim);text-decoration:none}
+.foot__group a:hover{background:rgba(7,45,89,.06);color:var(--navy)}
+@media (max-width:1100px){.foot{grid-template-columns:minmax(0,1fr)}.foot__cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 @media (min-width:901px){
   .lanes--2{grid-template-columns:repeat(2,1fr)}
@@ -610,7 +614,12 @@ html.is-locked{overflow:hidden}
   .hero--page{padding-bottom:56px}
 }
 @media (max-width:720px){
-  .foot__more{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;margin-top:32px;padding-top:28px}
+  .foot__cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot__bar{margin-top:28px;padding:12px 14px}
+  .foot__group{width:100%}
+  .foot__group b{width:100%;padding:4px 0}
+  .foot__group a{font-size:15px}
+  .foot__group a:first-of-type{margin-left:-10px}
 }
 @media (max-width:370px){
   .nav__cta{display:none}                      /* the sheet carries the founder seat button on the smallest phones */
@@ -630,5 +639,5 @@ html.is-locked{overflow:hidden}
 
 /* Footer column titles are h3 now (was h4, which skipped a heading level) and use the darker dim tint so they pass contrast. Same size and spacing. */
 .foot__col h3{margin:0 0 10px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-@media (max-width:720px){.foot__col h3{margin-bottom:8px}.foot__col:last-child h3{column-span:all}}
+@media (max-width:720px){.foot__col h3{margin-bottom:8px}}
 .acc__label,.mega__col header p{color:var(--dim)}
