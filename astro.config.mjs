@@ -6,7 +6,7 @@ export default defineConfig({
   site: 'https://www.creativecave.io',
   trailingSlash: 'always',
   publicDir: './static',
-  outDir: './public',
+  outDir: './dist',
   build: { format: 'directory', inlineStylesheets: 'always' },   // one less blocking request per page
   devToolbar: { enabled: false },
 });
