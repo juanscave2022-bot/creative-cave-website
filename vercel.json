@@ -15,7 +15,7 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
-      "source": "/(.*)\\.(png|svg|jpg|webp)",
+      "source": "/(.*)\\.(png|svg|jpg|webp|mp4)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
   ]
