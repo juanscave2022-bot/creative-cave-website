@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Page from '../../components/Page.astro';
+import { getEpisodes, episodeUrl } from '../../lib/content';
+import { PERSON_ID, ORG_ID } from '../../lib/schema';
+import { abs, isDraft } from '../../lib/site';
+export async function getStaticPaths() { return (await getEpisodes()).map((entry) => ({ params: { episode: entry.id }, props: { entry } })); }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = episodeUrl(entry.id);
+const date = d.date ? d.date.toISOString().slice(0, 10) : undefined;
+// Structured data only once the episode is real.
+const schema = d.draft || isDraft(d.summary) ? [] : [
+  { '@type': 'PodcastEpisode', '@id': abs(path) + '#episode', name: d.title, url: abs(path), description: d.summary, datePublished: date, episodeNumber: d.number, partOfSeries: { '@id': abs('/the-cave/') + '#show' }, author: { '@id': PERSON_ID }, publisher: { '@id': ORG_ID }, ...(d.audioUrl ? { associatedMedia: { '@type': 'MediaObject', contentUrl: d.audioUrl } } : {}) },
+  ...(d.videoUrl ? [{ '@type': 'VideoObject', '@id': abs(path) + '#video', name: d.title, description: d.summary, uploadDate: date, thumbnailUrl: d.thumbnail ? abs(d.thumbnail) : abs('/og-image-2026-11b.png'), contentUrl: d.videoUrl, duration: d.duration, publisher: { '@id': ORG_ID } }] : []),
+];
+---
+<Page path={path} title={`${d.title} | The Cave | Creative Cave`} description={d.summary} noindex={d.draft}
+  crumbs={[{ name: 'The Cave', url: '/the-cave/' }, { name: d.title, url: path }]}
+  eyebrow={d.number ? `The Cave, episode ${d.number}` : 'The Cave'} heading={d.title} headingEm={d.guest ? `with ${d.guest}.` : ''} lede={d.summary} faq={d.faq} schema={schema}>
+  <section class="sec sec--tight"><div class="wrap split split--top">
+    <div class="rv">
+      <span class="eyebrow">Summary</span>
+      <h2>What we talked about. <em>In short.</em></h2>
+      <p class="lede">{d.summary}</p>
+    </div>
+    <article class="lane lane--content rv">
+      <header><h3>Chapters</h3><p>Jump to the part you want.</p></header>
+      {d.chapters.length
+        ? <ol class="chapters" data-pop>{d.chapters.map((c) => <li><span class="chapters__t">{c.time}</span><b>{c.title}</b></li>)}</ol>
+        : <p class="mega__empty">No chapters yet.</p>}
+    </article>
+  </div></section>
+  <section class="sec" aria-label="Transcript"><div class="wrap"><div class="how rv prose prose--wide"><Content /></div></div></section>
+</Page>

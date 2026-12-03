@@ -1,0 +1,36 @@
+---
+import Arrow from './Arrow.astro';
+import MenuItem from './MenuItem.astro';
+import type { Menu } from '../lib/content';
+interface Props { menus: Menu[] }
+const { menus } = Astro.props;
+---
+<div class="sheet" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet__bar">
+    <a class="nav__brand" href="/" aria-label="Creative Cave home"><img src="/cc-logo.png" alt="Creative Cave" width="668" height="158"></a>
+    <button class="nav__menu sheet__close" type="button" id="menuClose" aria-label="Close menu">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+    </button>
+  </div>
+  <div class="sheet__body">
+    {menus.map((m) => (
+      <div class="acc">
+        <h2 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls={`m-${m.id}`}>{m.label}<span class="faq__icon" aria-hidden="true"></span></button></h2>
+        <div class="acc__panel" id={`m-${m.id}`} role="region" aria-label={m.label} hidden>
+          {m.columns.map((c) => (
+            <div class:list={['acc__group', `mega__col--${c.tone}`]}>
+              {m.columns.length > 1 && <p class="acc__label">{c.title}</p>}
+              {c.items.length
+                ? <ul class="mega__list">{c.items.map((item) => <MenuItem item={item} />)}</ul>
+                : <p class="mega__empty">{c.empty}</p>}
+            </div>
+          ))}
+          {m.foot.length > 0 && <div class="acc__group mega__col--white"><ul class="mega__list">{m.foot.map((item) => <MenuItem item={item} />)}</ul></div>}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="sheet__foot">
+    <a class="btn btn--navy" href="#seat" data-founder-link aria-haspopup="dialog" aria-controls="seatDialog">Get a founder seat <Arrow /></a>
+  </div>
+</div>

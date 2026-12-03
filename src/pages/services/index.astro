@@ -1,0 +1,18 @@
+---
+import Page from '../../components/Page.astro';
+import RowList from '../../components/RowList.astro';
+import { getLane, getMenus, LANES } from '../../lib/content';
+const menu = (await getMenus()).find((m) => m.id === 'services')!;
+---
+<Page path="/services/" title="Services | Creative Cave" description="Everything Creative Cave does for Orlando businesses: content, brand and systems, from one studio."
+  crumbs={[{ name: 'Services', url: '/services/' }]} eyebrow="Services" heading="Content, brand, growth." headingEm="One studio runs all of it."
+  lede="Most practices piece together a videographer, a designer, a web person and an agency. We do it under one roof, so everything sounds like the same brand.">
+  <section class="sec sec--tight"><div class="wrap">
+    <div class="lanes">
+      {menu.columns.map((c) => <RowList title={c.title} line={c.line} tone={c.key as any} items={c.items} />)}
+    </div>
+    <div class="after rv"><p class="after__head"><b>Then we stay with you.</b> Long after launch day.</p>
+      <ul data-pop>{menu.foot.map((it) => <li><a class="rowlink" href={it.href}><svg class="ico"><use href={`#${it.icon}`}/></svg><div><b>{it.title}</b><span>{it.line}</span></div></a></li>)}</ul>
+    </div>
+  </div></section>
+</Page>

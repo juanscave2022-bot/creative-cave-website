@@ -1,0 +1,41 @@
+---
+import Socials from './Socials.astro';
+import { getLane, getIndustries, getAreas, serviceUrl, industryUrl, areaUrl, LANES, type LaneKey } from '../lib/content';
+import { INSTAGRAM, LINKEDIN } from '../lib/site';
+const lanes = await Promise.all((Object.keys(LANES) as LaneKey[]).map(async (k) => ({ title: LANES[k].title, items: await getLane(k) })));
+const ongoing = await getLane('ongoing');
+const industries = await getIndustries();
+const areas = await getAreas();
+---
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot__brand">
+        <img src="/cc-logo.png" alt="Creative Cave" width="668" height="158" loading="lazy">
+        <p>Video podcasts for Orlando business owners, made by hand.</p>
+      </div>
+      <nav class="foot__cols" aria-label="Services">
+        {lanes.map((lane, i) => (
+          <div class="foot__col"><h3>{lane.title}</h3>
+            {lane.items.map((s) => <a href={serviceUrl(s.id)}>{s.data.title}</a>)}
+            {i === lanes.length - 1 && ongoing.map((s) => <a href={serviceUrl(s.id)}>{s.data.title}</a>)}
+          </div>
+        ))}
+      </nav>
+    </div>
+    <nav class="foot__more" aria-label="Site">
+      <div class="foot__col"><h3>Work</h3><a href="/work/">All work</a><a href="/work/#behind-the-scenes">Behind the scenes</a><a href="/work/#trusted-by">Trusted by</a></div>
+      <div class="foot__col"><h3>Who we help</h3>{industries.map((i) => <a href={industryUrl(i.id)}>{i.data.title}</a>)}{areas.map((a) => <a href={areaUrl(a.id)}>{a.data.title}</a>)}</div>
+      <div class="foot__col"><h3>The Cave</h3><a href="/the-cave/#episodes">Episodes</a><a href="/the-cave/#guests">Guests</a><a href="/the-cave/#about">About the show</a></div>
+      <div class="foot__col"><h3>Learn</h3><a href="/learn/">Guides</a><a href="/faq/">FAQ</a><a href="/glossary/">Glossary</a></div>
+      <div class="foot__col"><h3>Company</h3><a href="#seat" data-founder-link aria-haspopup="dialog" aria-controls="seatDialog">Get a founder seat</a><a href="/services/">Services</a><a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </nav>
+    <div class="foot__base">
+      <span class="foot__note">Made by hand in Orlando, FL. See you in the cave.</span>
+      <nav class="foot__mini" aria-label="More"><a href="/sitemap.xml">Sitemap</a><a href="/llms.txt">llms.txt</a></nav>
+      <ul class="foot__socials" aria-label="Social links">
+        <Socials />
+      </ul>
+    </div>
+  </div>
+</footer>

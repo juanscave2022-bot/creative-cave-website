@@ -1,0 +1,42 @@
+---
+import { getLane, serviceUrl, LANES, type LaneKey } from '../../lib/content';
+const lanes = await Promise.all((Object.keys(LANES) as LaneKey[]).map(async (k) => ({ key: k, ...LANES[k], items: await getLane(k) })));
+const ongoing = await getLane('ongoing');
+---
+<section class="sec" id="services" aria-labelledby="servicesTitle">
+  <div class="wrap">
+    <div class="sec__head sec__head--center rv">
+      <h2 id="servicesTitle">Content, brand, growth. <em>One studio runs all of it.</em></h2>
+      <p class="lede">Most practices piece together a videographer, a designer, a web person and an agency. We do it under one roof, so everything sounds like the same brand.</p>
+    </div>
+
+    <div class="lanes">
+      {lanes.map((lane) => (
+        <article class:list={['lane', `lane--${lane.key}`, 'rv']}>
+          <header><h3>{lane.title}</h3><p>{lane.line}</p></header>
+          <ul data-pop>
+            {lane.items.map((s) => (
+              <li><a class="rowlink" href={serviceUrl(s.id)}><svg class="ico"><use href={`#${s.data.icon}`}/></svg><div><b>{s.data.title}</b><span>{s.data.line}</span></div></a></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="result rv">
+      <svg class="ico ico--lg"><use href="#i-spark"/></svg>
+      <div><b>One brand, everywhere people meet you.</b><span>On the feed, in search, in the inbox and in your lobby.</span></div>
+    </div>
+
+    <div class="after rv">
+      <p class="after__head"><b>Then we stay with you.</b> Long after launch day.</p>
+      <ul data-pop>
+        {ongoing.map((s) => (
+          <li><a class="rowlink" href={serviceUrl(s.id)}><svg class="ico"><use href={`#${s.data.icon}`}/></svg><div><b>{s.data.title}</b><span>{s.data.line}</span></div></a></li>
+        ))}
+        <li><a class="rowlink" href="/services/"><svg class="ico"><use href="#i-grid"/></svg><div><b>All things digital marketing</b><span>One team to call for any of it</span></div></a></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b>Your approval</b><span>Nothing goes out until you say so</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>

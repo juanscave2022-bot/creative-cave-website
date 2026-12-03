@@ -1,0 +1,25 @@
+---
+import Page from '../../components/Page.astro';
+import Block from '../../components/Block.astro';
+import RowList from '../../components/RowList.astro';
+import { getEpisodes, episodeUrl } from '../../lib/content';
+import { DRAFT } from '../../lib/site';
+import { PERSON_ID, ORG_ID } from '../../lib/schema';
+import { abs } from '../../lib/site';
+const episodes = await getEpisodes();
+const items = episodes.map((e) => ({ title: e.data.title, line: e.data.summary, href: episodeUrl(e.id), icon: 'i-play' }));
+const series = { '@type': 'PodcastSeries', '@id': abs('/the-cave/') + '#show', name: 'The Cave', url: abs('/the-cave/'), description: 'Juan Mejia sits down with Orlando business owners who give real value to this city.', author: { '@id': PERSON_ID }, publisher: { '@id': ORG_ID } };
+---
+<Page path="/the-cave/" title="The Cave | A show from Creative Cave" description="The Cave is Creative Cave's own show. Juan Mejia sits down with Orlando business owners who give real value to this city."
+  crumbs={[{ name: 'The Cave', url: '/the-cave/' }]} eyebrow="The Cave" heading="The Cave," headingEm="our own show."
+  lede="Juan Mejia sits down with Orlando business owners who give real value to this city." schema={[series]}>
+  <Block id="about" tight eyebrow="About the show" heading="We make it" headingEm="because we believe in it.">
+    <p class="form-note">{DRAFT}</p>
+  </Block>
+  <section class="sec" id="episodes" aria-label="Episodes"><div class="wrap">
+    <div class="lanes lanes--1"><RowList title="Episodes" line="Every conversation, with a summary, chapters and a full transcript." tone="content" items={items} empty="No episodes published yet." /></div>
+  </div></section>
+  <Block id="guests" eyebrow="Guests" heading="Orlando business owners." headingEm="Guests are invited.">
+    <p class="form-note">{DRAFT}</p>
+  </Block>
+</Page>

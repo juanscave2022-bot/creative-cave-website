@@ -1,0 +1,7 @@
+---
+import Page from '../components/Page.astro';
+import faq from '../data/home-faq.json';
+---
+<Page path="/faq/" title="FAQ | Creative Cave" description="Answers to the questions Creative Cave hears most about video podcasts, founder seats, The Cave and how we work."
+  crumbs={[{ name: 'Learn', url: '/learn/' }, { name: 'FAQ', url: '/faq/' }]} eyebrow="Learn" heading="Frequently asked" headingEm="questions."
+  lede="The questions we hear most, answered plainly." faq={faq} />

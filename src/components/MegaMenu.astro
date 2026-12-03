@@ -1,0 +1,29 @@
+---
+import MenuItem from './MenuItem.astro';
+import type { Menu } from '../lib/content';
+interface Props { menus: Menu[] }
+const { menus } = Astro.props;
+---
+<div class="mega" id="mega">
+  {menus.map((m) => (
+    <div class:list={['mega__panel', `mega__panel--${m.size}`]} id={`menu-${m.id}`} role="group" aria-label={m.label} hidden>
+      <div class:list={['mega__grid', `mega__grid--${m.columns.length}`, m.feature && 'mega__grid--feat']}>
+        {m.columns.map((c) => (
+          <section class:list={['mega__col', `mega__col--${c.tone}`]}>
+            <header><h3>{c.title}</h3><p>{c.line}</p></header>
+            {c.items.length
+              ? <ul class="mega__list">{c.items.map((item) => <MenuItem item={item} />)}</ul>
+              : <p class="mega__empty">{c.empty}</p>}
+          </section>
+        ))}
+        {m.feature && (
+          <a class="mega__feat" href={m.feature.href}>
+            <span class="mega__feat-art"><img src={m.feature.image} alt={m.feature.alt} width="1280" height="720" loading="lazy" decoding="async"></span>
+            <span class="mega__feat-copy"><b>{m.feature.title}</b><span>{m.feature.line}</span></span>
+          </a>
+        )}
+      </div>
+      {m.foot.length > 0 && <ul class="mega__foot">{m.foot.map((item) => <MenuItem item={item} />)}</ul>}
+    </div>
+  ))}
+</div>

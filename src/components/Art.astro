@@ -1,0 +1,10 @@
+---
+// Page art in a sky frame: a looping clip when one exists, otherwise the still.
+interface Props { art: string; motion?: boolean; alt?: string; pos?: string }
+const { art, motion = false, alt = '', pos = '0% 0%' } = Astro.props;
+---
+<div class="frame rv" style={`--bg-pos:${pos}`}>
+  {motion
+    ? <video class="loop" muted loop playsinline preload="none" poster={`/media/${art}.jpg`} data-src={`/media/${art}.mp4`} width="1280" height="720" aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'}></video>
+    : <img src={`/media/${art}.jpg`} alt={alt} width="1280" height="720" loading="lazy" decoding="async">}
+</div>

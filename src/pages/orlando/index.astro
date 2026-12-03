@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import Page from '../../components/Page.astro';
+import RowList from '../../components/RowList.astro';
+import { getAreas, areaUrl } from '../../lib/content';
+import { DRAFT } from '../../lib/site';
+const areas = await getAreas();
+const entry = areas.find((a) => a.id === 'orlando')!;
+const { Content } = await render(entry);
+const items = areas.filter((a) => a.id !== 'orlando').map((a) => ({ title: a.data.title, line: a.data.line, href: areaUrl(a.id), icon: 'i-search' }));
+---
+<Page path="/orlando/" title="Orlando | Creative Cave" description={entry.data.description ?? 'Creative Cave is a video podcast and digital marketing studio based in Orlando, FL.'}
+  crumbs={[{ name: 'Orlando', url: '/orlando/' }]} eyebrow="By area" heading="Creative Cave" headingEm="in Orlando." lede={entry.data.lede ?? DRAFT} faq={entry.data.faq}>
+  <section class="sec sec--tight"><div class="wrap split split--top">
+    <div class="rv">
+      <span class="eyebrow">Orlando, FL</span>
+      <h2>Made by hand, <em>here in Orlando.</em></h2>
+      <div class="prose"><Content /></div>
+    </div>
+    <RowList title="Neighborhoods" line="Orlando and the areas around it." tone="brand" items={items} />
+  </div></section>
+</Page>

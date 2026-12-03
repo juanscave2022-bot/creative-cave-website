@@ -1,0 +1,15 @@
+---
+import { render } from 'astro:content';
+import Page from '../../components/Page.astro';
+import { getGuides, guideUrl } from '../../lib/content';
+export async function getStaticPaths() { return (await getGuides()).map((entry) => ({ params: { guide: entry.id }, props: { entry } })); }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = guideUrl(entry.id);
+---
+<Page path={path} title={`${d.title} | Learn | Creative Cave`} description={d.line} noindex={d.draft}
+  crumbs={[{ name: 'Learn', url: '/learn/' }, { name: d.title, url: path }]}
+  eyebrow="Guide" heading={d.title} headingEm="" lede={d.line} faq={d.faq}>
+  <section class="sec sec--tight"><div class="wrap"><div class="how rv prose prose--wide"><Content /></div></div></section>
+</Page>

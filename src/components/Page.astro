@@ -1,0 +1,56 @@
+---
+// One shell for every inner page: sky header with breadcrumbs, the page body, FAQ, related links, founder seat block.
+import Layout from '../layouts/Layout.astro';
+import Faq from './Faq.astro';
+import Cta from './Cta.astro';
+import { getServices, getIndustries, serviceUrl, industryUrl } from '../lib/content';
+import { DRAFT } from '../lib/site';
+import type { Crumb, Qa } from '../lib/schema';
+
+interface Props {
+  title: string; description: string; path: string; crumbs: Crumb[];
+  eyebrow: string; heading: string; headingEm: string; lede: string;
+  faq?: Qa[]; schema?: object[]; relatedServices?: string[]; relatedIndustries?: string[]; noindex?: boolean;
+}
+const { title, description, path, crumbs, eyebrow, heading, headingEm, lede, faq = [], schema = [], relatedServices, relatedIndustries, noindex } = Astro.props;
+const allCrumbs = [{ name: 'Home', url: '/' }, ...crumbs];
+const items = faq.length ? faq : [1, 2, 3].map((n) => ({ q: `DRAFT: question ${n} for Lola to write`, a: DRAFT }));
+const services = await getServices();
+const industries = await getIndustries();
+const svc = (relatedServices?.length ? services.filter((s) => relatedServices.includes(s.id)) : services.filter((s) => s.data.lane !== 'ongoing')).filter((s) => serviceUrl(s.id) !== path).slice(0, relatedServices?.length ? 99 : 6);
+const ind = (relatedIndustries?.length ? industries.filter((i) => relatedIndustries.includes(i.id)) : industries).filter((i) => industryUrl(i.id) !== path);
+---
+<Layout title={title} description={description} path={path} crumbs={allCrumbs} faq={faq} schema={schema} noindex={noindex}>
+  <header class="hero hero--page">
+    <div class="hero__bg" aria-hidden="true"><img src="/media/sky.jpg" srcset="/media/sky-900.jpg 900w, /media/sky-frame.jpg 1500w, /media/sky.jpg 2400w" sizes="100vw" alt="" width="2400" height="1357" fetchpriority="high" decoding="async"></div>
+    <div class="hero__in">
+      <div class="wrap">
+        <nav class="crumbs rv" aria-label="Breadcrumb">
+          <ol>{allCrumbs.map((c, i) => <li>{i < allCrumbs.length - 1 ? <a href={c.url}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol>
+        </nav>
+        <span class="chip rv"><span class="chip__dot"></span><b>{eyebrow}</b></span>
+        <h1 class="rv">{heading} <em>{headingEm}</em></h1>
+        <p class="hero__sub rv">{lede}</p>
+      </div>
+    </div>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <Faq items={items} />
+  <section class="sec" aria-labelledby="relatedTitle">
+    <div class="wrap split split--top">
+      <div class="rv">
+        <span class="eyebrow">Keep going</span>
+        <h2 id="relatedTitle">Related services. <em>And who they help.</em></h2>
+      </div>
+      <div class="rv related">
+        <p class="acc__label">Services</p>
+        <ul class="tags" data-pop>{svc.map((s) => <li><a href={serviceUrl(s.id)}>{s.data.title}</a></li>)}</ul>
+        <p class="acc__label">Who we help</p>
+        <ul class="tags" data-pop>{ind.map((i) => <li><a href={industryUrl(i.id)}>{i.data.title}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Layout>

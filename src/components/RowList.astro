@@ -1,0 +1,12 @@
+---
+// A lane-style column of links: grey panel, white list, icon square + bold title + one line.
+import type { Item } from '../lib/content';
+interface Props { title: string; line: string; tone?: 'content' | 'brand' | 'systems'; items: Item[]; empty?: string }
+const { title, line, tone = 'content', items, empty = 'More coming soon.' } = Astro.props;
+---
+<article class:list={['lane', `lane--${tone}`, 'rv']}>
+  <header><h3>{title}</h3><p>{line}</p></header>
+  {items.length
+    ? <ul data-pop>{items.map((it) => <li><a class="rowlink" href={it.href}><svg class="ico"><use href={`#${it.icon}`}/></svg><div><b>{it.title}</b>{it.line && <span>{it.line}</span>}</div></a></li>)}</ul>
+    : <p class="mega__empty">{empty}</p>}
+</article>

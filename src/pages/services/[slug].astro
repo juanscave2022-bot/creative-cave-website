@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Page from '../../components/Page.astro';
+import Art from '../../components/Art.astro';
+import { getServices, getAreas, serviceUrl, LANES } from '../../lib/content';
+import { serviceNode } from '../../lib/schema';
+import { DRAFT } from '../../lib/site';
+export async function getStaticPaths() { return (await getServices()).map((entry) => ({ params: { slug: entry.id }, props: { entry } })); }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = serviceUrl(entry.id);
+const lane = d.lane === 'ongoing' ? 'Ongoing' : LANES[d.lane as keyof typeof LANES].title;
+const areas = (await getAreas()).map((a) => a.data.title);
+const siblings = (await getServices()).filter((s) => s.data.lane === d.lane).map((s) => s.id);
+const description = d.description ?? `${d.title} from Creative Cave in Orlando, FL. ${d.line}.`;
+---
+<Page path={path} title={`${d.title} in Orlando | Creative Cave`} description={description}
+  crumbs={[{ name: 'Services', url: '/services/' }, { name: d.title, url: path }]}
+  eyebrow={lane} heading={`${d.title}.`} headingEm={`${d.line}.`} lede={d.lede ?? DRAFT}
+  faq={d.faq} relatedServices={d.related.length ? d.related : siblings} relatedIndustries={d.industries}
+  schema={[serviceNode(path, d.title, description, areas)]}>
+  <section class="sec sec--tight"><div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">{d.title}</span>
+      <h2>What it is. <em>And what you get.</em></h2>
+      <div class="prose"><Content /></div>
+    </div>
+    <Art art={d.art} motion={d.artMotion} />
+  </div></section>
+</Page>

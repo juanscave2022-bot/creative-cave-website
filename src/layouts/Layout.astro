@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import Icons from '../components/Icons.astro';
+import Nav from '../components/Nav.astro';
+import MobileMenu from '../components/MobileMenu.astro';
+import Footer from '../components/Footer.astro';
+import SeatDialog from '../components/SeatDialog.astro';
+import { getAreas, getMenus } from '../lib/content';
+import { SITE, NAME, OG_IMAGE, abs } from '../lib/site';
+import { siteGraph, breadcrumbNode, faqNode, type Crumb, type Qa } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogTitle?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  crumbs?: Crumb[];
+  faq?: Qa[];
+  schema?: object[];
+  home?: boolean;
+  noindex?: boolean;
+}
+const { title, description, path, ogTitle = title, ogImage = OG_IMAGE, ogImageAlt = 'Creative Cave. Every Orlando owner-operator has a story worth a show.', crumbs = [], faq = [], schema = [], home = false, noindex = false } = Astro.props;
+const canonical = abs(path);
+const areas = (await getAreas()).map((a) => a.data.title);
+const menus = await getMenus();
+const graph = [...siteGraph(areas), ...(crumbs.length ? [breadcrumbNode(path, crumbs)] : []), faqNode(path, faq), ...schema].filter(Boolean);
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'}>
+<meta name="author" content={NAME}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={NAME}>
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={SITE + ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={ogImageAlt}>
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={ogTitle}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={SITE + ogImage}>
+<script type="application/ld+json" set:html={jsonLd}></script>
+<meta name="theme-color" content="#CFEBF9">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="sitemap" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;600&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+<Icons />
+<Nav menus={menus} home={home} />
+<slot />
+<Footer />
+<MobileMenu menus={menus} />
+<SeatDialog />
+<script>import '../scripts/main.js';</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</body>
+</html>

@@ -1,0 +1,11 @@
+---
+import Page from '../components/Page.astro';
+import Block from '../components/Block.astro';
+import { DRAFT } from '../lib/site';
+---
+<Page path="/glossary/" title="Glossary | Creative Cave" description="Plain-English definitions for the words Creative Cave uses: video podcasts, content days, media days, lobby loops and more."
+  crumbs={[{ name: 'Learn', url: '/learn/' }, { name: 'Glossary', url: '/glossary/' }]} eyebrow="Learn" heading="The words we use," headingEm="in plain English." lede={DRAFT}>
+  <Block tight eyebrow="Glossary" heading="Terms." headingEm="One line each.">
+    <p class="form-note">{DRAFT}</p>
+  </Block>
+</Page>

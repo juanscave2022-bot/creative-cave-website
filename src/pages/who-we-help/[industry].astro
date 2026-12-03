@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import Page from '../../components/Page.astro';
+import Art from '../../components/Art.astro';
+import { getIndustries, industryUrl } from '../../lib/content';
+import { DRAFT } from '../../lib/site';
+export async function getStaticPaths() { return (await getIndustries()).map((entry) => ({ params: { industry: entry.id }, props: { entry } })); }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = industryUrl(entry.id);
+const lower = d.title.charAt(0).toLowerCase() + d.title.slice(1);
+---
+<Page path={path} title={`${d.title} | Who we help | Creative Cave`} description={d.description ?? `Video podcasts, content and marketing for ${lower} in Orlando, FL, from Creative Cave.`}
+  crumbs={[{ name: 'Who we help', url: '/who-we-help/' }, { name: d.title, url: path }]}
+  eyebrow="Who we help" heading="Creative Cave for" headingEm={`${lower}.`} lede={d.lede ?? DRAFT}
+  faq={d.faq} relatedServices={d.services}>
+  <section class="sec sec--tight"><div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">{d.title}</span>
+      <h2>How we work with you. <em>{d.line}.</em></h2>
+      <div class="prose"><Content /></div>
+    </div>
+    <Art art={d.art ?? 'loop-approve'} motion={Boolean(d.art)} pos="100% 0%" />
+  </div></section>
+</Page>

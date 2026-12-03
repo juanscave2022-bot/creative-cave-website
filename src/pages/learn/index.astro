@@ -1,0 +1,18 @@
+---
+import Page from '../../components/Page.astro';
+import RowList from '../../components/RowList.astro';
+import { getGuides, guideUrl } from '../../lib/content';
+import { DRAFT } from '../../lib/site';
+const guides = await getGuides();
+const items = guides.map((g) => ({ title: g.data.title, line: g.data.line, href: guideUrl(g.id), icon: 'i-brush' }));
+const more = [{ title: 'FAQ', line: 'The questions we hear most', href: '/faq/', icon: 'i-chat' }, { title: 'Glossary', line: 'The words we use, in plain English', href: '/glossary/', icon: 'i-search' }];
+---
+<Page path="/learn/" title="Learn | Guides from Creative Cave" description="Guides, answers and plain-English definitions from the Creative Cave studio in Orlando, FL."
+  crumbs={[{ name: 'Learn', url: '/learn/' }]} eyebrow="Learn" heading="Guides" headingEm="from the studio." lede={DRAFT}>
+  <section class="sec sec--tight"><div class="wrap">
+    <div class="lanes lanes--2">
+      <RowList title="Guides" line="How-tos from the studio." tone="content" items={items} empty="No guides published yet." />
+      <RowList title="More to read" line="Short answers and definitions." tone="brand" items={more} />
+    </div>
+  </div></section>
+</Page>

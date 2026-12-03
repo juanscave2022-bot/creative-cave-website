@@ -1,0 +1,23 @@
+---
+import Arrow from './Arrow.astro';
+import MegaMenu from './MegaMenu.astro';
+import type { Menu } from '../lib/content';
+interface Props { menus: Menu[]; home?: boolean }
+const { menus, home = false } = Astro.props;
+---
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="nav__brand" href={home ? '#top' : '/'} aria-label="Creative Cave home"><img src="/cc-logo.png" alt="Creative Cave" width="668" height="158"></a>
+  <div class="nav__links">
+    {menus.map((m) => (
+      <button class="nav__btn" type="button" aria-expanded="false" aria-controls={`menu-${m.id}`} data-menu={m.id}>
+        {m.label}
+        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.75 5 6.75l3-3"/></svg>
+      </button>
+    ))}
+  </div>
+  <a class="btn btn--navy btn--sm nav__cta" href="#seat" data-founder-link aria-haspopup="dialog" aria-controls="seatDialog">Get a founder seat <Arrow /></a>
+  <button class="nav__menu" type="button" id="menuOpen" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h13M3.5 13.5h13"/></svg>
+  </button>
+  <MegaMenu menus={menus} />
+</nav>

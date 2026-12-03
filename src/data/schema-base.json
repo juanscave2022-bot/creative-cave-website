@@ -1,0 +1,32 @@
+[
+  {
+    "@type": "Organization",
+    "@id": "https://www.creativecave.io/#org",
+    "name": "Creative Cave",
+    "url": "https://www.creativecave.io/",
+    "logo": "https://www.creativecave.io/cc-logo.png",
+    "image": "https://www.creativecave.io/og-image-2026-11b.png",
+    "description": "Video podcasts for Orlando business owners, made by hand. Home of The Cave.",
+    "foundingDate": "2022",
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Orlando, FL"
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/creativecave.io/",
+      "https://www.linkedin.com/company/105533040"
+    ]
+  },
+  {
+    "@type": "WebSite",
+    "@id": "https://www.creativecave.io/#site",
+    "url": "https://www.creativecave.io/",
+    "name": "Creative Cave",
+    "publisher": {
+      "@id": "https://www.creativecave.io/#org"
+    },
+    "inLanguage": "en-US"
+  }
+]

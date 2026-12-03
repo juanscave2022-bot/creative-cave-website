@@ -1,0 +1,16 @@
+---
+// A plain page section in the home page style: eyebrow, heading with a muted second half, lede, then content.
+interface Props { id?: string; eyebrow?: string; heading: string; headingEm?: string; lede?: string; tight?: boolean }
+const { id, eyebrow, heading, headingEm, lede, tight } = Astro.props;
+const hid = (id ?? heading.toLowerCase().replace(/[^a-z0-9]+/g, '-')) + '-title';
+---
+<section class:list={['sec', tight && 'sec--tight']} id={id} aria-labelledby={hid}>
+  <div class="wrap">
+    <div class="sec__head rv">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2 id={hid}>{heading} {headingEm && <em>{headingEm}</em>}</h2>
+      {lede && <p class="lede">{lede}</p>}
+    </div>
+    <slot />
+  </div>
+</section>

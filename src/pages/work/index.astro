@@ -1,0 +1,25 @@
+---
+import Page from '../../components/Page.astro';
+import Block from '../../components/Block.astro';
+import RowList from '../../components/RowList.astro';
+import { getMenus, getWork, workUrl } from '../../lib/content';
+import { DRAFT } from '../../lib/site';
+const menu = (await getMenus()).find((m) => m.id === 'work')!;
+const work = await getWork();
+---
+<Page path="/work/" title="Work | Creative Cave" description="Podcast sets, social content and automation work from Creative Cave, shared with each client's permission."
+  crumbs={[{ name: 'Work', url: '/work/' }]} eyebrow="Work" heading="Our work," headingEm="shared with permission." lede={DRAFT}>
+  <section class="sec sec--tight"><div class="wrap">
+    <div class="lanes">
+      {menu.columns.map((c) => <RowList title={c.title} line={c.line} tone={c.tone === 'navy' ? 'content' : c.tone === 'white' ? 'brand' : 'systems'} items={c.items} empty="More work coming soon." />)}
+    </div>
+  </div></section>
+  <Block id="behind-the-scenes" eyebrow="Behind the scenes" heading="How the work gets made." headingEm="In the room and in the edit.">
+    <p class="form-note">{DRAFT}</p>
+  </Block>
+  <Block id="trusted-by" eyebrow="Trusted by" heading="The people we work with." headingEm="Named only when they say yes.">
+    {work.length
+      ? <ul class="logos rv" data-pop>{work.map((w) => <li><a href={workUrl(w.id)}><img src={`/logos/${w.data.logo}`} alt={w.data.name} loading="lazy" decoding="async"></a></li>)}</ul>
+      : <p class="form-note">More work coming soon.</p>}
+  </Block>
+</Page>

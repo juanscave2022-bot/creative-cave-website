@@ -1,0 +1,23 @@
+---
+// The .faq accordion. `id` is the anchor for the section; pass `lede` for the line under the heading.
+import type { Qa } from '../lib/schema';
+import { INSTAGRAM } from '../lib/site';
+interface Props { items: Qa[]; id?: string; titleId?: string }
+const { items, id = 'faq', titleId = 'faqTitle' } = Astro.props;
+---
+<section class="sec" id={id} aria-labelledby={titleId}>
+  <div class="wrap faqgrid">
+    <div class="rv">
+      <h2 id={titleId}>Frequently asked <em>questions.</em></h2>
+      <p class="lede">Something else on your mind? Send us a message on <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+    </div>
+    <div class="faq rv" data-pop>
+      {items.map((f) => (
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">{f.q}<span class="faq__icon" aria-hidden="true"></span></button>
+          <div class="faq__a"><div><p set:html={f.a} /></div></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

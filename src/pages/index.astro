@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/home/Hero.astro';
+import RealTalk from '../components/home/RealTalk.astro';
+import Studio from '../components/home/Studio.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Services from '../components/home/Services.astro';
+import MediaDays from '../components/home/MediaDays.astro';
+import Bento from '../components/home/Bento.astro';
+import Systems from '../components/home/Systems.astro';
+import Belief from '../components/home/Belief.astro';
+import Who from '../components/home/Who.astro';
+import Cave from '../components/home/Cave.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import faq from '../data/home-faq.json';
+---
+<Layout
+  home
+  path="/"
+  title="Creative Cave | Video Podcasts for Orlando Business Owners"
+  ogTitle="Creative Cave | Every Orlando owner-operator has a story worth a show"
+  description="Creative Cave makes video podcasts for Orlando business owners. One hour of real, unscripted conversation, made into content that sounds like you."
+  faq={faq}
+>
+  <Hero />
+  <RealTalk />
+  <Studio />
+  <HowItWorks />
+  <Services />
+  <MediaDays />
+  <Bento />
+  <Systems />
+  <Belief />
+  <Who />
+  <Cave />
+  <Faq items={faq} />
+  <Cta />
+</Layout>
