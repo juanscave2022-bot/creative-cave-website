@@ -2,13 +2,17 @@
 import Page from '../../components/Page.astro';
 import RowList from '../../components/RowList.astro';
 import { getGuides, guideUrl } from '../../lib/content';
-import { DRAFT } from '../../lib/site';
 const guides = await getGuides();
 const items = guides.map((g) => ({ title: g.data.title, line: g.data.line, href: guideUrl(g.id), icon: 'i-brush' }));
+const faq = [
+  { q: 'What is a done-for-you video podcast?', a: 'A show where your only job is to talk. You record about an hour of real conversation, and the studio handles the cameras, the edit, the clips, the writing and the publishing. You approve everything before it goes out.' },
+  { q: 'Where should I start reading?', a: 'The FAQ answers the questions we hear most. The glossary explains the words we use, in plain English.' },
+  { q: 'Who writes these guides?', a: 'The Creative Cave team in Orlando, from what we see in our own studio.' },
+];
 const more = [{ title: 'FAQ', line: 'The questions we hear most', href: '/faq/', icon: 'i-chat' }, { title: 'Glossary', line: 'The words we use, in plain English', href: '/glossary/', icon: 'i-search' }];
 ---
 <Page path="/learn/" title="Learn | Guides from Creative Cave" description="Guides, answers and plain-English definitions from the Creative Cave studio in Orlando, FL."
-  crumbs={[{ name: 'Learn', url: '/learn/' }]} eyebrow="Learn" heading="Guides" headingEm="from the studio." lede={DRAFT}>
+  crumbs={[{ name: 'Learn', url: '/learn/' }]} eyebrow="Learn" heading="Guides" headingEm="from the studio." lede="Plain answers to the questions Orlando owners ask before they start a show: what it takes, what you get and how the pieces fit together." faq={faq}>
   <section class="sec sec--tight"><div class="wrap">
     <div class="lanes lanes--2">
       <RowList title="Guides" line="How-tos from the studio." tone="content" items={items} empty="No guides published yet." />

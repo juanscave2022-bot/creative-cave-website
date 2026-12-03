@@ -3,10 +3,15 @@ import Page from '../../components/Page.astro';
 import RowList from '../../components/RowList.astro';
 import { getLane, getMenus, LANES } from '../../lib/content';
 const menu = (await getMenus()).find((m) => m.id === 'services')!;
+const faq = [
+  { q: 'Do you only make podcasts?', a: 'No. Video podcasts are where most of what we make starts, and a founder seat is how you start one. Creative Cave is also a full digital marketing studio: content days, media days, branding, creative design, websites, SEO, email marketing, automation and ongoing support.' },
+  { q: 'Where should I start?', a: 'With a show. An hour of you talking in your own words gives us the material for clips, posts, emails and pages, so everything else sounds like you.' },
+  { q: 'Do I have to buy everything?', a: 'No. You can start with one service and add others when they make sense for your business.' },
+];
 ---
 <Page path="/services/" title="Services | Creative Cave" description="Everything Creative Cave does for Orlando businesses: content, brand and systems, from one studio."
   crumbs={[{ name: 'Services', url: '/services/' }]} eyebrow="Services" heading="Content, brand, growth." headingEm="One studio runs all of it."
-  lede="Most practices piece together a videographer, a designer, a web person and an agency. We do it under one roof, so everything sounds like the same brand.">
+  lede="Most practices piece together a videographer, a designer, a web person and an agency. We do it under one roof, so everything sounds like the same brand." faq={faq}>
   <section class="sec sec--tight"><div class="wrap">
     <div class="lanes">
       {menu.columns.map((c) => <RowList title={c.title} line={c.line} tone={c.key as any} items={c.items} />)}

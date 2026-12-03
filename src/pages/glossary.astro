@@ -1,11 +1,37 @@
 ---
 import Page from '../components/Page.astro';
 import Block from '../components/Block.astro';
-import { DRAFT } from '../lib/site';
+import { abs } from '../lib/site';
+const terms = [
+  { term: 'Video podcast', def: 'A recorded conversation, filmed on camera and published as a show. You get the full episode on video and audio, plus short clips cut from it.' },
+  { term: 'Done-for-you', def: 'You show up and talk. The studio handles the setup, editing, writing and publishing, and you approve everything before it goes out.' },
+  { term: 'Episode', def: 'One full recorded conversation, published as video and audio.' },
+  { term: 'Clip', def: 'A short piece cut from an episode that makes sense on its own, sized and captioned for a platform like Reels, TikTok or YouTube Shorts.' },
+  { term: 'Show notes', def: 'The written summary that goes with an episode: what it covers, who is on it and where to find anything mentioned.' },
+  { term: 'Transcript', def: 'The word-for-word text of an episode. It helps people skim and helps search engines and AI assistants understand what was said.' },
+  { term: 'B-roll', def: 'Footage of your space, your team and your work that plays over or between people talking.' },
+  { term: 'Content day', def: 'One planned filming day for the short videos and photos you need to post, built from a shot list made with you ahead of time.' },
+  { term: 'Media day', def: 'One visit to your space to capture team headshots, testimonials and footage, usually when a practice is refreshing its whole look.' },
+  { term: 'Lobby loop', def: 'A short brand video that plays on repeat on the screens in your waiting room or front desk, made to work with the sound off.' },
+  { term: 'Release', def: 'A signed form giving permission to appear on camera and to be published. Every guest and every person filmed signs one first.' },
+  { term: 'Founder seat', def: 'A spot for the first Orlando business owners who start a show with Creative Cave this winter, with a lower price locked for two seasons.' },
+  { term: 'The Cave', def: "Creative Cave's own show, hosted by Juan Mejia. He sits down with Orlando business owners who give real value to this city. Guests are invited." },
+  { term: 'CRM', def: 'Customer relationship management software. Where your contacts, conversations, appointments and follow-ups live.' },
+  { term: 'Agentic workflow', def: 'A set of steps where software handles the parts that need some judgment, like sorting an inquiry or drafting a reply, and a person approves the result.' },
+];
+const faq = [
+  { q: 'What is a video podcast?', a: terms[0].def },
+  { q: "What's the difference between a content day and a media day?", a: 'A content day fills your feed: planned short videos and photos for posting. A media day refreshes your brand: team headshots, testimonials and footage of your space, captured in one visit.' },
+  { q: 'What is a founder seat?', a: 'A spot for the first Orlando business owners who start a show with us this winter. Founding seats come with a lower price, locked for two seasons. Tap "Get a founder seat" and Juan will reach out to you personally.' },
+];
+const termSet = { '@type': 'DefinedTermSet', '@id': abs('/glossary/') + '#terms', name: 'Creative Cave glossary', hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: t.def })) };
 ---
 <Page path="/glossary/" title="Glossary | Creative Cave" description="Plain-English definitions for the words Creative Cave uses: video podcasts, content days, media days, lobby loops and more."
-  crumbs={[{ name: 'Learn', url: '/learn/' }, { name: 'Glossary', url: '/glossary/' }]} eyebrow="Learn" heading="The words we use," headingEm="in plain English." lede={DRAFT}>
+  crumbs={[{ name: 'Learn', url: '/learn/' }, { name: 'Glossary', url: '/glossary/' }]} eyebrow="Learn" heading="The words we use," headingEm="in plain English."
+  lede="The words we use around the studio, explained in plain English. If we say it on a call, you'll find it here." faq={faq} schema={[termSet]}>
   <Block tight eyebrow="Glossary" heading="Terms." headingEm="One line each.">
-    <p class="form-note">{DRAFT}</p>
+    <dl class="prose rv">
+      {terms.map((t) => <><dt><b>{t.term}</b></dt><dd>{t.def}</dd></>)}
+    </dl>
   </Block>
 </Page>

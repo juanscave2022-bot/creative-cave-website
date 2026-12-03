@@ -3,10 +3,15 @@ import Page from '../../components/Page.astro';
 import RowList from '../../components/RowList.astro';
 import { getMenus } from '../../lib/content';
 const menu = (await getMenus()).find((m) => m.id === 'who')!;
+const faq = [
+  { q: 'Do you only work with health and wellness businesses?', a: 'No. Wellness and longevity are our specialty, and we also work with dentists, doctors, gyms, shops and founders across Orlando.' },
+  { q: 'Is my business a fit?', a: "If you're the face of your business, people already trust you face to face, and you have no hours left over for marketing, you're who we make shows for." },
+  { q: 'Which parts of Orlando do you work in?', a: "We're based in Orlando and work with owners across the area, including Winter Park, Lake Nona, Dr. Phillips and Kissimmee." },
+];
 ---
 <Page path="/who-we-help/" title="Who we help | Creative Cave" description="The industries and Orlando neighborhoods Creative Cave works with, from longevity centers to founders."
   crumbs={[{ name: 'Who we help', url: '/who-we-help/' }]} eyebrow="Who we help" heading="You run the business." headingEm="You are the brand."
-  lede="For Orlando owner-operators with no hours left over. If people already trust you face to face, a show lets more of them get to know you.">
+  lede="For Orlando owner-operators with no hours left over. If people already trust you face to face, a show lets more of them get to know you." faq={faq}>
   <section class="sec sec--tight"><div class="wrap">
     <div class="lanes lanes--2">
       {menu.columns.map((c, i) => <RowList title={c.title} line={c.line} tone={i ? 'brand' : 'content'} items={c.items} />)}

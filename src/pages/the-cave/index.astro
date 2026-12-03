@@ -3,23 +3,34 @@ import Page from '../../components/Page.astro';
 import Block from '../../components/Block.astro';
 import RowList from '../../components/RowList.astro';
 import { getEpisodes, episodeUrl } from '../../lib/content';
-import { DRAFT } from '../../lib/site';
 import { PERSON_ID, ORG_ID } from '../../lib/schema';
 import { abs } from '../../lib/site';
 const episodes = await getEpisodes();
 const items = episodes.map((e) => ({ title: e.data.title, line: e.data.summary, href: episodeUrl(e.id), icon: 'i-play' }));
+const faq = [
+  { q: 'What is The Cave?', a: "Creative Cave's own show. Juan Mejia sits down with Orlando business owners who give real value to this city, for a conversation about how they started, what they give back and what they've learned." },
+  { q: 'How do guests get on The Cave?', a: "Juan invites them. There's no application and no fee, and The Cave isn't a service we sell. It's a show we make because we believe in it." },
+  { q: 'Where can I watch The Cave?', a: 'Episodes will be published on this page, each with a summary, chapters and a full transcript.' },
+  { q: 'Can I get a show like The Cave for my business?', a: "Yes. That's what we do. Get a founder seat, tell us a little about your business, and Juan will reach out to you personally." },
+];
 const series = { '@type': 'PodcastSeries', '@id': abs('/the-cave/') + '#show', name: 'The Cave', url: abs('/the-cave/'), description: 'Juan Mejia sits down with Orlando business owners who give real value to this city.', author: { '@id': PERSON_ID }, publisher: { '@id': ORG_ID } };
 ---
 <Page path="/the-cave/" title="The Cave | A show from Creative Cave" description="The Cave is Creative Cave's own show. Juan Mejia sits down with Orlando business owners who give real value to this city."
   crumbs={[{ name: 'The Cave', url: '/the-cave/' }]} eyebrow="The Cave" heading="The Cave," headingEm="our own show."
-  lede="Juan Mejia sits down with Orlando business owners who give real value to this city." schema={[series]}>
+  lede="Juan Mejia sits down with Orlando business owners who give real value to this city." faq={faq} schema={[series]}>
   <Block id="about" tight eyebrow="About the show" heading="We make it" headingEm="because we believe in it.">
-    <p class="form-note">{DRAFT}</p>
+    <div class="prose rv">
+      <p>The Cave is the show we make for ourselves. Juan Mejia, the founder of Creative Cave, hosts it. Each episode is one guest, one host and a 30-minute conversation: how they started, the value they give Orlando, the hard part nobody saw, and the one lesson they'd hand to the next owner.</p>
+      <p>It isn't a sales pitch, and it isn't a paid spot. It's a show about the people who make this city work, and it's how we practice what we make for our clients: real conversation, no script.</p>
+    </div>
   </Block>
   <section class="sec" id="episodes" aria-label="Episodes"><div class="wrap">
     <div class="lanes lanes--1"><RowList title="Episodes" line="Every conversation, with a summary, chapters and a full transcript." tone="content" items={items} empty="No episodes published yet." /></div>
   </div></section>
   <Block id="guests" eyebrow="Guests" heading="Orlando business owners." headingEm="Guests are invited.">
-    <p class="form-note">{DRAFT}</p>
+    <div class="prose rv">
+      <p>Every guest on The Cave is invited by Juan. We look for Orlando owners whose work gives something real back to the community, and we choose them for their story. There's no form to apply and nothing to buy.</p>
+      <p>Every guest signs a release before we record.</p>
+    </div>
   </Block>
 </Page>
