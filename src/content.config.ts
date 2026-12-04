@@ -30,6 +30,8 @@ export const collections = {
       icon: z.string(),
       order: z.number(),
       art: z.string().optional(),
+      // Extra page media: file names in static/media without the extension. motion: true when a matching .mp4 loop exists.
+      gallery: z.array(z.object({ art: z.string(), alt: z.string(), motion: z.boolean().default(false) })).default([]),
       lede: z.string().optional(),
       description: z.string().optional(),
       services: z.array(z.string()).default([]),

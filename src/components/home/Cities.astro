@@ -1,0 +1,23 @@
+---
+import Go from '../Go.astro';
+import { getAreas, areaUrl } from '../../lib/content';
+const areas = await getAreas();
+---
+<section class="sec" id="cities" aria-labelledby="citiesTitle">
+  <div class="wrap">
+    <div class="band rv">
+      <div>
+        <span class="eyebrow">Where we work</span>
+        <!-- TODO Lola: builder draft. -->
+        <h2 id="citiesTitle">Based in Orlando. <em>Working in five cities.</em></h2>
+      </div>
+      <div class="band__side">
+        <p>We make shows and content for business owners in Orlando, Tampa, Austin, Daytona Beach and Miami.</p>
+        <ul class="band__links">
+          {areas.map((a) => <li><a class="band__link" href={areaUrl(a.id)}>{a.data.title}</a></li>)}
+        </ul>
+        <Go />
+      </div>
+    </div>
+  </div>
+</section>

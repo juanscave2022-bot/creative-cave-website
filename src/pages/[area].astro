@@ -1,0 +1,34 @@
+---
+import Clip from '../components/Clip.astro';
+import Go from '../components/Go.astro';
+import { render } from 'astro:content';
+import Page from '../components/Page.astro';
+import RowList from '../components/RowList.astro';
+import { getAreas, areaUrl } from '../lib/content';
+import { DRAFT } from '../lib/site';
+export async function getStaticPaths() {
+  const areas = await getAreas();
+  return areas.map((entry) => ({ params: { area: entry.id }, props: { entry, others: areas.filter((a) => a.id !== entry.id) } }));
+}
+const { entry, others } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = areaUrl(entry.id);
+const home = entry.id === 'orlando';
+const items = others.map((a) => ({ title: a.data.title, line: a.data.line, href: areaUrl(a.id), icon: 'i-search' }));
+---
+<Page path={path} title={`${d.title} | Creative Cave`} description={d.description ?? `Creative Cave works with business owners in ${d.title}.`}
+  crumbs={[{ name: d.title, url: path }]}
+  eyebrow="By city" heading="Creative Cave" headingEm={`in ${d.title}.`} lede={d.lede ?? DRAFT} faq={d.faq}>
+  <section class="sec sec--tight"><div class="wrap split split--top">
+    <div class="rv">
+      <span class="eyebrow">{d.line}</span>
+      {home
+        ? <h2>Made by hand, <em>here in Orlando.</em></h2>
+        : <h2>Working in {d.title}. <em>Made by hand in Orlando.</em></h2>}
+      <Clip><Content /></Clip>
+      <Go />
+    </div>
+    <RowList title="Other cities" line="Where else we work." tone="brand" items={items} />
+  </div></section>
+</Page>

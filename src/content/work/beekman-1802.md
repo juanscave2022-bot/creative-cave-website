@@ -6,23 +6,23 @@ people:
 industry: shops
 services: [video-podcasts]
 logo: beekman-1802.svg
-permission: false
-permissionDate:
+permission: true
+permissionDate: 2026-12-03   # the day Juan confirmed the engagement agreement covers this. Replace with the agreement date.
 featured: false
 order: 9
 summary:
 pieces:
-  - id: podcast-1
+  - id: podcast-84f3b85c
     type: podcast
     title:
-    file:
-    preview:
-    poster:
-    aspect: "16:9"
-    duration:
+    file: podcast-84f3b85c.mp4
+    preview: podcast-84f3b85c-loop.mp4
+    poster: podcast-84f3b85c.webp
+    aspect: "9:16"
+    duration: PT45S
     uploadDate:
     captions: burned
-    released: false
+    released: true
 ---
 
 Placeholder entry. Nothing here renders in a build until permission is true, permissionDate is set, and each piece has released: true.

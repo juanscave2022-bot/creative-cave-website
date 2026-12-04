@@ -25,5 +25,3 @@ What founders often pair with the show:
 - Offer development, so what you sell is easy to explain
 - Branding, so the company looks the way it sounds
 - A website and SEO that give your episodes a home
-
-We make a show of our own, too. On The Cave, Juan Mejia sits down with Orlando business owners who give real value to this city. We make it because we believe in what a real conversation can do.

@@ -2,16 +2,24 @@
 // One piece of work. A click opens the shared player dialog (PlayerDialog.astro, scripts/work.js).
 import Poster from './Poster.astro';
 import type { Piece } from '../../lib/work';
-interface Props { piece: Piece; eager?: boolean; caption?: boolean }
-const { piece, eager = false, caption = true } = Astro.props;
+interface Props { piece: Piece; eager?: boolean; caption?: boolean; copy?: boolean }
+// caption: the brief shown over the clip on hover or focus (industry, the client in very small letters, icons, one line).
+// On touch screens only the industry and client show, since there is no hover.
+// copy: a repeat inside a rolling carousel. It stays clickable but is hidden from keyboards and screen readers.
+const { piece, eager = false, caption = true, copy = false } = Astro.props;
 ---
 <button class:list={['piece', `piece--${piece.aspect.replace(':', 'x')}`]} type="button" data-piece
   data-file={piece.file ?? ''} data-vtt={piece.captions === 'vtt' ? piece.vtt ?? '' : ''} data-poster={piece.poster ?? ''}
-  data-title={piece.label} data-brand={piece.brandName} data-aspect={piece.aspect}
-  aria-label={`Play ${piece.label}`} aria-haspopup="dialog" aria-controls="playerDialog">
+  data-title={piece.label} data-aspect={piece.aspect} data-industry={piece.industry ?? ''} data-type={piece.type}
+  tabindex={copy ? -1 : undefined} aria-hidden={copy ? 'true' : undefined} aria-label={`Play ${piece.label}${piece.client ? `, ${piece.client}` : ''}`} aria-haspopup="dialog" aria-controls="playerDialog">
   <span class="piece__frame">
-    <Poster piece={piece} cleared={piece.cleared} eager={eager} />
+    <Poster piece={piece} eager={eager} />
     <span class="piece__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.2v9.6L13 8z"/></svg></span>
+    {caption && <span class="piece__brief" aria-hidden="true">
+      <span class="piece__ind">{piece.industryTitle}</span>
+      {piece.client && <span class="piece__client">{piece.client}</span>}
+      <span class="piece__icons">{piece.icons.map((i) => <svg class="ico" role="img" aria-label={i.title}><title>{i.title}</title><use href={`#${i.icon}`}/></svg>)}</span>
+      {piece.industryLine && <span class="piece__line">{piece.industryLine}</span>}
+    </span>}
   </span>
-  {caption && <span class="piece__title">{piece.label}</span>}
 </button>

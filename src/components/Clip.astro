@@ -1,0 +1,12 @@
+---
+// Body copy that sits beside a picture. It shows the first two blocks so the text stays level with the image,
+// and a "Read more" link opens the rest. No script: a hidden checkbox does it, so the full copy is always in the page.
+// The link only shows when there is a third block to open.
+interface Props { id?: string }
+const { id = 'clipMore' } = Astro.props;
+---
+<div class="clip">
+  <input class="clip__box" type="checkbox" id={id} aria-label="Show the rest of this section">
+  <div class="prose"><slot /></div>
+  <label class="clip__more" for={id}><span class="clip__open">Read more</span><span class="clip__shut">Show less</span></label>
+</div>

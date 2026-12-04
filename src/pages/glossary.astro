@@ -1,4 +1,5 @@
 ---
+import Go from '../components/Go.astro';
 import Page from '../components/Page.astro';
 import Block from '../components/Block.astro';
 import { abs } from '../lib/site';
@@ -15,7 +16,6 @@ const terms = [
   { term: 'Lobby loop', def: 'A short brand video that plays on repeat on the screens in your waiting room or front desk, made to work with the sound off.' },
   { term: 'Release', def: 'A signed form giving permission to appear on camera and to be published. Every guest and every person filmed signs one first.' },
   { term: 'Founder seat', def: 'A spot for the first Orlando business owners who start a show with Creative Cave this winter, with a lower price locked for two seasons.' },
-  { term: 'The Cave', def: "Creative Cave's own show, hosted by Juan Mejia. He sits down with Orlando business owners who give real value to this city. Guests are invited." },
   { term: 'CRM', def: 'Customer relationship management software. Where your contacts, conversations, appointments and follow-ups live.' },
   { term: 'Agentic workflow', def: 'A set of steps where software handles the parts that need some judgment, like sorting an inquiry or drafting a reply, and a person approves the result.' },
 ];
@@ -33,5 +33,6 @@ const termSet = { '@type': 'DefinedTermSet', '@id': abs('/glossary/') + '#terms'
     <dl class="prose rv">
       {terms.map((t) => <><dt><b>{t.term}</b></dt><dd>{t.def}</dd></>)}
     </dl>
+    <Go rv />
   </Block>
 </Page>

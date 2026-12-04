@@ -1,66 +1,104 @@
 ---
+import Go from '../../components/Go.astro';
 import Page from '../../components/Page.astro';
 import Block from '../../components/Block.astro';
-import RowList from '../../components/RowList.astro';
-import BrandCard from '../../components/work/BrandCard.astro';
 import PieceCard from '../../components/work/PieceCard.astro';
-import { getMenus, getIndustries } from '../../lib/content';
-import { getBrands, getBrandPages, piecesOf, brandUrl, TYPE_LABEL, type PieceType } from '../../lib/work';
-const menu = (await getMenus()).find((m) => m.id === 'work')!;
+import WorkReel from '../../components/work/WorkReel.astro';
+import LogoWall from '../../components/work/LogoWall.astro';
+import { getIndustries } from '../../lib/content';
+import { getBrands, getBrandPages, piecesOf, mixed, TYPE_LABEL, type PieceType } from '../../lib/work';
+import { INSTAGRAM } from '../../lib/site';
+// Client names stay off this page. Work is shown by industry, and clients appear only as logos.
 const brands = await getBrandPages();
+const reel = mixed(brands).filter((p) => p.type !== 'bts');
 const bts = piecesOf(brands, 'bts');
 const logos = (await getBrands()).filter((b) => b.cleared && b.data.logo);
 const industries = await getIndustries();
-const title = new Map(industries.map((i) => [i.id, i.data.title]));
-// Chips only for what there is something to show.
-const typeChips = (['podcast', 'social', 'bts'] as PieceType[]).filter((t) => brands.some((b) => b.types.includes(t)));
-const industryChips = industries.filter((i) => brands.some((b) => b.data.industry === i.id));
+const typeChips = (['podcast', 'social'] as PieceType[]).filter((t) => reel.some((p) => p.type === t));
+const industryChips = industries.filter((i) => reel.some((p) => p.industry === i.id));
 const faq = [
-  { q: "Why don't you show more client work here?", a: "We only share client work, names and logos with the client's written permission, and everyone on camera signs a release. Until we have both, the work stays off the site." },
   { q: 'What kinds of work do you make?', a: 'Video podcasts first: the full show, then the clips we cut from it. We also film content days and media days, and design the brand, website and systems around them.' },
   { q: 'Can I see how a show would work for my business?', a: 'Yes. Get a founder seat and Juan will walk you through how a show comes together for a business like yours.' },
 ];
 ---
-<Page path="/work/" title="Work | Creative Cave" description="Video podcasts and social content Creative Cave made with business owners, shared only with each client's written permission."
-  crumbs={[{ name: 'Work', url: '/work/' }]} eyebrow="Work" heading="Our work," headingEm="shared with permission."
-  lede="Shows and clips we've made with business owners, shared only when the client says yes in writing. The shows come first, because everything else starts with one conversation." faq={faq}>
-  <section class="sec sec--tight" id="all-work"><div class="wrap">
-    {brands.length ? (
-      <Fragment>
-        <nav class="filters rv" aria-label="Filter the work" data-filters>
-          <ul class="fchips" aria-label="By type">
-            <li><a class="fchip" href="/work/" data-filter="type" data-value="" aria-current="true">All</a></li>
-            {typeChips.map((t) => <li><a class="fchip" href={`/work/?type=${t}`} data-filter="type" data-value={t}>{TYPE_LABEL[t]}</a></li>)}
-          </ul>
-          {industryChips.length > 0 && (
-            <ul class="fchips" aria-label="By industry">
-              <li><a class="fchip" href="/work/" data-filter="industry" data-value="" aria-current="true">All industries</a></li>
-              {industryChips.map((i) => <li><a class="fchip" href={`/work/?industry=${i.id}`} data-filter="industry" data-value={i.id}>{i.data.title}</a></li>)}
+<Page path="/work/" title="Work | Creative Cave" description="Video podcasts and social content Creative Cave made with business owners, sorted by industry."
+  crumbs={[{ name: 'Work', url: '/work/' }]} eyebrow="Work" heading="Longevity is our passion," headingEm="and our focus as an agency."
+  lede="We put as much of our effort as we can into helping the longevity space grow, because we believe in the space, we believe in longevity, we believe in wellness, and we believe that longevity starts now." faq={faq}>
+  <ul slot="hero" class="wicons rv" data-pop aria-label="The industries we work in">
+    {industries.map((i) => <li><a href={`/work/?industry=${i.id}#reel`}><svg class="ico" aria-hidden="true"><use href={`#${i.data.icon}`}/></svg>{i.data.title}</a></li>)}
+  </ul>
+  <section class="sec sec--tight" id="reel" aria-labelledby="reel-title">
+    <div class="wrap">
+      <div class="wbar rv" data-filters>
+        <div class="wbar__top">
+          <h2 id="reel-title">Our work, <em>sorted by industry.</em></h2>
+          {reel.length > 0 && typeChips.length > 1 && (
+            <ul class="seg" aria-label="Show by type">
+              <li><a class="seg__opt" href="/work/#reel" data-filter="type" data-value="" aria-current="true">All</a></li>
+              {typeChips.map((t) => <li><a class="seg__opt" href={`/work/?type=${t}#reel`} data-filter="type" data-value={t}>{TYPE_LABEL[t]}</a></li>)}
             </ul>
           )}
-        </nav>
-        <ul class="wgrid rv" data-work-grid>
-          {brands.map((b) => <BrandCard brand={b} industryTitle={b.data.industry ? title.get(b.data.industry) : undefined} />)}
-        </ul>
-        <p class="form-note" data-work-empty hidden>Nothing here yet. More work goes up as clients say yes.</p>
-      </Fragment>
-    ) : (
-      <div class="lanes lanes--flush">
-        {menu.columns.map((c) => <RowList title={c.title} line={c.line} tone={c.tone === 'navy' ? 'content' : c.tone === 'white' ? 'brand' : 'systems'} items={c.items} empty="More work coming soon." />)}
+        </div>
+        {reel.length > 0 && (
+          <nav aria-label="Sort the work by industry">
+            <ul class="fchips">
+              <li><a class="fchip" href="/work/#reel" data-filter="industry" data-value="" aria-current="true">All industries</a></li>
+              {industryChips.map((i) => <li><a class="fchip" href={`/work/?industry=${i.id}#reel`} data-filter="industry" data-value={i.id}>{i.data.title}</a></li>)}
+            </ul>
+          </nav>
+        )}
       </div>
-    )}
-  </div></section>
+    </div>
+    {reel.length > 0
+      ? <Fragment><WorkReel pieces={reel} label="Client work, by industry" /><div class="wrap"><p class="form-note" data-work-empty hidden>Nothing here yet. More work is on the way.</p></div></Fragment>
+      : <div class="wrap"><p class="form-note">More work coming soon.</p></div>}
+  </section>
+  <section class="sec" id="trusted-by" aria-labelledby="trusted-by-title">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <span class="eyebrow">Trusted by</span>
+        <h2 id="trusted-by-title">The people we work with.</h2>
+      </div>
+      {logos.length === 0 && <p class="form-note">More work coming soon.</p>}
+    </div>
+    {logos.length > 0 && <LogoWall brands={logos} />}
+    <div class="wrap"><Go center rv /></div>
+  </section>
+  <section class="sec" id="request" aria-labelledby="request-title">
+    <div class="wrap split split--top">
+      <div class="rv">
+        <span class="eyebrow">See specific work</span>
+        <h2 id="request-title">Request specific work. <em>Tell us your industry.</em></h2>
+        <!-- TODO Lola: this lede and the form labels are builder placeholders. -->
+        <p class="lede">We keep our clients' work private by default. Tell us what you do and what you'd like to see, and we'll send you work from businesses like yours.</p>
+      </div>
+      <div class="rv">
+      <form class="wform card" data-work-form novalidate>
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@company.com" required></label>
+        <label>Business<input type="text" name="business" autocomplete="organization" required></label>
+        <label>Industry
+          <select name="industry" required>
+            <option value="">Choose one</option>
+            {industries.map((i) => <option value={i.id}>{i.data.title}</option>)}
+            <option value="other">Something else</option>
+          </select>
+        </label>
+        <label class="wform__wide">What would you like to see?<textarea name="message" rows="4" required></textarea></label>
+        <button class="btn btn--navy wform__wide" type="submit">Request specific work</button>
+        <input class="wform__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </form>
+      <p class="form-note" data-form-ok hidden role="status">Thank you. We have your request and will send you work from businesses like yours.</p>
+      <p class="form-note form-note--err" data-form-off hidden>The form is not connected yet. Send us a message on <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a> and we'll talk.</p>
+      <p class="form-note form-note--err" data-form-err hidden role="alert">That did not go through. Please try again, or send us a message on <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+      </div>
+    </div>
+  </section>
   <Block id="behind-the-scenes" eyebrow="Behind the scenes" heading="How the work gets made." headingEm="In the room and in the edit.">
     <div class="prose rv">
-      <p>This is where we'll show how a show gets made: the setup, the conversation in the room, the edit and the review. Behind-the-scenes from our own shoots, including The Cave, goes up here as we film it.</p>
+      <p>This is where we'll show how a show gets made: the setup, the conversation in the room, the edit and the review. Behind-the-scenes from our own shoots goes up here as we film it.</p>
+      <Go />
     </div>
-    {bts.length > 0 && <ul class="rail rv" data-rail aria-labelledby="behind-the-scenes-title">{bts.map((p) => <li><PieceCard piece={p} /></li>)}</ul>}
-  </Block>
-  <Block id="trusted-by" eyebrow="Trusted by" heading="The people we work with." headingEm="Named only when they say yes.">
-    {logos.length
-      ? <ul class="logos rv" data-pop>{logos.map((b) => <li>{b.hasPage
-          ? <a href={brandUrl(b.id)}><img src={`/logos/${b.data.logo}`} alt={`${b.name} logo`} loading="lazy" decoding="async"></a>
-          : <img src={`/logos/${b.data.logo}`} alt={`${b.name} logo`} loading="lazy" decoding="async">}</li>)}</ul>
-      : <p class="form-note">More work coming soon.</p>}
+    {bts.length > 0 && <WorkReel pieces={bts} label="Behind the scenes" />}
   </Block>
 </Page>

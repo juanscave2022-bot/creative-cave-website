@@ -1,0 +1,9 @@
+---
+// The two arrows under a carousel. Hidden until scripts/work.js finds the carousel wider than its box.
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<div class="cnav" data-cnav hidden>
+  <button class="cnav__btn" type="button" data-cnav-prev aria-label={`Back: ${label}`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button class="cnav__btn" type="button" data-cnav-next aria-label={`Forward: ${label}`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+</div>

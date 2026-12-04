@@ -5,23 +5,23 @@ people:
 industry: doctors-and-medical-practices
 services: [social-content-at-volume]
 logo: 
-permission: false
-permissionDate:
+permission: true
+permissionDate: 2026-12-03   # the day Juan confirmed the engagement agreement covers this. Replace with the agreement date.
 featured: false
 order: 23
 summary:
 pieces:
-  - id: social-1
+  - id: social-2cfda125
     type: social
     title:
-    file:
-    preview:
-    poster:
+    file: social-2cfda125.mp4
+    preview: social-2cfda125-loop.mp4
+    poster: social-2cfda125.webp
     aspect: "9:16"
-    duration:
+    duration: PT45S
     uploadDate:
     captions: burned
-    released: false
+    released: true
 ---
 
 Placeholder entry. Nothing here renders in a build until permission is true, permissionDate is set, and each piece has released: true.

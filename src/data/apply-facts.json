@@ -1,0 +1,35 @@
+{
+  "note": "Shown under the partner application. Every line here has to be true. Industry facts carry their source. The first two wins are the company totals Juan gave on 2026-12-04.",
+  "wins": [
+    {
+      "n": "1,000+",
+      "label": "pieces of content created"
+    },
+    {
+      "n": "300+",
+      "label": "clients we have made content for"
+    },
+    {
+      "n": "5+",
+      "label": "cities we work in"
+    }
+  ],
+  "facts": [
+    {
+      "text": "55% of Americans 12 and up listen to or watch a podcast every month.",
+      "source": "Edison Research, The Infinite Dial 2025"
+    },
+    {
+      "text": "More than half of Americans 12 and up have watched a video podcast.",
+      "source": "Edison Research, The Infinite Dial 2025"
+    },
+    {
+      "text": "The global wellness economy reached $6.3 trillion in 2023.",
+      "source": "Global Wellness Institute, 2024"
+    },
+    {
+      "text": "Wellness is forecast to reach nearly $9 trillion by 2028, growing 7.3% a year.",
+      "source": "Global Wellness Institute, 2024"
+    }
+  ]
+}

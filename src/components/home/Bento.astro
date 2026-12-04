@@ -1,10 +1,13 @@
+---
+import Go from '../Go.astro';
+---
 <section class="sec" aria-labelledby="moreTitle">
   <div class="wrap">
     <div class="sec__head rv">
       <h2 id="moreTitle">Everything else a brand needs. <em>Built by the same team.</em></h2>
       <p class="lede">The show, the shoot and the site all come from the same people, so nothing gets lost between vendors.</p>
     </div>
-    <div class="bento">
+    <div class="bento" data-swipe>
       <article class="tile rv">
         <div class="tile__art"><video class="loop" muted loop playsinline preload="none" poster="/media/m-brand.jpg" data-src="/media/m-brand.mp4" width="1280" height="720" aria-hidden="true"></video></div>
         <div class="tile__copy"><h3>Branding and creative design</h3><p>Identity, graphics and campaign design, so every piece looks like it came from the same place.</p></div>
@@ -22,5 +25,6 @@
         <div class="tile__copy"><h3>Email marketing</h3><p>Campaigns and sequences written in your voice.</p></div>
       </article>
     </div>
+    <Go rv />
   </div>
 </section>

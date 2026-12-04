@@ -1,4 +1,6 @@
 ---
+import Clip from '../../components/Clip.astro';
+import Go from '../../components/Go.astro';
 import { render } from 'astro:content';
 import Page from '../../components/Page.astro';
 import Art from '../../components/Art.astro';
@@ -25,10 +27,11 @@ const description = d.description ?? `${d.title} from Creative Cave in Orlando, 
     <div class="rv">
       <span class="eyebrow">{d.title}</span>
       <h2>What it is. <em>And what you get.</em></h2>
-      <div class="prose"><Content /></div>
+      <Clip><Content /></Clip>
+      <Go />
     </div>
     <Art art={d.art} motion={d.artMotion} />
   </div></section>
-  {entry.id === 'video-podcasts' && <WorkStrip slot="work" heading="Shows we've made," type="podcast" />}
-  {entry.id === 'social-content-at-volume' && <WorkStrip slot="work" heading="Clips we've cut," show="clips" type="social" />}
+  {entry.id === 'video-podcasts' && <WorkStrip slot="work" heading="Shows we've made" type="podcast" />}
+  {entry.id === 'social-content-at-volume' && <WorkStrip slot="work" heading="Clips we've cut" type="social" />}
 </Page>

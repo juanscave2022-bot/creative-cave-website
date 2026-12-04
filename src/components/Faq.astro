@@ -1,4 +1,5 @@
 ---
+import Go from './Go.astro';
 // The .faq accordion. `id` is the anchor for the section; pass `lede` for the line under the heading.
 import type { Qa } from '../lib/schema';
 import { INSTAGRAM } from '../lib/site';
@@ -10,6 +11,7 @@ const { items, id = 'faq', titleId = 'faqTitle' } = Astro.props;
     <div class="rv">
       <h2 id={titleId}>Frequently asked <em>questions.</em></h2>
       <p class="lede">Something else on your mind? Send us a message on <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+      <Go label="Get a founder seat" />
     </div>
     <div class="faq rv" data-pop>
       {items.map((f) => (

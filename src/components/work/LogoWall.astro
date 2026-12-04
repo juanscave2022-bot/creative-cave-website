@@ -1,0 +1,23 @@
+---
+// The logo files are a mix of colors, and several are white, so each one is drawn as a navy shape through a mask.
+// Two rows of client logos scrolling by themselves in opposite directions, with arrows underneath (scripts/work.js). Logos only, and only for brands that passed the gate.
+import type { Brand } from '../../lib/work';
+import CarouselNav from './CarouselNav.astro';
+interface Props { brands: Brand[] }
+const { brands } = Astro.props;
+// Repeat a short list so each row is wide enough to loop without a gap.
+const fill = (list: Brand[]) => { let out: Brand[] = []; while (out.length < 10) out = out.concat(list); return out; };
+const half = Math.ceil(brands.length / 2);
+const rows = brands.length > 5 ? [brands.slice(0, half), brands.slice(half)] : [brands];
+---
+<div class="wall" data-carousel>
+  {rows.map((row, r) => (
+    <div class:list={['wall__row', r % 2 === 1 && 'wall__row--back']} data-track data-dir={r % 2 === 1 ? 'back' : undefined}>
+      <ul class="wall__track">
+        {fill(row).map((b, i) => <li aria-hidden={i >= row.length ? 'true' : undefined}><span class="wall__logo" role="img" aria-label={`${b.name} logo`} style={`--logo:url(/logos/${b.data.logo})`}></span></li>)}
+        {fill(row).map((b) => <li class="wall__copy" aria-hidden="true"><span class="wall__logo" style={`--logo:url(/logos/${b.data.logo})`}></span></li>)}
+      </ul>
+    </div>
+  ))}
+  <CarouselNav label="client logos" />
+</div>

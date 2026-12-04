@@ -1,0 +1,39 @@
+---
+import Go from './Go.astro';
+// The whole offer as one cycle: content, web, reach, customers, loyalty.
+// The step on the right lights up in time with the loop on the left (five steps, two seconds each).
+// TODO Lola: heading and step lines are a builder draft. Keep them about what we do, never about results.
+import Art from './Art.astro';
+const steps = [
+  { t: 'Content', d: 'Shows and clips that answer what your patients and customers need to know.' },
+  { t: 'Web', d: 'A site built and tuned so the people searching can find you.' },
+  { t: 'Reach', d: 'Ads and organic posting that put that content in front of the right people.' },
+  { t: 'Customers', d: 'A clear path from watching to booking.' },
+  { t: 'Loyalty', d: 'Follow-ups that run on their own, so people keep coming back.' },
+];
+---
+<section class="sec" id="journey" aria-labelledby="journeyTitle">
+  <div class="wrap split" data-journey>
+    <Art art="m-lv-journey" motion pos="0% 60%" alt="The Creative Cave bear stands in the middle of a ring. People walk around it past a camera and microphone, a web page, a megaphone, a clinic door and a heart." />
+    <div class="rv">
+      <span class="eyebrow">What we bring</span>
+      <h2 id="journeyTitle">From first look <em>to loyal for life.</em></h2>
+      <ol class="cycle">
+        {steps.map((s, i) => <li class:list={[i === 0 && 'is-on']}><span class="cycle__n" aria-hidden="true">{i + 1}</span><span class="cycle__copy"><b>{s.t}</b><span>{s.d}</span></span></li>)}
+      </ol>
+      <Go />
+    </div>
+  </div>
+</section>
+<script is:inline>
+(function () {
+  var box = document.querySelector('[data-journey]'); if (!box) return;
+  var v = box.querySelector('video'), items = box.querySelectorAll('.cycle li'), cur = 0;
+  if (!v || !items.length) return;
+  v.addEventListener('timeupdate', function () {
+    var n = Math.min(items.length - 1, Math.floor((v.currentTime / (v.duration || 10)) * items.length));
+    if (n === cur) return;
+    items[cur].classList.remove('is-on'); items[n].classList.add('is-on'); cur = n;
+  });
+})();
+</script>

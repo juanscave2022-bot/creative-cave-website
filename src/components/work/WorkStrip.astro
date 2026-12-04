@@ -1,33 +1,27 @@
 ---
-// A row of client work for other pages. It renders nothing at all when there is no cleared work to show.
+// A row of client clips for other pages. Each clip carries the same hover brief as the work page.
+// It renders nothing at all when there is no cleared work to show.
 import Arrow from '../Arrow.astro';
-import BrandCard from './BrandCard.astro';
-import PieceCard from './PieceCard.astro';
-import { getBrandPages, piecesOf, type PieceType } from '../../lib/work';
-import { getIndustries } from '../../lib/content';
-interface Props { heading: string; headingEm?: string; eyebrow?: string; show?: 'brands' | 'clips'; type?: PieceType; industry?: string; limit?: number; id?: string }
-const { heading, headingEm = 'shared with permission.', eyebrow = 'Our work', show = 'brands', type, industry, limit = 12, id = 'our-work' } = Astro.props;
+import WorkReel from './WorkReel.astro';
+import { getBrandPages, mixed, type PieceType } from '../../lib/work';
+interface Props { heading: string; headingEm?: string;   // headingEm: an optional second, lighter half of the heading
+  eyebrow?: string; type?: PieceType; industry?: string; limit?: number; id?: string }
+const { heading, headingEm, eyebrow = 'Our work', type, industry, limit = 12, id = 'our-work' } = Astro.props;
 let brands = await getBrandPages();
-if (type) brands = brands.filter((b) => b.types.includes(type));
 if (industry) brands = brands.filter((b) => b.data.industry === industry);
-const clips = show === 'clips' ? piecesOf(brands, type ?? 'social').slice(0, limit) : [];
-brands = brands.slice(0, limit);
-const titles = new Map((await getIndustries()).map((i) => [i.id, i.data.title]));
-const any = show === 'clips' ? clips.length > 0 : brands.length > 0;
+const clips = mixed(brands, type).slice(0, limit);
 ---
-{any && (
+{clips.length > 0 && (
   <section class="sec" id={id} aria-labelledby={`${id}-title`}>
     <div class="wrap">
       <div class="strip__head rv">
         <div class="sec__head">
           <span class="eyebrow">{eyebrow}</span>
-          <h2 id={`${id}-title`}>{heading} <em>{headingEm}</em></h2>
+          <h2 id={`${id}-title`}>{heading}{headingEm && <> <em>{headingEm}</em></>}</h2>
         </div>
-        <a class="btn btn--ghost btn--sm" href="/work/">See all work <Arrow /></a>
+        <a class="btn btn--ghost btn--sm" href={industry ? `/work/?industry=${industry}#reel` : '/work/'}>See all work <Arrow /></a>
       </div>
-      {show === 'clips'
-        ? <ul class="rail rv" data-rail aria-labelledby={`${id}-title`}>{clips.map((p) => <li><PieceCard piece={p} /></li>)}</ul>
-        : <ul class="rail rail--cards rv" data-rail aria-labelledby={`${id}-title`}>{brands.map((b) => <BrandCard brand={b} industryTitle={b.data.industry ? titles.get(b.data.industry) : undefined} />)}</ul>}
+      <WorkReel pieces={clips} label={heading} />
     </div>
   </section>
 )}

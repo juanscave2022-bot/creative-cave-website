@@ -1,4 +1,5 @@
 ---
+import Go from '../../components/Go.astro';
 import Page from '../../components/Page.astro';
 import RowList from '../../components/RowList.astro';
 import { getGuides, guideUrl } from '../../lib/content';
@@ -18,5 +19,6 @@ const more = [{ title: 'FAQ', line: 'The questions we hear most', href: '/faq/',
       <RowList title="Guides" line="How-tos from the studio." tone="content" items={items} empty="No guides published yet." />
       <RowList title="More to read" line="Short answers and definitions." tone="brand" items={more} />
     </div>
+    <Go center rv />
   </div></section>
 </Page>

@@ -19,7 +19,7 @@ export function siteGraph(areas: string[]) {
       address: { '@type': 'PostalAddress', addressLocality: 'Orlando', addressRegion: 'FL', addressCountry: 'US' },
       areaServed: areas.map((name) => ({ '@type': 'City', name: `${name}, FL` })), sameAs: [INSTAGRAM],
     },
-    { '@type': 'Person', '@id': PERSON_ID, name: 'Juan Mejia', jobTitle: 'Host of The Cave', worksFor: { '@id': ORG_ID } },
+    { '@type': 'Person', '@id': PERSON_ID, name: 'Juan Mejia', jobTitle: 'Founder', worksFor: { '@id': ORG_ID } },
   ];
 }
 export function breadcrumbNode(path: string, crumbs: Crumb[]) {

@@ -21,12 +21,12 @@ const areas = await getAreas();
           </div>
         ))}
         <div class="foot__col"><h3>Who we help</h3>{industries.map((i) => <a href={industryUrl(i.id)}>{i.data.title}</a>)}</div>
-        <div class="foot__col"><h3>Orlando</h3>{areas.map((a) => <a href={areaUrl(a.id)}>{a.data.title}</a>)}</div>
+        <div class="foot__col"><h3>Cities</h3>{areas.map((a) => <a href={areaUrl(a.id)}>{a.data.title}</a>)}</div>
         <div class="foot__col"><h3>Learn</h3><a href="/learn/">Guides</a><a href="/faq/">FAQ</a><a href="/glossary/">Glossary</a><a href="/services/">Every service</a></div>
       </nav>
     </div>
     <nav class="foot__bar" aria-label="Company">
-      <div class="foot__group"><b>Company</b><a href="/work/">Work</a><a href="/the-cave/">The Cave</a><a href="/the-cave/#about">About the show</a><a href="#seat" data-founder-link aria-haspopup="dialog" aria-controls="seatDialog">Get a founder seat</a></div>
+      <div class="foot__group"><b>Company</b><a href="/work/">Work</a><a href="/who-we-help/">Who we help</a><a href="#seat" data-founder-link aria-haspopup="dialog" aria-controls="seatDialog">Get a founder seat</a></div>
       <div class="foot__group"><b>Follow</b><a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
     </nav>
     <div class="foot__base">

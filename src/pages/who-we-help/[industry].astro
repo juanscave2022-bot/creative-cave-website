@@ -1,6 +1,9 @@
 ---
+import Clip from '../../components/Clip.astro';
+import Go from '../../components/Go.astro';
 import { render } from 'astro:content';
 import Page from '../../components/Page.astro';
+import Journey from '../../components/Journey.astro';
 import Art from '../../components/Art.astro';
 import WorkStrip from '../../components/work/WorkStrip.astro';
 import { getIndustries, industryUrl } from '../../lib/content';
@@ -20,9 +23,22 @@ const lower = d.title.charAt(0).toLowerCase() + d.title.slice(1);
     <div class="rv">
       <span class="eyebrow">{d.title}</span>
       <h2>How we work with you. <em>{d.line}.</em></h2>
-      <div class="prose"><Content /></div>
+      <Clip><Content /></Clip>
+      <Go />
     </div>
     <Art art={d.art ?? 'loop-approve'} motion={Boolean(d.art)} pos="100% 0%" />
   </div></section>
-  <WorkStrip slot="work" heading={`What we've made for ${lower},`} industry={entry.id} />
+  {d.gallery.length > 0 && (
+    <section class="sec sec--tight" aria-label={`${d.title} in pictures`}><div class="wrap">
+      <ul class="gal rv" data-swipe>
+        {d.gallery.map((g) => (
+          <li>{g.motion
+            ? <video class="loop" muted loop playsinline preload="none" poster={`/media/${g.art}.jpg`} data-src={`/media/${g.art}.mp4`} width="1280" height="720" aria-label={g.alt}></video>
+            : <img src={`/media/${g.art}.jpg`} alt={g.alt} width="1280" height="720" loading="lazy" decoding="async">}</li>
+        ))}
+      </ul>
+    </div></section>
+  )}
+  {entry.id === 'longevity-centers' && <Journey />}
+  <WorkStrip slot="work" heading={`What we've made for ${lower}`} industry={entry.id} />
 </Page>

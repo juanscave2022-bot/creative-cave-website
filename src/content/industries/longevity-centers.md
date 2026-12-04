@@ -3,7 +3,15 @@ title: "Longevity centers"
 line: "Where so much of our work lives"
 icon: i-spark
 order: 0
-art: m-lobby
+art: m-lv-lobby
+gallery:
+  - art: m-lv-podcast
+    alt: "The Creative Cave bear and a clinician in a white coat record a podcast at a round table."
+    motion: true
+  - art: m-lv-mic
+    alt: "A clinician in a white coat talks into a podcast microphone at a desk, with a camera recording."
+  - art: m-lv-room
+    alt: "A calm room with two white recliners, a small table and a screen showing a sunrise."
 lede: "Creative Cave makes video podcasts and brand content for longevity centers in Orlando. Longevity is where so much of our work lives, and a show is a natural way to explain care most people haven't tried yet."
 description: "Video podcasts, media days and lobby loops for Orlando longevity centers. Explain what you do in real conversation, with no health claims made for you."
 services: ["video-podcasts", "media-days", "lobby-loops", "social-content-at-volume", "seo"]

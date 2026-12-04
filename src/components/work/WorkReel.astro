@@ -1,0 +1,16 @@
+---
+// A row of 9:16 clips that scrolls by itself, with two arrows underneath to move it by hand (scripts/work.js).
+// The list is written twice so it can loop. When every clip already fits in the box, the repeats and arrows are hidden.
+import PieceCard from './PieceCard.astro';
+import CarouselNav from './CarouselNav.astro';
+import type { Piece } from '../../lib/work';
+interface Props { pieces: Piece[]; label: string; eager?: number }
+const { pieces, label, eager = 0 } = Astro.props;
+---
+<div class="reel rv" data-reel data-carousel>
+  <ul class="reel__track" data-track data-rail aria-label={label}>
+    {pieces.map((p, i) => <li data-industry={p.industry ?? ''} data-type={p.type}><PieceCard piece={p} eager={i < eager} /></li>)}
+    {pieces.map((p) => <li class="reel__copy" data-industry={p.industry ?? ''} data-type={p.type}><PieceCard piece={p} copy /></li>)}
+  </ul>
+  <CarouselNav label={label} />
+</div>

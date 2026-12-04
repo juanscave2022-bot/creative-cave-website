@@ -1,12 +1,107 @@
-<dialog class="seat" id="seatDialog" aria-labelledby="seatTitle">
-  <div class="seat__in">
-    <div class="seat__head">
-      <h2 class="seat__title" id="seatTitle">Get a founder seat</h2>
-      <button class="seat__close" type="button" id="seatClose" aria-label="Close">&#10005;</button>
+---
+// The partner application. Every "Get a founder seat" and "Get started today" link opens it.
+// A short bear loader, then four small steps with the progress along the top, then a thank you.
+// It goes to email through Web3Forms: the access key lives in src/scripts/forms.js. Steps and motion: src/scripts/seat.js.
+// The bear is our Longevity Bear, standing alone on white: wave, jog (the loader loop), cheer and a face crop, in static/media/lbear-*. Facts and wins under the form: src/data/apply-facts.json.
+// TODO Lola: every line of copy in here is a builder draft.
+import Arrow from './Arrow.astro';
+import data from '../data/apply-facts.json';
+import { INSTAGRAM } from '../lib/site';
+const places = [
+  { v: 'At my place', t: 'At my place', d: 'Come to my office, practice or studio.' },
+  { v: 'I need a space', t: 'I need a space', d: 'Find me a room through your studio network.' },
+  { v: 'Not sure yet', t: 'Not sure yet', d: 'We can work it out on the call.' },
+];
+const times = ['Morning', 'Midday', 'Afternoon', 'Evening'];
+---
+<dialog class="seat app" id="seatDialog" aria-labelledby="seatTitle">
+  <div class="app__load" data-app-load aria-hidden="true">
+    <video class="app__jog" muted loop playsinline preload="auto" poster="/media/lbear-jog.jpg" src="/media/lbear-jog.mp4" width="520" height="520" data-app-jog></video>
+    <span class="app__dots"><i></i><i></i><i></i></span>
+    <p>Getting your application ready</p>
+  </div>
+
+  <div class="app__in">
+    <header class="app__top">
+      <div class="app__head">
+        <h2 class="app__title" id="seatTitle">Partner application</h2>
+        <span class="app__count" data-app-count aria-live="polite">Step 1 of 4</span>
+        <button class="seat__close" type="button" id="seatClose" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="app__bar" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" data-app-bar>
+        <span class="app__fill"></span>
+        <img class="app__runner" src="/media/lbear-face.jpg" alt="" width="160" height="160">
+      </div>
+    </header>
+
+    <div class="app__stage">
+      <form id="seatForm" novalidate>
+        <fieldset class="app__step" data-step>
+          <legend class="app__say app__say--hi"><img src="/media/lbear-wave.jpg" alt="" width="520" height="520"><span><b>Hi, I'm the Longevity Bear.</b> I'll walk you through this. It takes about a minute. What should I call you?</span></legend>
+          <div class="wform">
+            <label>First name<input type="text" name="first_name" autocomplete="given-name" required></label>
+            <label>Last name<input type="text" name="last_name" autocomplete="family-name" required></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="app__step" data-step hidden>
+          <legend class="app__say"><img src="/media/lbear-face.jpg" alt="" width="160" height="160"><span><b>Good to meet you<span data-app-name></span>.</b> Tell me about the business.</span></legend>
+          <div class="wform">
+            <label class="wform__wide">Name of the company<input type="text" name="company" autocomplete="organization" required></label>
+            <label class="wform__wide">Instagram handle<span class="app__at"><i aria-hidden="true">@</i><input type="text" name="instagram" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="yourbrand" required></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="app__step" data-step hidden>
+          <legend class="app__say"><img src="/media/lbear-face.jpg" alt="" width="160" height="160"><span><b>Where are we recording?</b> We can come to you, or find you a room.</span></legend>
+          <div class="app__opts" role="radiogroup" aria-label="Where are we recording">
+            {places.map((p) => (
+              <label class="app__opt"><input type="radio" name="recording_location" value={p.v} required><span><b>{p.t}</b><small>{p.d}</small></span></label>
+            ))}
+          </div>
+          <p class="app__hint">Packages vary depending on whether we come to you or use studio space. We'll go over that with you on the call.</p>
+        </fieldset>
+
+        <fieldset class="app__step" data-step hidden>
+          <legend class="app__say"><img src="/media/lbear-face.jpg" alt="" width="160" height="160"><span><b>Last one.</b> How do we reach you, and when is a good time for a call?</span></legend>
+          <div class="wform">
+            <label>Phone number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(407) 555-0100" required></label>
+            <label>Email<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@company.com" required></label>
+          </div>
+          <div class="app__chips" role="radiogroup" aria-label="Best time for a call">
+            {times.map((t) => <label class="app__chip"><input type="radio" name="best_time" value={t} required><span>{t}</span></label>)}
+          </div>
+          <div class="wform app__gap">
+            <label class="wform__wide">A day or time you'd like<input type="text" name="desired_time" placeholder="Tuesday after 2, for example" required></label>
+          </div>
+        </fieldset>
+
+        <input class="wform__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="app__err" data-app-err role="alert" hidden></p>
+        <div class="app__nav">
+          <button class="btn btn--ghost" type="button" data-app-back hidden>Back</button>
+          <button class="btn btn--navy" type="submit" data-app-next><span data-app-next-label>Next</span> <Arrow /></button>
+        </div>
+      </form>
+
+      <div class="app__done" data-form-ok hidden role="status" tabindex="-1">
+        <img src="/media/lbear-cheer.jpg" alt="The Longevity Bear jumps with both arms in the air." width="520" height="520">
+        <h3>That's it<span data-app-name></span>. You're in.</h3>
+        <p>We have your application and we'll reach out to you shortly to set up a call.</p>
+        <button class="btn btn--ghost" type="button" data-app-close>Back to the site</button>
+      </div>
+      <p class="form-note form-note--err" data-form-off hidden>The form is not connected yet. Send us a message on <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a> and we'll talk.</p>
+      <p class="form-note form-note--err" data-form-err hidden role="alert">That did not go through. Please try again, or send us a message on <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
     </div>
-    <p class="seat__lede">Founding seats are open this winter for Orlando business owners who want a show of their own. Tell us a little about your business and Juan will reach out to you personally.</p>
-    <!-- TODO before launch (CRE-14): paste the HoneyBook lead form embed code inside #seatEmbed, or set FOUNDER_FORM_URL in the script to its share link. Until then the note below says so plainly. -->
-    <div class="seat__embed" id="seatEmbed"></div>
-    <p class="form-note form-note--err" id="seatNote">The form is not connected yet. Send us a message on <a href="https://www.instagram.com/creativecave.io/" target="_blank" rel="noopener noreferrer">Instagram</a> and we'll talk.</p>
+
+    <footer class="app__foot">
+      <div class="app__facts" data-app-facts>
+        <span class="app__know">Did you know</span>
+        {data.facts.map((f, i) => <p class:list={['app__fact', i === 0 && 'is-on']}>{f.text} <cite>{f.source}</cite></p>)}
+      </div>
+      <ul class="app__wins">
+        {data.wins.map((w) => <li><b>{w.n}</b><span>{w.label}</span></li>)}
+      </ul>
+    </footer>
   </div>
 </dialog>

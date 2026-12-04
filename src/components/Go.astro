@@ -1,0 +1,7 @@
+---
+// A navy button that opens the partner application. Sits at the end of a section or paragraph. White on hover.
+import Arrow from './Arrow.astro';
+interface Props { label?: string; center?: boolean; rv?: boolean }
+const { label = 'Get started today', center, rv } = Astro.props;
+---
+<p class:list={['go-row', center && 'go-row--center', rv && 'rv']}><a class="go" href="#seat" data-founder-link aria-haspopup="dialog" aria-controls="seatDialog">{label} <Arrow /></a></p>

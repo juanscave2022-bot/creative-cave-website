@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { getBrandPages, getClearedBrands, brandUrl } from './work';
+import { getBrandPages } from './work';
 
 export const LANES = {
   content: { title: 'Content', line: 'Made in the room, made for the feed.' },
@@ -27,8 +27,7 @@ export async function getGuides() { return (await getCollection('guides')).filte
 
 export const serviceUrl = (id: string) => `/services/${id}/`;
 export const industryUrl = (id: string) => `/who-we-help/${id}/`;
-export const areaUrl = (id: string) => (id === 'orlando' ? '/orlando/' : `/orlando/${id}/`);
-export const workUrl = brandUrl;
+export const areaUrl = (id: string) => `/${id}/`;
 export const episodeUrl = (id: string) => `/the-cave/${id}/`;
 export const guideUrl = (id: string) => `/learn/${id}/`;
 
@@ -52,32 +51,28 @@ export async function getMenus(): Promise<Menu[]> {
       id: 'work', label: 'Work', size: 'wide',
       columns: WORK_COLUMNS.map((c, i) => ({
         key: c.key, title: c.title, line: c.line, tone: (['navy', 'white', 'coral'] as const)[i],
-        // Six per column at most. The All work link below carries the rest.
-        items: work.filter((w) => w.types.includes(c.key)).slice(0, 6).map((w) => ({ title: w.name, line: w.cleared ? w.countLine : 'NOT CLEARED', href: workUrl(w.id), icon: c.key === 'bts' ? 'i-cam' : 'i-play' })),
+// By industry, never by client name.
+        items: industries.filter((i) => work.some((w) => w.data.industry === i.id && w.types.includes(c.key))).map((i) => ({ title: i.data.title, line: i.data.line, href: `/work/?industry=${i.id}#reel`, icon: i.data.icon })),
         empty: 'More work coming soon.',
       })),
       foot: [
         { title: 'All work', line: 'Everything we can show', href: '/work/', icon: 'i-grid' },
         { title: 'Behind the scenes', line: 'How the work gets made', href: '/work/#behind-the-scenes', icon: 'i-cam' },
-        { title: 'Trusted by', line: 'Shared with permission', href: '/work/#trusted-by', icon: 'i-check' },
+        { title: 'Trusted by', line: 'The brands we work with', href: '/work/#trusted-by', icon: 'i-check' },
+        { title: 'Request specific work', line: 'Tell us your industry', href: '/work/#request', icon: 'i-chat' },
       ],
     },
     {
       id: 'who', label: 'Who we help', size: 'wide',
       columns: [
         { key: 'industry', title: 'By industry', line: 'The kinds of businesses we know best.', tone: 'navy', items: industries.map((i) => ({ title: i.data.title, line: i.data.line, href: industryUrl(i.id), icon: i.data.icon })) },
-        { key: 'area', title: 'By area', line: 'Orlando and the neighborhoods around it.', tone: 'white', items: areas.map((a) => ({ title: a.data.title, line: a.data.line, href: areaUrl(a.id), icon: 'i-search' })) },
       ],
       foot: [],
-      feature: { title: 'Longevity centers', line: industries.find((i) => i.id === 'longevity-centers')!.data.line, href: industryUrl('longevity-centers'), image: '/media/m-lobby.jpg', alt: 'The lobby of a longevity center, with a brand video looping on the wall screen.' },
+      feature: { title: 'Longevity centers', line: industries.find((i) => i.id === 'longevity-centers')!.data.line, href: industryUrl('longevity-centers'), image: '/media/m-lv-lobby.jpg', alt: 'The Creative Cave bear talks with two clinicians in white coats in the lobby of a longevity center.' },
     },
     {
-      id: 'cave', label: 'The Cave', size: 'small',
-      columns: [{ key: 'cave', title: 'The Cave', line: 'Our own show.', tone: 'navy', items: [
-        { title: 'Episodes', line: 'Watch and read every conversation', href: '/the-cave/#episodes', icon: 'i-play' },
-        { title: 'Guests', line: 'Orlando business owners, by invitation', href: '/the-cave/#guests', icon: 'i-chat' },
-        { title: 'About the show', line: 'Hosted by Juan Mejia', href: '/the-cave/#about', icon: 'i-mic' },
-      ] }],
+      id: 'cities', label: 'Cities', size: 'small',
+      columns: [{ key: 'area', title: 'Cities', line: 'The cities we work in.', tone: 'navy', items: areas.map((a) => ({ title: a.data.title, line: a.data.line, href: areaUrl(a.id), icon: 'i-search' })) }],
       foot: [],
     },
     {
@@ -95,18 +90,15 @@ export async function getMenus(): Promise<Menu[]> {
 export type PageRef = { url: string; title: string; line: string };
 /** Every indexable page, for the sitemap and llms.txt. */
 export async function getAllPages(): Promise<PageRef[]> {
-  const [services, industries, areas, work, episodes, guides] = await Promise.all([getServices(), getIndustries(), getAreas(), getClearedBrands(), getCollection('episodes'), getCollection('guides')]);
+  const [services, industries, areas, work, episodes, guides] = await Promise.all([getServices(), getIndustries(), getAreas(), Promise.resolve([]), getCollection('episodes'), getCollection('guides')]);
   return [
     { url: '/', title: 'Creative Cave', line: 'Video podcasts for Orlando business owners, and the studio behind them.' },
     { url: '/services/', title: 'Services', line: 'Content, brand and systems under one roof.' },
     ...services.map((s) => ({ url: serviceUrl(s.id), title: s.data.title, line: s.data.line })),
-    { url: '/work/', title: 'Work', line: 'Video podcasts and social content, shared with permission.' },
-    ...work.filter((w) => w.hasPage).map((w) => ({ url: workUrl(w.id), title: w.name, line: w.data.summary ?? '' })),
+    { url: '/work/', title: 'Work', line: 'Video podcasts and social content, sorted by industry.' },
     { url: '/who-we-help/', title: 'Who we help', line: 'The industries Creative Cave works with.' },
     ...industries.map((i) => ({ url: industryUrl(i.id), title: i.data.title, line: i.data.line })),
-    ...areas.map((a) => ({ url: areaUrl(a.id), title: a.id === 'orlando' ? 'Orlando' : `${a.data.title}, Orlando`, line: a.data.line })),
-    { url: '/the-cave/', title: 'The Cave', line: 'Our own show, hosted by Juan Mejia.' },
-    ...episodes.filter((e) => !e.data.draft).map((e) => ({ url: episodeUrl(e.id), title: e.data.title, line: e.data.summary })),
+    ...areas.map((a) => ({ url: areaUrl(a.id), title: a.data.title, line: a.data.line })),
     { url: '/learn/', title: 'Learn', line: 'Guides from the studio.' },
     ...guides.filter((g) => !g.data.draft).map((g) => ({ url: guideUrl(g.id), title: g.data.title, line: g.data.line })),
     { url: '/faq/', title: 'FAQ', line: 'The questions we hear most.' },

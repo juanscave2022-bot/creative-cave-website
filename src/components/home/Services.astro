@@ -1,4 +1,5 @@
 ---
+import Go from '../Go.astro';
 import { getLane, serviceUrl, LANES, type LaneKey } from '../../lib/content';
 const lanes = await Promise.all((Object.keys(LANES) as LaneKey[]).map(async (k) => ({ key: k, ...LANES[k], items: await getLane(k) })));
 const ongoing = await getLane('ongoing');
@@ -38,5 +39,6 @@ const ongoing = await getLane('ongoing');
         <li><svg class="ico"><use href="#i-check"/></svg><div><b>Your approval</b><span>Nothing goes out until you say so</span></div></li>
       </ul>
     </div>
+    <Go center rv />
   </div>
 </section>

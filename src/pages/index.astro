@@ -10,10 +10,9 @@ import Bento from '../components/home/Bento.astro';
 import Systems from '../components/home/Systems.astro';
 import Belief from '../components/home/Belief.astro';
 import Who from '../components/home/Who.astro';
-import Cave from '../components/home/Cave.astro';
+import Cities from '../components/home/Cities.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
-import WorkStrip from '../components/work/WorkStrip.astro';
 import faq from '../data/home-faq.json';
 ---
 <Layout
@@ -34,8 +33,7 @@ import faq from '../data/home-faq.json';
   <Systems />
   <Belief />
   <Who />
-  <Cave />
+  <Cities />
   <Faq items={faq} />
-  <WorkStrip heading="Shows we've made," type="podcast" limit={6} />
   <Cta />
 </Layout>

@@ -1,4 +1,6 @@
 ---
+import Journey from '../../components/Journey.astro';
+import Go from '../../components/Go.astro';
 import Page from '../../components/Page.astro';
 import RowList from '../../components/RowList.astro';
 import { getLane, getMenus, LANES } from '../../lib/content';
@@ -19,5 +21,7 @@ const faq = [
     <div class="after rv"><p class="after__head"><b>Then we stay with you.</b> Long after launch day.</p>
       <ul data-pop>{menu.foot.map((it) => <li><a class="rowlink" href={it.href}><svg class="ico"><use href={`#${it.icon}`}/></svg><div><b>{it.title}</b><span>{it.line}</span></div></a></li>)}</ul>
     </div>
+    <Go center rv />
   </div></section>
+  <Journey />
 </Page>
