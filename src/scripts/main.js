@@ -5,5 +5,6 @@ import loops from './loops.js';
 import seat from './seat.js';
 import page from './page.js';
 import menu from './menu.js';
+import work from './work.js';
 
-demo(); sky(); loops(); seat(); page(); menu();
+demo(); sky(); loops(); seat(); page(); menu(); work();

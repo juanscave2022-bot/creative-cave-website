@@ -13,6 +13,7 @@ import Who from '../components/home/Who.astro';
 import Cave from '../components/home/Cave.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
+import WorkStrip from '../components/work/WorkStrip.astro';
 import faq from '../data/home-faq.json';
 ---
 <Layout
@@ -35,5 +36,6 @@ import faq from '../data/home-faq.json';
   <Who />
   <Cave />
   <Faq items={faq} />
+  <WorkStrip heading="Shows we've made," type="podcast" limit={6} />
   <Cta />
 </Layout>

@@ -2,30 +2,65 @@
 import Page from '../../components/Page.astro';
 import Block from '../../components/Block.astro';
 import RowList from '../../components/RowList.astro';
-import { getMenus, getWork, workUrl } from '../../lib/content';
+import BrandCard from '../../components/work/BrandCard.astro';
+import PieceCard from '../../components/work/PieceCard.astro';
+import { getMenus, getIndustries } from '../../lib/content';
+import { getBrands, getBrandPages, piecesOf, brandUrl, TYPE_LABEL, type PieceType } from '../../lib/work';
 const menu = (await getMenus()).find((m) => m.id === 'work')!;
-const work = await getWork();
+const brands = await getBrandPages();
+const bts = piecesOf(brands, 'bts');
+const logos = (await getBrands()).filter((b) => b.cleared && b.data.logo);
+const industries = await getIndustries();
+const title = new Map(industries.map((i) => [i.id, i.data.title]));
+// Chips only for what there is something to show.
+const typeChips = (['podcast', 'social', 'bts'] as PieceType[]).filter((t) => brands.some((b) => b.types.includes(t)));
+const industryChips = industries.filter((i) => brands.some((b) => b.data.industry === i.id));
 const faq = [
-  { q: "Why don't you show more client work here?", a: 'We only share client work, names and logos with the client\'s written permission. Until we have it, the work stays off the site.' },
-  { q: 'What kinds of work do you make?', a: 'Podcast sets and episodes, social content, media days, and the automation and lead systems behind them.' },
-  { q: 'Can I hear how a show comes together before I start?', a: 'Yes. Get a founder seat and Juan will talk you through how a show comes together for a business like yours.' },
+  { q: "Why don't you show more client work here?", a: "We only share client work, names and logos with the client's written permission, and everyone on camera signs a release. Until we have both, the work stays off the site." },
+  { q: 'What kinds of work do you make?', a: 'Video podcasts first: the full show, then the clips we cut from it. We also film content days and media days, and design the brand, website and systems around them.' },
+  { q: 'Can I see how a show would work for my business?', a: 'Yes. Get a founder seat and Juan will walk you through how a show comes together for a business like yours.' },
 ];
 ---
-<Page path="/work/" title="Work | Creative Cave" description="Podcast sets, social content and automation work from Creative Cave, shared with each client's permission."
-  crumbs={[{ name: 'Work', url: '/work/' }]} eyebrow="Work" heading="Our work," headingEm="shared with permission." lede="Work we've made with clients, shared only when the client says yes in writing. That's why this page grows slowly." faq={faq}>
-  <section class="sec sec--tight"><div class="wrap">
-    <div class="lanes">
-      {menu.columns.map((c) => <RowList title={c.title} line={c.line} tone={c.tone === 'navy' ? 'content' : c.tone === 'white' ? 'brand' : 'systems'} items={c.items} empty="More work coming soon." />)}
-    </div>
+<Page path="/work/" title="Work | Creative Cave" description="Video podcasts and social content Creative Cave made with business owners, shared only with each client's written permission."
+  crumbs={[{ name: 'Work', url: '/work/' }]} eyebrow="Work" heading="Our work," headingEm="shared with permission."
+  lede="Shows and clips we've made with business owners, shared only when the client says yes in writing. The shows come first, because everything else starts with one conversation." faq={faq}>
+  <section class="sec sec--tight" id="all-work"><div class="wrap">
+    {brands.length ? (
+      <Fragment>
+        <nav class="filters rv" aria-label="Filter the work" data-filters>
+          <ul class="fchips" aria-label="By type">
+            <li><a class="fchip" href="/work/" data-filter="type" data-value="" aria-current="true">All</a></li>
+            {typeChips.map((t) => <li><a class="fchip" href={`/work/?type=${t}`} data-filter="type" data-value={t}>{TYPE_LABEL[t]}</a></li>)}
+          </ul>
+          {industryChips.length > 0 && (
+            <ul class="fchips" aria-label="By industry">
+              <li><a class="fchip" href="/work/" data-filter="industry" data-value="" aria-current="true">All industries</a></li>
+              {industryChips.map((i) => <li><a class="fchip" href={`/work/?industry=${i.id}`} data-filter="industry" data-value={i.id}>{i.data.title}</a></li>)}
+            </ul>
+          )}
+        </nav>
+        <ul class="wgrid rv" data-work-grid>
+          {brands.map((b) => <BrandCard brand={b} industryTitle={b.data.industry ? title.get(b.data.industry) : undefined} />)}
+        </ul>
+        <p class="form-note" data-work-empty hidden>Nothing here yet. More work goes up as clients say yes.</p>
+      </Fragment>
+    ) : (
+      <div class="lanes lanes--flush">
+        {menu.columns.map((c) => <RowList title={c.title} line={c.line} tone={c.tone === 'navy' ? 'content' : c.tone === 'white' ? 'brand' : 'systems'} items={c.items} empty="More work coming soon." />)}
+      </div>
+    )}
   </div></section>
   <Block id="behind-the-scenes" eyebrow="Behind the scenes" heading="How the work gets made." headingEm="In the room and in the edit.">
     <div class="prose rv">
       <p>This is where we'll show how a show gets made: the setup, the conversation in the room, the edit and the review. Behind-the-scenes from our own shoots, including The Cave, goes up here as we film it.</p>
     </div>
+    {bts.length > 0 && <ul class="rail rv" data-rail aria-labelledby="behind-the-scenes-title">{bts.map((p) => <li><PieceCard piece={p} /></li>)}</ul>}
   </Block>
   <Block id="trusted-by" eyebrow="Trusted by" heading="The people we work with." headingEm="Named only when they say yes.">
-    {work.length
-      ? <ul class="logos rv" data-pop>{work.map((w) => <li><a href={workUrl(w.id)}><img src={`/logos/${w.data.logo}`} alt={w.data.name} loading="lazy" decoding="async"></a></li>)}</ul>
+    {logos.length
+      ? <ul class="logos rv" data-pop>{logos.map((b) => <li>{b.hasPage
+          ? <a href={brandUrl(b.id)}><img src={`/logos/${b.data.logo}`} alt={`${b.name} logo`} loading="lazy" decoding="async"></a>
+          : <img src={`/logos/${b.data.logo}`} alt={`${b.name} logo`} loading="lazy" decoding="async">}</li>)}</ul>
       : <p class="form-note">More work coming soon.</p>}
   </Block>
 </Page>

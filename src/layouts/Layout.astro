@@ -5,6 +5,7 @@ import Nav from '../components/Nav.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Footer from '../components/Footer.astro';
 import SeatDialog from '../components/SeatDialog.astro';
+import PlayerDialog from '../components/work/PlayerDialog.astro';
 import { getAreas, getMenus } from '../lib/content';
 import { SITE, NAME, OG_IMAGE, abs } from '../lib/site';
 import { siteGraph, breadcrumbNode, faqNode, type Crumb, type Qa } from '../lib/schema';
@@ -70,6 +71,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <Footer />
 <MobileMenu menus={menus} />
 <SeatDialog />
+<PlayerDialog />
 <script>import '../scripts/main.js';</script>
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </body>

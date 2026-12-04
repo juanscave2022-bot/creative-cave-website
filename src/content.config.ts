@@ -47,18 +47,37 @@ export const collections = {
       faq,
     }),
   }),
-  // Only entries with permission: true render anywhere: menus, pages, sitemap, schema.
+  // One file per brand. A brand renders only with permission: true and a permissionDate.
+  // A piece renders only with released: true (everyone on camera signed, patients included).
+  // The gate itself lives in src/lib/work.ts. Never put Frame.io or Instagram links here.
   work: defineCollection({
     loader: md('work'),
     schema: z.object({
       name: z.string(),
-      category: z.enum(['podcast', 'social', 'automation', 'media-day']).nullable().default(null),
-      logo: z.string(),            // file name inside /logos at the repo root. Published only once permission is true.
+      people: z.array(z.object({ name: z.string(), role: z.string().optional() })).default([]),
+      industry: z.string().nullable().default(null),      // an id from src/content/industries
+      services: z.array(z.string()).default([]),          // ids from src/content/services
+      logo: z.string().nullable().default(null),          // file name inside /logos at the repo root
       permission: z.boolean().default(false),
       permissionDate: z.coerce.date().nullable().default(null),
-      summary: z.string().nullable().default(null),
-      links: z.array(z.object({ label: z.string(), url: z.string() })).nullable().default([]),
+      featured: z.boolean().default(false),
+      order: z.number().default(99),
+      summary: z.string().nullable().default(null),       // Lola writes it once permission is on file
       faq,
+      pieces: z.array(z.object({
+        id: z.string(),
+        type: z.enum(['podcast', 'social', 'bts']),
+        title: z.string().nullable().default(null),
+        file: z.string().nullable().default(null),        // path under /media/work/<brand>/
+        preview: z.string().nullable().default(null),     // the 6 second silent loop
+        poster: z.string().nullable().default(null),
+        aspect: z.enum(['9:16', '16:9', '1:1']).default('9:16'),
+        duration: z.string().nullable().default(null),    // ISO 8601, for example PT2M30S
+        uploadDate: z.coerce.date().nullable().default(null),
+        captions: z.enum(['burned', 'vtt']).default('burned'),
+        vtt: z.string().nullable().default(null),
+        released: z.boolean().default(false),
+      })).default([]),
     }),
   }),
   episodes: defineCollection({

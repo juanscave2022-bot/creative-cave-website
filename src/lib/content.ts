@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { getBrandPages, getClearedBrands, brandUrl } from './work';
 
 export const LANES = {
   content: { title: 'Content', line: 'Made in the room, made for the feed.' },
@@ -8,9 +9,9 @@ export const LANES = {
 export type LaneKey = keyof typeof LANES;
 
 export const WORK_COLUMNS = [
-  { key: 'podcast', title: 'Podcast sets', line: 'Shows we set up and record.' },
-  { key: 'social', title: 'Social content', line: 'Made for the feed, at volume.' },
-  { key: 'automation', title: 'Automation and leads', line: 'Systems that keep running.' },
+  { key: 'podcast', title: 'Podcasts', line: 'Full shows, recorded as a real conversation.' },
+  { key: 'social', title: 'Social content', line: 'Clips and posts cut for each platform.' },
+  { key: 'bts', title: 'Behind the scenes', line: 'In the room and in the edit.' },
 ] as const;
 
 const byOrder = (a: any, b: any) => a.data.order - b.data.order;
@@ -21,15 +22,13 @@ export async function getServices() { return (await getCollection('services')).s
 export async function getLane(lane: string) { return (await getServices()).filter((s) => s.data.lane === lane); }
 export async function getIndustries() { return (await getCollection('industries')).sort(byOrder); }
 export async function getAreas() { return (await getCollection('areas')).sort(byOrder); }
-/** Work with written permission on file. Nothing else may render anywhere. */
-export async function getWork() { return (await getCollection('work')).filter((w) => w.data.permission === true && w.data.category); }
 export async function getEpisodes() { return (await getCollection('episodes')).filter((e) => showDrafts || !e.data.draft); }
 export async function getGuides() { return (await getCollection('guides')).filter((g) => showDrafts || !g.data.draft); }
 
 export const serviceUrl = (id: string) => `/services/${id}/`;
 export const industryUrl = (id: string) => `/who-we-help/${id}/`;
 export const areaUrl = (id: string) => (id === 'orlando' ? '/orlando/' : `/orlando/${id}/`);
-export const workUrl = (id: string) => `/work/${id}/`;
+export const workUrl = brandUrl;
 export const episodeUrl = (id: string) => `/the-cave/${id}/`;
 export const guideUrl = (id: string) => `/learn/${id}/`;
 
@@ -39,7 +38,7 @@ export type Menu = { id: string; label: string; size: 'wide' | 'small'; columns:
 
 /** The five top-bar menus. Desktop panels and the mobile sheet both read this. */
 export async function getMenus(): Promise<Menu[]> {
-  const [services, industries, areas, work] = await Promise.all([getServices(), getIndustries(), getAreas(), getWork()]);
+  const [services, industries, areas, work] = await Promise.all([getServices(), getIndustries(), getAreas(), getBrandPages()]);
   const svc = (lane: string): Item[] => services.filter((s) => s.data.lane === lane).map((s) => ({ title: s.data.title, line: s.data.line, href: serviceUrl(s.id), icon: s.data.icon }));
   const tone = { content: 'navy', brand: 'white', systems: 'coral' } as const;
   return [
@@ -53,7 +52,8 @@ export async function getMenus(): Promise<Menu[]> {
       id: 'work', label: 'Work', size: 'wide',
       columns: WORK_COLUMNS.map((c, i) => ({
         key: c.key, title: c.title, line: c.line, tone: (['navy', 'white', 'coral'] as const)[i],
-        items: work.filter((w) => w.data.category === c.key).map((w) => ({ title: w.data.name, line: w.data.summary ?? '', href: workUrl(w.id), icon: 'i-play' })),
+        // Six per column at most. The All work link below carries the rest.
+        items: work.filter((w) => w.types.includes(c.key)).slice(0, 6).map((w) => ({ title: w.name, line: w.cleared ? w.countLine : 'NOT CLEARED', href: workUrl(w.id), icon: c.key === 'bts' ? 'i-cam' : 'i-play' })),
         empty: 'More work coming soon.',
       })),
       foot: [
@@ -95,13 +95,13 @@ export async function getMenus(): Promise<Menu[]> {
 export type PageRef = { url: string; title: string; line: string };
 /** Every indexable page, for the sitemap and llms.txt. */
 export async function getAllPages(): Promise<PageRef[]> {
-  const [services, industries, areas, work, episodes, guides] = await Promise.all([getServices(), getIndustries(), getAreas(), getWork(), getCollection('episodes'), getCollection('guides')]);
+  const [services, industries, areas, work, episodes, guides] = await Promise.all([getServices(), getIndustries(), getAreas(), getClearedBrands(), getCollection('episodes'), getCollection('guides')]);
   return [
     { url: '/', title: 'Creative Cave', line: 'Video podcasts for Orlando business owners, and the studio behind them.' },
     { url: '/services/', title: 'Services', line: 'Content, brand and systems under one roof.' },
     ...services.map((s) => ({ url: serviceUrl(s.id), title: s.data.title, line: s.data.line })),
-    { url: '/work/', title: 'Work', line: 'Client work shared with permission.' },
-    ...work.map((w) => ({ url: workUrl(w.id), title: w.data.name, line: w.data.summary ?? '' })),
+    { url: '/work/', title: 'Work', line: 'Video podcasts and social content, shared with permission.' },
+    ...work.filter((w) => w.hasPage).map((w) => ({ url: workUrl(w.id), title: w.name, line: w.data.summary ?? '' })),
     { url: '/who-we-help/', title: 'Who we help', line: 'The industries Creative Cave works with.' },
     ...industries.map((i) => ({ url: industryUrl(i.id), title: i.data.title, line: i.data.line })),
     ...areas.map((a) => ({ url: areaUrl(a.id), title: a.id === 'orlando' ? 'Orlando' : `${a.data.title}, Orlando`, line: a.data.line })),

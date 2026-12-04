@@ -1,0 +1,16 @@
+---
+// A poster frame for one piece: the real still when the brand is cleared, a grey placeholder otherwise.
+// The silent preview loop sits on top and is started by scripts/loops.js only while it is on screen.
+import type { Piece } from '../../lib/work';
+interface Props { piece: Piece | null; cleared: boolean; shape?: 'card' | 'piece'; eager?: boolean }
+const { piece, cleared, shape = 'piece', eager = false } = Astro.props;
+const aspect = shape === 'card' ? 'card' : (piece?.aspect ?? '9:16').replace(':', 'x');
+const size = { '9x16': [720, 1280], '16x9': [1280, 720], '1x1': [720, 720], card: [720, 900] }[aspect] as [number, number];
+---
+<span class:list={['shot', `shot--${aspect}`]}>
+  {piece?.poster
+    ? <img src={piece.poster} alt={piece.alt} width={size[0]} height={size[1]} loading={eager ? 'eager' : 'lazy'} decoding="async">
+    : <span class="shot__ph" aria-hidden="true"></span>}
+  {piece?.preview && <video class="loop shot__loop" muted loop playsinline preload="none" data-src={piece.preview} aria-hidden="true" tabindex="-1"></video>}
+  {!cleared && <span class="shot__flag">NOT CLEARED</span>}
+</span>

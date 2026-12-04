@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Page from '../../components/Page.astro';
 import Art from '../../components/Art.astro';
+import WorkStrip from '../../components/work/WorkStrip.astro';
 import { getServices, getAreas, serviceUrl, LANES } from '../../lib/content';
 import { serviceNode } from '../../lib/schema';
 import { DRAFT } from '../../lib/site';
@@ -28,4 +29,6 @@ const description = d.description ?? `${d.title} from Creative Cave in Orlando, 
     </div>
     <Art art={d.art} motion={d.artMotion} />
   </div></section>
+  {entry.id === 'video-podcasts' && <WorkStrip slot="work" heading="Shows we've made," type="podcast" />}
+  {entry.id === 'social-content-at-volume' && <WorkStrip slot="work" heading="Clips we've cut," show="clips" type="social" />}
 </Page>

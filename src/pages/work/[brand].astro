@@ -1,0 +1,61 @@
+---
+import Page from '../../components/Page.astro';
+import Block from '../../components/Block.astro';
+import PieceCard from '../../components/work/PieceCard.astro';
+import { getServices, getIndustries, serviceUrl, industryUrl } from '../../lib/content';
+import { getBrandPages, brandUrl, brandDescription, type Brand } from '../../lib/work';
+import { videoNode } from '../../lib/schema';
+// Only brands that pass the gate in src/lib/work.ts get a page.
+export async function getStaticPaths() { return (await getBrandPages()).map((brand) => ({ params: { brand: brand.id }, props: { brand } })); }
+const { brand } = Astro.props as { brand: Brand };
+const d = brand.data;
+const path = brandUrl(brand.id);
+const description = brandDescription(brand);
+const industry = d.industry ? (await getIndustries()).find((i) => i.id === d.industry) : undefined;
+const lower = industry ? industry.data.title.charAt(0).toLowerCase() + industry.data.title.slice(1) : '';
+const services = (await getServices()).filter((s) => d.services.includes(s.id));
+const of = (t: string) => brand.pieces.filter((p) => p.type === t);
+const show = of('podcast'), clips = of('social'), bts = of('bts');
+// The lead piece plays in the header, so it is not repeated in its own row.
+const rest = (list: typeof show) => list.filter((p) => p !== brand.lead);
+// A person who is on camera for another brand that may also render.
+const others = (await getBrandPages()).filter((b) => b.id !== brand.id);
+const also = d.people.flatMap((p) => others.filter((b) => b.data.people.some((q) => q.name === p.name)).map((b) => ({ person: p.name, brand: b })));
+const faq = [
+  { q: `Did ${brand.name} approve this page?`, a: `Yes. ${brand.name} gave us written permission to share this work, and everyone on camera signed a release.` },
+  { q: 'Can you make something like this for my business?', a: 'Yes. Get a founder seat and Juan will walk you through how a show would work for a business like yours.' },
+  ...d.faq,
+];
+const schema = brand.cleared ? brand.pieces.map((p) => videoNode(path, p, description)).filter(Boolean) as object[] : [];
+---
+<Page path={path} title={`${brand.name} | Work | Creative Cave`} description={description}
+  crumbs={[{ name: 'Work', url: '/work/' }, { name: brand.name, url: path }]}
+  eyebrow={industry ? `Work · ${industry.data.title}` : 'Work'} heading={brand.name} headingEm="" lede={d.summary ?? ''}
+  faq={faq} schema={schema} related={false} noindex={!brand.cleared}>
+  <div slot="hero" class="whero rv">
+    {brand.peopleLine && <p class="whero__people">{brand.peopleLine}</p>}
+    {brand.lead && <div class:list={['whero__lead', `whero__lead--${brand.lead.aspect.replace(':', 'x')}`]}><PieceCard piece={brand.lead} eager caption={false} /></div>}
+  </div>
+  {rest(show).length > 0 && (
+    <Block id="the-show" tight heading="The show," headingEm="one conversation, start to finish.">
+      <ul class:list={['rail', 'rv', show.some((p) => p.aspect === '16:9') && 'rail--wide']} data-rail aria-labelledby="the-show-title">{rest(show).map((p) => <li><PieceCard piece={p} /></li>)}</ul>
+    </Block>
+  )}
+  {rest(clips).length > 0 && (
+    <Block id="the-clips" tight={rest(show).length === 0} heading="The clips," headingEm="cut for the feed.">
+      <ul class="rail rv" data-rail aria-labelledby="the-clips-title">{rest(clips).map((p) => <li><PieceCard piece={p} /></li>)}</ul>
+    </Block>
+  )}
+  {rest(bts).length > 0 && (
+    <Block id="behind-the-scenes" heading="Behind the scenes," headingEm="how it got made.">
+      <ul class="rail rv" data-rail aria-labelledby="behind-the-scenes-title">{rest(bts).map((p) => <li><PieceCard piece={p} /></li>)}</ul>
+    </Block>
+  )}
+  <Block id="what-we-made" heading="What we made">
+    <div class="rv">
+      {services.length > 0 && <ul class="tags" data-pop>{services.map((s) => <li><a href={serviceUrl(s.id)}>{s.data.title}</a></li>)}</ul>}
+      {industry && <p class="wmade"><b>Who we help:</b> <a href={industryUrl(industry.id)}>See how we work with {lower}.</a></p>}
+      {also.map((a) => <p class="wmade">{a.person} also appears in our work with <a href={brandUrl(a.brand.id)}>{a.brand.name}</a>.</p>)}
+    </div>
+  </Block>
+</Page>

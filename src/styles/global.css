@@ -641,3 +641,90 @@ html.is-locked{overflow:hidden}
 .foot__col h3{margin:0 0 10px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 @media (max-width:720px){.foot__col h3{margin-bottom:8px}}
 .acc__label,.mega__col header p{color:var(--dim)}
+
+/* =============================================================
+   CLIENT WORK
+   Brand cards, piece cards, rails, filter chips and the player.
+   Same tokens as the rest of the site. Nothing here is coral
+   except the dev-only NOT CLEARED flag.
+   ============================================================= */
+.shot{position:relative;display:block;overflow:hidden;border-radius:var(--r-md);background:var(--grey);box-shadow:inset 0 0 0 1px var(--line)}
+.shot--9x16{aspect-ratio:9/16}
+.shot--16x9{aspect-ratio:16/9}
+.shot--1x1{aspect-ratio:1}
+.shot--card{aspect-ratio:4/5}
+.shot img,.shot__loop,.shot__ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot__ph{background:linear-gradient(160deg,#F4F6F8,#E4E9EE)}
+.shot__flag{position:absolute;left:8px;top:8px;padding:3px 8px;border-radius:6px;background:var(--coral);color:#fff;font-size:11px;font-weight:600;letter-spacing:.04em}
+
+.wgrid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px;margin:28px 0 0;padding:0}
+.wcard[hidden]{display:none}
+.wcard a{display:block;color:inherit;text-decoration:none;border-radius:var(--r-md)}
+.wcard .shot{transition:transform .5s var(--soft),box-shadow .3s}
+.wcard a:hover .shot{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.wcard__body{display:flex;flex-direction:column;gap:2px;padding:12px 2px 0;font-size:.9rem;line-height:1.45;color:var(--dim)}
+.wcard__body b{font-size:1rem;font-weight:500;letter-spacing:-.02em;color:var(--navy)}
+.wcard__tag{align-self:flex-start;margin-top:8px;padding:3px 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-2);font-size:12px;color:var(--navy)}
+
+.filters{display:flex;flex-direction:column;gap:10px}
+.fchips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.fchip{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-2);font-size:14px;color:var(--navy);text-decoration:none;transition:background .2s,color .2s}
+.fchip:hover{background:var(--seal)}
+.fchip[aria-current="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.lanes--flush{margin-top:0}
+
+.rail{list-style:none;display:flex;gap:14px;margin:32px -24px 0;padding:4px 24px 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.rail>li{flex:0 0 200px;scroll-snap-align:start}
+.rail--wide>li{flex-basis:340px}
+.rail--cards>li{flex-basis:220px}
+.strip__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+
+.piece{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:var(--r-md)}
+.piece__frame{position:relative;display:block}
+.piece .shot{transition:transform .5s var(--soft),box-shadow .3s}
+.piece:hover .shot{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.piece__play{position:absolute;left:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--navy);box-shadow:0 6px 16px -6px rgba(7,45,89,.6);transition:transform .35s var(--soft)}
+.piece:hover .piece__play{transform:scale(1.06)}
+.piece__play svg{width:16px;height:16px;fill:#fff}
+.piece__title{display:block;padding:10px 2px 0;font-size:.9rem;line-height:1.4;color:var(--dim)}
+.piece:focus-visible,.wcard a:focus-visible,.fchip:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+
+.whero{margin-top:22px}
+.whero__people{font-size:1.05rem;color:var(--dim)}
+.whero__lead{margin:28px auto 0;max-width:760px}
+.whero__lead--9x16{max-width:300px}
+.whero__lead--1x1{max-width:440px}
+.whero__lead .shot{border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+.whero__lead .piece__play{left:50%;top:50%;bottom:auto;width:64px;height:64px;margin:-32px 0 0 -32px}
+.whero__lead .piece__play svg{width:22px;height:22px}
+.wmade{margin-top:18px;font-size:1.02rem;color:var(--dim)}
+.wmade b{font-weight:500;color:var(--navy)}
+.wmade a{color:var(--navy);text-underline-offset:4px}
+
+.player{width:min(calc(100% - 28px),960px);max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;color:var(--ink);box-shadow:var(--shadow-lg);overflow:hidden}
+.player[data-aspect="9:16"]{width:min(calc(100% - 28px),calc((100dvh - 110px) * 9 / 16),420px)}
+.player[data-aspect="1:1"]{width:min(calc(100% - 28px),calc(100dvh - 110px),640px)}
+.player::backdrop{background:rgba(7,45,89,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.player__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px}
+.player__title{font-size:.95rem;font-weight:500;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player__stage{background:#061F3E}
+.player video{width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 110px);background:#061F3E}
+.player[data-aspect="9:16"] video{aspect-ratio:9/16}
+.player[data-aspect="1:1"] video{aspect-ratio:1}
+
+@media (max-width:900px){
+  .wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .wgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .rail{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;scroll-padding:0 20px;gap:12px}
+  .rail>li{flex-basis:168px}
+  .rail--wide>li{flex-basis:280px}
+  .rail--cards>li{flex-basis:176px}
+  .fchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:2px 20px;scrollbar-width:none}
+  .fchip{white-space:nowrap;height:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wcard .shot,.piece .shot,.piece__play{transition:none}
+  .wcard a:hover .shot,.piece:hover .shot,.piece:hover .piece__play{transform:none}
+}

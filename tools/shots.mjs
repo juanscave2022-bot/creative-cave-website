@@ -1,6 +1,7 @@
 // Headless Chrome over the DevTools protocol. No dependencies.
 //   node tools/shots.mjs compare   -> section-by-section size check, new build vs the Nov 30 page
 //   node tools/shots.mjs shots     -> screenshots into design-drafts/mega-menu/
+//   node tools/shots.mjs work <slug> -> client work screenshots from the dev server into design-drafts/work-portfolio/
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -81,5 +82,31 @@ try {
     const pages = [['service', NEW + '/services/video-podcasts/'], ['services-index', NEW + '/services/'], ['industry', NEW + '/who-we-help/longevity-centers/'], ['area', NEW + '/orlando/winter-park/'],
       ['work', NEW + '/work/'], ['the-cave', NEW + '/the-cave/'], ['episode-draft', DEV + '/the-cave/draft-episode/'], ['learn', NEW + '/learn/'], ['guide-draft', DEV + '/learn/draft-guide/'], ['faq', NEW + '/faq/'], ['glossary', NEW + '/glossary/']];
     for (const [name, url] of pages) for (const w of [375, 1280]) await one(url, w, 900, `page-${name}-${w}.png`);
+  }
+  if (mode === 'workcheck') {
+    for (const path of ['/work/', `/work/${process.argv[3]}/`, '/who-we-help/dentists/', '/services/social-content-at-volume/', '/'])
+      for (const w of [320, 375, 768, 1280, 1440]) {
+        const p = await page(DEV + path, w, 900); await p.settle();
+        console.log(path, w, await p.run(`JSON.stringify({overflowX:document.documentElement.scrollWidth>innerWidth,strip:!!document.querySelector('#our-work'),cards:document.querySelectorAll('.wcard,[data-piece]').length})`));
+        await p.close();
+      }
+  }
+  if (mode === 'work') {
+    const slug = process.argv[3], out = 'design-drafts/work-portfolio';
+    rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
+    const one = async (url, w, h, file, { full = true, before } = {}) => {
+      const p = await page(url, w, h); await p.settle(); if (before) { await p.run(before); await sleep(600); }
+      await p.shot(join(out, file), full); await p.close(); console.log('  ' + file);
+    };
+    const see = (sel) => `document.documentElement.style.scrollBehavior='auto';document.querySelector('${sel}').scrollIntoView({block:'center'})`;
+    for (const w of [375, 1280]) {
+      const h = w < 600 ? 812 : 800;
+      await one(DEV + '/work/', w, 900, `work-${w}.png`);
+      await one(DEV + `/work/${slug}/`, w, 900, `brand-${w}.png`);
+      await one(DEV + `/work/${slug}/`, w, h, `player-${w}.png`, { full: false, before: `document.querySelector('[data-piece]').click()` });
+      await one(DEV + '/who-we-help/dentists/', w, h, `dentists-strip-${w}.png`, { full: false, before: see('#our-work') });
+      await one(DEV + '/', w, h, `home-row-${w}.png`, { full: false, before: see('#our-work') });
+      await one(DEV + '/', w, h, `work-menu-${w}.png`, { full: false, before: w < 600 ? `document.getElementById('menuOpen').click();[...document.querySelectorAll('.acc__btn')].find(b=>b.textContent.trim().startsWith('Work')).click()` : `document.querySelector('[data-menu="work"]').click()` });
+    }
   }
 } finally { chrome.kill(); }

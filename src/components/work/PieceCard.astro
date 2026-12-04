@@ -1,0 +1,17 @@
+---
+// One piece of work. A click opens the shared player dialog (PlayerDialog.astro, scripts/work.js).
+import Poster from './Poster.astro';
+import type { Piece } from '../../lib/work';
+interface Props { piece: Piece; eager?: boolean; caption?: boolean }
+const { piece, eager = false, caption = true } = Astro.props;
+---
+<button class:list={['piece', `piece--${piece.aspect.replace(':', 'x')}`]} type="button" data-piece
+  data-file={piece.file ?? ''} data-vtt={piece.captions === 'vtt' ? piece.vtt ?? '' : ''} data-poster={piece.poster ?? ''}
+  data-title={piece.label} data-brand={piece.brandName} data-aspect={piece.aspect}
+  aria-label={`Play ${piece.label}`} aria-haspopup="dialog" aria-controls="playerDialog">
+  <span class="piece__frame">
+    <Poster piece={piece} cleared={piece.cleared} eager={eager} />
+    <span class="piece__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 3.2v9.6L13 8z"/></svg></span>
+  </span>
+  {caption && <span class="piece__title">{piece.label}</span>}
+</button>

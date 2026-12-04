@@ -1,11 +1,15 @@
 ---
 name: "Toyota Gazoo Racing"
-category:
+people: []
+industry:
+services: []
 logo: toyota-gazoo-racing.png
 permission: false
 permissionDate:
+featured: false
+order: 27
 summary:
-links: []
+pieces: []
 ---
 
-Teddy: set category (podcast, social, automation or media-day), then permission: true and permissionDate once written permission is on file. Nothing here renders until then.
+Logo only. This brand is not on the work sheet, so it has no pieces and no page. Its logo joins the Trusted by wall once permission is true and permissionDate is set.

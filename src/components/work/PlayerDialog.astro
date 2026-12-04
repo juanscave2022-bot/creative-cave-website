@@ -1,0 +1,11 @@
+<!-- The one player for every piece of work. Same pattern as SeatDialog: a native dialog, Escape closes it,
+     and focus goes back to the card that opened it. The file loads only when the dialog opens. -->
+<dialog class="player" id="playerDialog">
+  <div class="player__bar">
+    <p class="player__title" id="playerTitle"></p>
+    <button class="seat__close" type="button" id="playerClose" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="player__stage" id="playerStage">
+    <video id="playerVideo" controls playsinline preload="none"></video>
+  </div>
+</dialog>

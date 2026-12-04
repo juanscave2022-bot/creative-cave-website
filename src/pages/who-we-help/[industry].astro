@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Page from '../../components/Page.astro';
 import Art from '../../components/Art.astro';
+import WorkStrip from '../../components/work/WorkStrip.astro';
 import { getIndustries, industryUrl } from '../../lib/content';
 import { DRAFT } from '../../lib/site';
 export async function getStaticPaths() { return (await getIndustries()).map((entry) => ({ params: { industry: entry.id }, props: { entry } })); }
@@ -23,4 +24,5 @@ const lower = d.title.charAt(0).toLowerCase() + d.title.slice(1);
     </div>
     <Art art={d.art ?? 'loop-approve'} motion={Boolean(d.art)} pos="100% 0%" />
   </div></section>
+  <WorkStrip slot="work" heading={`What we've made for ${lower},`} industry={entry.id} />
 </Page>

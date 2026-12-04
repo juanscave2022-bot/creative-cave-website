@@ -10,9 +10,9 @@ import type { Crumb, Qa } from '../lib/schema';
 interface Props {
   title: string; description: string; path: string; crumbs: Crumb[];
   eyebrow: string; heading: string; headingEm: string; lede: string;
-  faq?: Qa[]; schema?: object[]; relatedServices?: string[]; relatedIndustries?: string[]; noindex?: boolean;
+  faq?: Qa[]; schema?: object[]; relatedServices?: string[]; relatedIndustries?: string[]; noindex?: boolean; related?: boolean;
 }
-const { title, description, path, crumbs, eyebrow, heading, headingEm, lede, faq = [], schema = [], relatedServices, relatedIndustries, noindex } = Astro.props;
+const { title, description, path, crumbs, eyebrow, heading, headingEm, lede, faq = [], schema = [], relatedServices, relatedIndustries, noindex, related = true } = Astro.props;
 const allCrumbs = [{ name: 'Home', url: '/' }, ...crumbs];
 const items = faq.length ? faq : [1, 2, 3].map((n) => ({ q: `DRAFT: question ${n} for Lola to write`, a: DRAFT }));
 const services = await getServices();
@@ -29,8 +29,9 @@ const ind = (relatedIndustries?.length ? industries.filter((i) => relatedIndustr
           <ol>{allCrumbs.map((c, i) => <li>{i < allCrumbs.length - 1 ? <a href={c.url}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol>
         </nav>
         <span class="chip rv"><span class="chip__dot"></span><b>{eyebrow}</b></span>
-        <h1 class="rv">{heading} <em>{headingEm}</em></h1>
-        <p class="hero__sub rv">{lede}</p>
+        <h1 class="rv">{heading} {headingEm && <em>{headingEm}</em>}</h1>
+        {lede && <p class="hero__sub rv">{lede}</p>}
+        <slot name="hero" />
       </div>
     </div>
   </header>
@@ -38,7 +39,7 @@ const ind = (relatedIndustries?.length ? industries.filter((i) => relatedIndustr
     <slot />
   </main>
   <Faq items={items} />
-  <section class="sec" aria-labelledby="relatedTitle">
+  {related && <section class="sec" aria-labelledby="relatedTitle">
     <div class="wrap split split--top">
       <div class="rv">
         <span class="eyebrow">Keep going</span>
@@ -51,6 +52,7 @@ const ind = (relatedIndustries?.length ? industries.filter((i) => relatedIndustr
         <ul class="tags" data-pop>{ind.map((i) => <li><a href={industryUrl(i.id)}>{i.data.title}</a></li>)}</ul>
       </div>
     </div>
-  </section>
+  </section>}
+  <slot name="work" />
   <Cta />
 </Layout>
