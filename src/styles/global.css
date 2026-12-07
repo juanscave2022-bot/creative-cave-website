@@ -802,8 +802,10 @@ html.is-locked{overflow:hidden}
   .reel .shot,.reel .piece__brief{border-radius:22px}
   .wall{--tile:132px}
   .wall__track li{height:68px}
-  .wicons{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin-left:-18px;margin-right:-18px;padding:2px 18px;scrollbar-width:none}
-  .wicons a{white-space:nowrap}
+  .wicons{gap:7px;margin-top:24px}
+  .wicons li{flex:none;max-width:100%}
+  .wicons a{white-space:nowrap;height:36px;padding:0 12px 0 5px;gap:7px;font-size:13px}
+  .wicons .ico{width:26px;height:26px}
 }
 
 /* Action button at the end of a section (Go.astro). Opens the partner application. Navy, and white on hover. */
