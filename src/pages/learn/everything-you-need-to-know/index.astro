@@ -1,0 +1,27 @@
+---
+// DRAFT (CRE-340), not approved, do not deploy. The index of "Everything you need to know": one row per question group.
+import Go from '../../../components/Go.astro';
+import Page from '../../../components/Page.astro';
+import RowList from '../../../components/RowList.astro';
+import { OWNER_QUESTIONS, OWNER_QUESTIONS_URL, ownerQuestionUrl } from '../../../lib/owner-questions';
+const items = OWNER_QUESTIONS.map((g) => ({ title: g.question, line: g.line, href: ownerQuestionUrl(g.id), icon: g.icon }));
+const half = Math.ceil(items.length / 2);
+const faq = [
+  { q: 'Where do these questions come from?', a: 'From Orlando owners. Some were asked on calls with us, and the rest are the questions people type into Google before they start a show.' },
+  { q: "What if my question isn't here?", a: 'Ask us. Tap "Get a founder seat", tell us a little about your business, and Juan will reach out to you personally.' },
+  { q: 'Who writes the answers?', a: 'The Creative Cave team in Orlando, from how we actually make shows. If something changes, we change the answer.' },
+];
+---
+<Page path={OWNER_QUESTIONS_URL} title="Everything you need to know | Creative Cave"
+  description="Straight answers to what Orlando business owners ask us about video podcasts, social content and AI automation: cost, time, scripts, gear, guests and more."
+  crumbs={[{ name: 'Learn', url: '/learn/' }, { name: 'Everything you need to know', url: OWNER_QUESTIONS_URL }]}
+  eyebrow="Learn" heading="Everything you need to know." headingEm="Straight answers."
+  lede="The questions Orlando owners ask us about video podcasts, social content and automation, answered in a few lines each. Pick yours." faq={faq} relatedServices={['video-podcasts', 'social-content-at-volume', 'automation']}>
+  <section class="sec sec--tight"><div class="wrap">
+    <div class="lanes lanes--2">
+      <RowList title="Before you start" line="Cost, time, fit, scripts and what we do." tone="content" items={items.slice(0, half)} />
+      <RowList title="How it works" line="What you get, gear, guests, social content and automation." tone="brand" items={items.slice(half)} />
+    </div>
+    <Go center rv label="Get a founder seat" />
+  </div></section>
+</Page>

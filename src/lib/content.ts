@@ -81,7 +81,7 @@ export async function getMenus(): Promise<Menu[]> {
       columns: [{ key: 'learn', title: 'Learn', line: 'Plain answers from the studio.', tone: 'white', items: [
         { title: 'Guides', line: 'How-tos from the studio', href: '/learn/', icon: 'i-brush' },
         { title: 'FAQ', line: 'The questions we hear most', href: '/faq/', icon: 'i-chat' },
-        { title: 'Owner questions', line: 'Straight answers to what Orlando owners ask us', href: '/learn/owner-questions/', icon: 'i-check' },
+        { title: 'Everything you need to know', line: 'Straight answers to what Orlando owners ask us', href: '/learn/everything-you-need-to-know/', icon: 'i-check' },
         { title: 'Glossary', line: 'The words we use, in plain English', href: '/glossary/', icon: 'i-search' },
       ] }],
       foot: [],
