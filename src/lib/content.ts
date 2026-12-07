@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { getBrandPages } from './work';
+import { ownerQuestionPages } from './owner-questions';
 
 export const LANES = {
   content: { title: 'Content', line: 'Made in the room, made for the feed.' },
@@ -80,6 +81,7 @@ export async function getMenus(): Promise<Menu[]> {
       columns: [{ key: 'learn', title: 'Learn', line: 'Plain answers from the studio.', tone: 'white', items: [
         { title: 'Guides', line: 'How-tos from the studio', href: '/learn/', icon: 'i-brush' },
         { title: 'FAQ', line: 'The questions we hear most', href: '/faq/', icon: 'i-chat' },
+        { title: 'Owner questions', line: 'Straight answers to what Orlando owners ask us', href: '/learn/owner-questions/', icon: 'i-check' },
         { title: 'Glossary', line: 'The words we use, in plain English', href: '/glossary/', icon: 'i-search' },
       ] }],
       foot: [],
@@ -102,6 +104,7 @@ export async function getAllPages(): Promise<PageRef[]> {
     { url: '/learn/', title: 'Learn', line: 'Guides from the studio.' },
     ...guides.filter((g) => !g.data.draft).map((g) => ({ url: guideUrl(g.id), title: g.data.title, line: g.data.line })),
     { url: '/faq/', title: 'FAQ', line: 'The questions we hear most.' },
+    ...ownerQuestionPages(),
     { url: '/glossary/', title: 'Glossary', line: 'The words we use, in plain English.' },
   ];
 }

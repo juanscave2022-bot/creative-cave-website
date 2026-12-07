@@ -1,0 +1,24 @@
+---
+// DRAFT (CRE-340), not approved, do not deploy. One page per question group.
+// The short answer sits at the top, under the question. The other ways owners ask it follow as FAQ (FAQPage schema).
+import Go from '../../../components/Go.astro';
+import Page from '../../../components/Page.astro';
+import RowList from '../../../components/RowList.astro';
+import { OWNER_QUESTIONS, ownerQuestionUrl } from '../../../lib/owner-questions';
+export function getStaticPaths() { return OWNER_QUESTIONS.map((g) => ({ params: { group: g.id }, props: { g } })); }
+const { g } = Astro.props;
+const path = ownerQuestionUrl(g.id);
+const faq = [{ q: g.question, a: g.answer }, ...g.faq];
+const others = OWNER_QUESTIONS.filter((o) => o.id !== g.id).map((o) => ({ title: o.question, line: o.line, href: ownerQuestionUrl(o.id), icon: o.icon }));
+---
+<Page path={path} title={`${g.question} | Creative Cave`} description={g.description}
+  crumbs={[{ name: 'Learn', url: '/learn/' }, { name: 'Owner questions', url: '/learn/owner-questions/' }, { name: g.crumb, url: path }]}
+  eyebrow="Owner questions" heading={g.question} headingEm="" lede={g.answer} faq={faq} relatedServices={g.services}>
+  <section class="sec sec--tight"><div class="wrap">
+    <div class="lanes lanes--2">
+      <RowList title="Read more" line="Where we go deeper on this." tone="content" items={g.more} />
+      <RowList title="Other owner questions" line="Straight answers, a few lines each." tone="brand" items={others} />
+    </div>
+    <Go center rv label="Get a founder seat" />
+  </div></section>
+</Page>
