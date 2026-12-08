@@ -15,9 +15,9 @@ const { Content } = await render(entry);
 const path = industryUrl(entry.id);
 const lower = d.title.charAt(0).toLowerCase() + d.title.slice(1);
 ---
-<Page path={path} title={`${d.title} | Who we help | Creative Cave`} description={d.description ?? `Video podcasts, content and marketing for ${lower} in Orlando, FL, from Creative Cave.`}
+<Page path={path} title={`Video Podcasts and Social Content for ${d.title} | Creative Cave`} description={d.description ?? `Video podcasts, content and marketing for ${lower} in Orlando, FL, from Creative Cave.`}
   crumbs={[{ name: 'Who we help', url: '/who-we-help/' }, { name: d.title, url: path }]}
-  eyebrow="Who we help" heading="Creative Cave for" headingEm={`${lower}.`} lede={d.lede ?? DRAFT}
+  eyebrow="Who we help" heading="Video podcasts and social content" headingEm={`for ${lower}.`} lede={d.lede ?? DRAFT}
   faq={d.faq} relatedServices={d.services}>
   <section class="sec sec--tight"><div class="wrap split">
     <div class="rv">

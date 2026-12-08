@@ -18,7 +18,7 @@ const areas = (await getAreas()).map((a) => a.data.title);
 const siblings = (await getServices()).filter((s) => s.data.lane === d.lane).map((s) => s.id);
 const description = d.description ?? `${d.title} from Creative Cave in Orlando, FL. ${d.line}.`;
 ---
-<Page path={path} title={`${d.title} in Orlando | Creative Cave`} description={description}
+<Page path={path} title={entry.id === 'social-content-at-volume' ? 'Social Media Content Creation in Orlando | Creative Cave' : `${d.title} in Orlando | Creative Cave`} description={description}
   crumbs={[{ name: 'Services', url: '/services/' }, { name: d.title, url: path }]}
   eyebrow={lane} heading={`${d.title}.`} headingEm={`${d.line}.`} lede={d.lede ?? DRAFT}
   faq={d.faq} relatedServices={d.related.length ? d.related : siblings} relatedIndustries={d.industries}
