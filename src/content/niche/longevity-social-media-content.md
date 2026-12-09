@@ -1,6 +1,6 @@
 ---
 industry: longevity-centers
-slug: social-media-content
+focus: social-media-content
 order: 2
 crumb: "Social media content"
 icon: i-grid

@@ -4,7 +4,10 @@ line: "Our specialty, alongside longevity"
 icon: i-life
 order: 1
 lede: "Creative Cave makes video podcasts and brand content for wellness brands in Orlando. Wellness is our specialty, alongside longevity, and a show lets your community hear the people behind the brand."
-description: "Video podcasts, social content and branding for Orlando wellness brands. Put your founders and practitioners front and center, in their own words."
+description: "Marketing for wellness brands: video podcasts, social content and branding. Put your founders and practitioners front and center, in their own words."
+seoTitle: "Wellness Brand Marketing: Video Podcasts and Social Content | Creative Cave"
+h1: "Wellness brand marketing."
+h1Em: "Video podcasts and social content."
 services: ["video-podcasts", "social-content-at-volume", "content-days", "branding", "creative-design"]
 faq:
   - q: "What should a wellness brand's podcast be about?"

@@ -102,7 +102,7 @@ export async function getAllPages(): Promise<PageRef[]> {
     { url: '/work/', title: 'Work', line: 'Video podcasts and social content, sorted by industry.' },
     { url: '/who-we-help/', title: 'Who we help', line: 'The industries Creative Cave works with.' },
     ...industries.map((i) => ({ url: industryUrl(i.id), title: i.data.title, line: i.data.line })),
-    ...niche.map((n) => ({ url: nicheUrl(n.data.industry, n.data.slug), title: `${n.data.title} ${n.data.em}`.replace(/\.$/, ""), line: n.data.line })),
+    ...niche.map((n) => ({ url: nicheUrl(n.data.industry, n.data.focus), title: `${n.data.title} ${n.data.em}`.replace(/\.$/, ""), line: n.data.line })),
     ...areas.map((a) => ({ url: areaUrl(a.id), title: a.data.title, line: a.data.line })),
     { url: '/learn/', title: 'Learn', line: 'Guides from the studio.' },
     ...guides.filter((g) => !g.data.draft).map((g) => ({ url: guideUrl(g.id), title: g.data.title, line: g.data.line })),

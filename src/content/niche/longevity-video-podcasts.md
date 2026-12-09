@@ -1,6 +1,6 @@
 ---
 industry: longevity-centers
-slug: video-podcasts
+focus: video-podcasts
 order: 1
 crumb: "Video podcasts"
 icon: i-mic

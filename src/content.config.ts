@@ -47,7 +47,7 @@ export const collections = {
     loader: md('niche'),
     schema: z.object({
       industry: z.string(),                 // an id from src/content/industries
-      slug: z.string(),
+      focus: z.string(),                    // last part of the address. Not named slug: Astro would use that as the entry id and same-named pages would collide.
       order: z.number(),
       crumb: z.string(),
       icon: z.string(),

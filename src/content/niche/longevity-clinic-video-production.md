@@ -1,6 +1,6 @@
 ---
 industry: longevity-centers
-slug: clinic-video-production
+focus: clinic-video-production
 order: 3
 crumb: "Video production"
 icon: i-cam

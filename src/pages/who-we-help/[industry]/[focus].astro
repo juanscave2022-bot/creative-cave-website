@@ -7,14 +7,14 @@ import Art from '../../../components/Art.astro';
 import RowList from '../../../components/RowList.astro';
 import WorkStrip from '../../../components/work/WorkStrip.astro';
 import { getNiche, nicheUrl, getIndustries, industryUrl, getGuides, guideUrl } from '../../../lib/content';
-export async function getStaticPaths() { return (await getNiche()).map((entry) => ({ params: { industry: entry.data.industry, focus: entry.data.slug }, props: { entry } })); }
+export async function getStaticPaths() { return (await getNiche()).map((entry) => ({ params: { industry: entry.data.industry, focus: entry.data.focus }, props: { entry } })); }
 const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const industry = (await getIndustries()).find((i) => i.id === d.industry)!;
-const path = nicheUrl(d.industry, d.slug);
+const path = nicheUrl(d.industry, d.focus);
 const lower = industry.data.title.charAt(0).toLowerCase() + industry.data.title.slice(1);
-const others = (await getNiche(d.industry)).filter((n) => n.id !== entry.id).map((n) => ({ title: `${n.data.title} ${n.data.em}`.replace(/\.$/, ""), line: n.data.line, href: nicheUrl(d.industry, n.data.slug), icon: n.data.icon }));
+const others = (await getNiche(d.industry)).filter((n) => n.id !== entry.id).map((n) => ({ title: `${n.data.title} ${n.data.em}`.replace(/\.$/, ""), line: n.data.line, href: nicheUrl(d.industry, n.data.focus), icon: n.data.icon }));
 const hub = { title: industry.data.title, line: industry.data.line, href: industryUrl(d.industry), icon: industry.data.icon };
 const guides = (await getGuides()).filter((g) => g.data.industry === d.industry).map((g) => ({ title: g.data.title, line: g.data.line, href: guideUrl(g.id), icon: 'i-brush' }));
 ---
