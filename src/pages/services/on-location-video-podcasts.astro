@@ -1,0 +1,89 @@
+---
+// On-location video podcasts: a search page for people asking who will record at their office, clinic or home.
+// Builder draft for Lola to review. No prices, no turnaround, no results.
+import Go from '../../components/Go.astro';
+import Page from '../../components/Page.astro';
+import Art from '../../components/Art.astro';
+import RowList from '../../components/RowList.astro';
+import WorkStrip from '../../components/work/WorkStrip.astro';
+import { getAreas, areaUrl } from '../../lib/content';
+import { serviceNode } from '../../lib/schema';
+const path = '/services/on-location-video-podcasts/';
+const title = 'On-location video podcast production';
+const description = 'Creative Cave records video podcasts on location in Orlando and across Central Florida: at your office, clinic, shop or home. We bring the cameras, lights and microphones and handle the edit, the clips and the publishing.';
+const areas = await getAreas();
+const cities = areas.map((a) => ({ title: a.data.title, line: a.data.line, href: areaUrl(a.id), icon: 'i-search' }));
+const more = [
+  { title: 'Video podcasts', line: 'One hour of real conversation, made into a show', href: '/services/video-podcasts/', icon: 'i-mic' },
+  { title: 'Social content at volume', line: 'Clips and posts cut for each platform', href: '/services/social-content-at-volume/', icon: 'i-grid' },
+  { title: 'Media days', line: 'Headshots, testimonials and b-roll, on site', href: '/services/media-days/', icon: 'i-cam' },
+];
+const points = [
+  'We come to your office, clinic, shop or home in Orlando and across Central Florida',
+  'Multiple cameras, lights and a microphone for every voice, set up by our crew',
+  'The full episode edited, plus short clips cut for each platform',
+  'Titles, show notes and captions written for you',
+  'Nothing is published until you approve it',
+];
+const faq = [
+  { q: 'Can you record a video podcast at my office or home in Orlando?', a: 'Yes. Creative Cave records video podcasts on location in Orlando and across Central Florida. We come to your office, clinic, shop or home, bring the cameras, lights and microphones, and set everything up.' },
+  { q: 'What do I need to have ready?', a: 'A quiet room with space for the people talking and a few outlets. We bring everything else. If the air conditioning is loud, it helps to be able to turn it down while we record.' },
+  { q: 'What if I don\'t have a good space?', a: 'We can record in a studio space instead. Tell us on the partner application whether you want us at your place or need a space, and we plan around that.' },
+  { q: 'How long does an on-location recording take?', a: 'The conversation itself is about an hour. Setup and teardown happen around it, and we plan the visit so it does not get in the way of your day.' },
+  { q: 'Can we record more than one episode in a visit?', a: 'Yes. Recording a few episodes in one visit keeps the look consistent and saves you from clearing the room again. We plan this with you before the day.' },
+  { q: 'What do I get after the recording?', a: 'The full episode on video and audio, short clips cut for each platform, and the titles, show notes and captions. You review and approve all of it before anything goes out.' },
+  { q: 'How much does on-location video podcast production cost?', a: 'It depends on how often you record and whether we come to you or use a studio space. Tap Get started today and Juan will walk you through it on a call.' },
+];
+---
+<Page path={path} title="On-Location Video Podcast Production in Orlando and Central Florida | Creative Cave" description={description}
+  crumbs={[{ name: 'Services', url: '/services/' }, { name: 'On-location video podcasts', url: path }]}
+  eyebrow="Content" heading="On-location video podcast production" headingEm="in Orlando and Central Florida."
+  lede="Creative Cave records video podcasts on location in Orlando and across Central Florida. We come to your office, clinic, shop or home with the cameras, lights and microphones, then handle the edit, the clips and the publishing."
+  faq={faq} relatedServices={['video-podcasts', 'social-content-at-volume', 'media-days', 'content-days']}
+  schema={[serviceNode(path, title, description, areas.map((a) => a.data.title))]}>
+  <section class="sec sec--tight"><div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">At a glance</span>
+      <h2>We come to you. <em>You just talk.</em></h2>
+      <ul class="checks">{points.map((p) => <li>{p}</li>)}</ul>
+      <Go />
+    </div>
+    <Art art="loop-podcast" motion />
+  </div></section>
+  <section class="sec sec--tight"><div class="wrap"><div class="how rv prose prose--wide">
+    <h2>Where we record</h2>
+    <p>Most owners want their show to look like their business. So we record where you work: your office, your clinic, your shop, or your home if that is where you are most comfortable. We are based in Orlando and work across Central Florida.</p>
+    <p>If your space is not right for it, we can record in a studio space instead. You choose on the partner application, and we plan around your answer.</p>
+    <h2>What we bring</h2>
+    <ul>
+      <li>Multiple cameras, so the edit can cut between the people talking</li>
+      <li>Lights, so the room looks the way it should on video</li>
+      <li>A microphone for every voice</li>
+      <li>A crew that sets up, records and packs down</li>
+    </ul>
+    <p>You do not need to own or rent any equipment.</p>
+    <h2>What your space needs</h2>
+    <ul>
+      <li><strong>A quiet room.</strong> Less noise from the street, the hallway and the air conditioning means cleaner sound.</li>
+      <li><strong>Enough room for the conversation.</strong> Space for the people talking, plus a little around them for cameras and lights.</li>
+      <li><strong>Power.</strong> A few working outlets near where you will sit.</li>
+      <li><strong>About an hour without interruptions.</strong> Phones on silent and a note on the door help more than you would think.</li>
+    </ul>
+    <p>If you are not sure your room will work, send us a photo. We will tell you plainly.</p>
+    <h2>How the day goes</h2>
+    <p><strong>Before.</strong> We plan the show with you: the topics, the guest if you want one, and where in your space we will set up.</p>
+    <p><strong>Recording.</strong> The crew sets up, you sit down and talk for about an hour. There is no script and no teleprompter.</p>
+    <p><strong>After.</strong> We edit the full episode, cut short clips for each platform, and write the titles, show notes and captions. You review everything, and nothing goes out until you approve it.</p>
+    <h2>Recording more than one episode</h2>
+    <p>Many owners record a few episodes in one visit. The room is already set, the lighting stays consistent from episode to episode, and you only have to clear your calendar once.</p>
+    <h2>Who it is for</h2>
+    <p>Owners who are the face of the business and have no hours to spare: practices, clinics, studios, shops and founders. If people already trust you face to face, recording in your own space lets more of them see you the way your customers do.</p>
+  </div><Go rv /></div></section>
+  <section class="sec sec--tight" aria-label="Where we work and what else we make"><div class="wrap">
+    <div class="lanes lanes--2">
+      <RowList title="Cities" line="Where we record." tone="content" items={cities} />
+      <RowList title="Goes well with" line="What else comes out of a recording." tone="brand" items={more} />
+    </div>
+  </div></section>
+  <WorkStrip slot="work" heading="Shows we've made" type="podcast" />
+</Page>

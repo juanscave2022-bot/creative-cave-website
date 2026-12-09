@@ -598,6 +598,10 @@ html.is-locked{overflow:hidden}
 .prose>*+*{margin-top:1em}
 .prose h2{font-size:1.45rem;letter-spacing:-.035em}
 .prose--wide{margin-top:0}
+.prose table{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.45}
+.prose th,.prose td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose th{color:var(--navy);font-weight:500}
+@media (max-width:720px){.prose table{display:block;overflow-x:auto}.prose th,.prose td{padding:9px 10px;min-width:120px}}
 .related .acc__label{margin-left:0}
 .related .tags{margin-top:8px}
 .related .tags+.acc__label{margin-top:26px}

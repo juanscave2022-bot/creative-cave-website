@@ -1,11 +1,12 @@
 ---
 import Clip from '../../components/Clip.astro';
 import Go from '../../components/Go.astro';
+import Arrow from '../../components/Arrow.astro';
 import { render } from 'astro:content';
 import Page from '../../components/Page.astro';
 import Art from '../../components/Art.astro';
 import WorkStrip from '../../components/work/WorkStrip.astro';
-import { getServices, getAreas, serviceUrl, LANES } from '../../lib/content';
+import { getServices, getAreas, getIndustries, serviceUrl, LANES } from '../../lib/content';
 import { serviceNode } from '../../lib/schema';
 import { DRAFT } from '../../lib/site';
 export async function getStaticPaths() { return (await getServices()).map((entry) => ({ params: { slug: entry.id }, props: { entry } })); }
@@ -16,12 +17,22 @@ const path = serviceUrl(entry.id);
 const lane = d.lane === 'ongoing' ? 'Ongoing' : LANES[d.lane as keyof typeof LANES].title;
 const areas = (await getAreas()).map((a) => a.data.title);
 const siblings = (await getServices()).filter((s) => s.data.lane === d.lane).map((s) => s.id);
+// Short, direct answers for search and AI answers. Built from this page's own facts, added after the written FAQ.
+const lower = /^[A-Z][a-z]/.test(d.title) ? d.title.charAt(0).toLowerCase() + d.title.slice(1) : d.title;
+const cityList = areas.slice(0, -1).join(', ') + ' and ' + areas[areas.length - 1];
+const fits = (await getIndustries()).filter((i) => d.industries.includes(i.id)).map((i) => i.data.title.toLowerCase());
+const answers = [
+  { q: `Who offers ${lower} in Orlando and Central Florida?`, a: `Creative Cave does. We are a video podcast and digital marketing studio based in Orlando, FL, and we work with business owners in ${cityList}.` },
+  ...(d.lede ? [{ q: `What does ${lower} from Creative Cave include?`, a: d.lede }] : []),
+  ...(fits.length ? [{ q: `Which businesses are a good fit for ${lower}?`, a: `We make it most often for ${fits.slice(0, -1).join(', ')} and ${fits[fits.length - 1]}, and for any owner who is the face of the business.` }] : []),
+  { q: `How do I get started with ${lower}?`, a: 'Fill out the partner application on this site. It takes a couple of minutes, and Juan reaches out personally to talk through what you need.' },
+].filter((x) => !d.faq.some((f) => f.q === x.q));
 const description = d.description ?? `${d.title} from Creative Cave in Orlando, FL. ${d.line}.`;
 ---
 <Page path={path} title={entry.id === 'social-content-at-volume' ? 'Social Media Content Creation in Orlando | Creative Cave' : `${d.title} in Orlando | Creative Cave`} description={description}
   crumbs={[{ name: 'Services', url: '/services/' }, { name: d.title, url: path }]}
   eyebrow={lane} heading={`${d.title}.`} headingEm={`${d.line}.`} lede={d.lede ?? DRAFT}
-  faq={d.faq} relatedServices={d.related.length ? d.related : siblings} relatedIndustries={d.industries}
+  faq={[...d.faq, ...answers]} relatedServices={d.related.length ? d.related : siblings} relatedIndustries={d.industries}
   schema={[serviceNode(path, d.title, description, areas)]}>
   <section class="sec sec--tight"><div class="wrap split">
     <div class="rv">
@@ -29,6 +40,7 @@ const description = d.description ?? `${d.title} from Creative Cave in Orlando, 
       <h2>What it is. <em>And what you get.</em></h2>
       <Clip><Content /></Clip>
       <Go />
+      {entry.id === 'video-podcasts' && <p class="go-row"><a class="btn btn--ghost btn--sm" href="/services/on-location-video-podcasts/">We can record at your place <Arrow /></a></p>}
     </div>
     <Art art={d.art} motion={d.artMotion} />
   </div></section>

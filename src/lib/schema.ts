@@ -37,5 +37,5 @@ export function videoNode(path: string, p: { id: string; label: string; file: st
   return { '@type': 'VideoObject', '@id': abs(path) + '#' + p.id, name: p.label, description, thumbnailUrl: abs(p.poster), contentUrl: abs(p.file), uploadDate: p.uploadDate.toISOString(), ...(p.duration ? { duration: p.duration } : {}), publisher: { '@id': ORG_ID } };
 }
 export function serviceNode(path: string, name: string, description: string, areas: string[]) {
-  return { '@type': 'Service', '@id': abs(path) + '#service', name, serviceType: name, description, url: abs(path), provider: { '@id': SERVICE_ID }, areaServed: areas.map((a) => ({ '@type': 'City', name: `${a}, FL` })) };
+  return { '@type': 'Service', '@id': abs(path) + '#service', name, serviceType: name, description, url: abs(path), provider: { '@id': SERVICE_ID }, areaServed: areas.map((a) => ({ '@type': 'City', name: `${a}, ${a === 'Austin' ? 'TX' : 'FL'}` })) };
 }

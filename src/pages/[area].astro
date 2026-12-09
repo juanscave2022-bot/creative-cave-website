@@ -1,6 +1,7 @@
 ---
 import Clip from '../components/Clip.astro';
 import Go from '../components/Go.astro';
+import Arrow from '../components/Arrow.astro';
 import { render } from 'astro:content';
 import Page from '../components/Page.astro';
 import RowList from '../components/RowList.astro';
@@ -28,6 +29,7 @@ const items = others.map((a) => ({ title: a.data.title, line: a.data.line, href:
         : <h2>Working in {d.title}. <em>Made by hand in Orlando.</em></h2>}
       <Clip><Content /></Clip>
       <Go />
+      <p class="go-row"><a class="btn btn--ghost btn--sm" href="/services/on-location-video-podcasts/">On-location video podcasts <Arrow /></a></p>
     </div>
     <RowList title="Other cities" line="Where else we work." tone="brand" items={items} />
   </div></section>
