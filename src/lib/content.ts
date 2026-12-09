@@ -26,6 +26,8 @@ export async function getAreas() { return (await getCollection('areas')).sort(by
 export async function getEpisodes() { return (await getCollection('episodes')).filter((e) => showDrafts || !e.data.draft); }
 export async function getGuides() { return (await getCollection('guides')).filter((g) => showDrafts || !g.data.draft); }
 
+export async function getNiche(industry?: string) { return (await getCollection('niche')).filter((n) => !industry || n.data.industry === industry).sort(byOrder); }
+export const nicheUrl = (industry: string, slug: string) => `/who-we-help/${industry}/${slug}/`;
 export const serviceUrl = (id: string) => `/services/${id}/`;
 export const industryUrl = (id: string) => `/who-we-help/${id}/`;
 export const areaUrl = (id: string) => `/${id}/`;
@@ -92,7 +94,7 @@ export async function getMenus(): Promise<Menu[]> {
 export type PageRef = { url: string; title: string; line: string };
 /** Every indexable page, for the sitemap and llms.txt. */
 export async function getAllPages(): Promise<PageRef[]> {
-  const [services, industries, areas, work, episodes, guides] = await Promise.all([getServices(), getIndustries(), getAreas(), Promise.resolve([]), getCollection('episodes'), getCollection('guides')]);
+  const [services, industries, areas, work, episodes, guides, niche] = await Promise.all([getServices(), getIndustries(), getAreas(), Promise.resolve([]), getCollection('episodes'), getCollection('guides'), getNiche()]);
   return [
     { url: '/', title: 'Creative Cave', line: 'Video podcasts for Orlando business owners, and the studio behind them.' },
     { url: '/services/', title: 'Services', line: 'Content, brand and systems under one roof.' },
@@ -100,6 +102,7 @@ export async function getAllPages(): Promise<PageRef[]> {
     { url: '/work/', title: 'Work', line: 'Video podcasts and social content, sorted by industry.' },
     { url: '/who-we-help/', title: 'Who we help', line: 'The industries Creative Cave works with.' },
     ...industries.map((i) => ({ url: industryUrl(i.id), title: i.data.title, line: i.data.line })),
+    ...niche.map((n) => ({ url: nicheUrl(n.data.industry, n.data.slug), title: `${n.data.title} ${n.data.em}`.replace(/\.$/, ""), line: n.data.line })),
     ...areas.map((a) => ({ url: areaUrl(a.id), title: a.data.title, line: a.data.line })),
     { url: '/learn/', title: 'Learn', line: 'Guides from the studio.' },
     ...guides.filter((g) => !g.data.draft).map((g) => ({ url: guideUrl(g.id), title: g.data.title, line: g.data.line })),

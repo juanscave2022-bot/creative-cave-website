@@ -35,6 +35,34 @@ export const collections = {
       lede: z.string().optional(),
       description: z.string().optional(),
       services: z.array(z.string()).default([]),
+      // Optional search wording for the page title and main heading. Falls back to the shared pattern.
+      seoTitle: z.string().optional(),
+      h1: z.string().optional(),
+      h1Em: z.string().optional(),
+      faq,
+    }),
+  }),
+  // One page per industry and service pair, at /who-we-help/<industry>/<slug>/. Builder drafts until Lola reviews.
+  niche: defineCollection({
+    loader: md('niche'),
+    schema: z.object({
+      industry: z.string(),                 // an id from src/content/industries
+      slug: z.string(),
+      order: z.number(),
+      crumb: z.string(),
+      icon: z.string(),
+      title: z.string(),                    // main heading, first half
+      em: z.string(),                       // main heading, lighter second half
+      seoTitle: z.string(),
+      line: z.string(),                     // one line for lists and the sitemap
+      lede: z.string(),
+      description: z.string(),
+      art: z.string(),
+      artMotion: z.boolean().default(false),
+      artAlt: z.string().optional(),
+      points: z.array(z.string()).default([]),
+      services: z.array(z.string()).default([]),
+      workType: z.enum(['podcast', 'social']).optional(),
       faq,
     }),
   }),
@@ -107,6 +135,7 @@ export const collections = {
       line: z.string(),
       date: z.coerce.date().optional(),
       draft: z.boolean().default(false),
+      industry: z.string().optional(),      // an id from src/content/industries, to list the guide on that page
       faq,
     }),
   }),

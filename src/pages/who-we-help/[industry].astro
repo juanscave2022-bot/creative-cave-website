@@ -6,7 +6,8 @@ import Page from '../../components/Page.astro';
 import Journey from '../../components/Journey.astro';
 import Art from '../../components/Art.astro';
 import WorkStrip from '../../components/work/WorkStrip.astro';
-import { getIndustries, industryUrl } from '../../lib/content';
+import RowList from '../../components/RowList.astro';
+import { getIndustries, industryUrl, getNiche, nicheUrl, getGuides, guideUrl } from '../../lib/content';
 import { DRAFT } from '../../lib/site';
 export async function getStaticPaths() { return (await getIndustries()).map((entry) => ({ params: { industry: entry.id }, props: { entry } })); }
 const { entry } = Astro.props;
@@ -14,10 +15,12 @@ const d = entry.data;
 const { Content } = await render(entry);
 const path = industryUrl(entry.id);
 const lower = d.title.charAt(0).toLowerCase() + d.title.slice(1);
+const deeper = (await getNiche(entry.id)).map((n) => ({ title: `${n.data.title} ${n.data.em}`.replace(/\.$/, ""), line: n.data.line, href: nicheUrl(entry.id, n.data.slug), icon: n.data.icon }));
+const guides = (await getGuides()).filter((g) => g.data.industry === entry.id).map((g) => ({ title: g.data.title, line: g.data.line, href: guideUrl(g.id), icon: 'i-brush' }));
 ---
-<Page path={path} title={`Video Podcasts and Social Content for ${d.title} | Creative Cave`} description={d.description ?? `Video podcasts, content and marketing for ${lower} in Orlando, FL, from Creative Cave.`}
+<Page path={path} title={d.seoTitle ?? `Video Podcasts and Social Content for ${d.title} | Creative Cave`} description={d.description ?? `Video podcasts, content and marketing for ${lower} in Orlando, FL, from Creative Cave.`}
   crumbs={[{ name: 'Who we help', url: '/who-we-help/' }, { name: d.title, url: path }]}
-  eyebrow="Who we help" heading="Video podcasts and social content" headingEm={`for ${lower}.`} lede={d.lede ?? DRAFT}
+  eyebrow="Who we help" heading={d.h1 ?? "Video podcasts and social content"} headingEm={d.h1Em ?? `for ${lower}.`} lede={d.lede ?? DRAFT}
   faq={d.faq} relatedServices={d.services}>
   <section class="sec sec--tight"><div class="wrap split">
     <div class="rv">
@@ -37,6 +40,14 @@ const lower = d.title.charAt(0).toLowerCase() + d.title.slice(1);
             : <img src={`/media/${g.art}.jpg`} alt={g.alt} width="1280" height="720" loading="lazy" decoding="async">}</li>
         ))}
       </ul>
+    </div></section>
+  )}
+  {(deeper.length > 0 || guides.length > 0) && (
+    <section class="sec sec--tight" aria-label={`More for ${lower}`}><div class="wrap">
+      <div class="lanes lanes--2">
+        {deeper.length > 0 && <RowList title={`For ${lower}`} line="What we make, one page each." tone="content" items={deeper} />}
+        {guides.length > 0 && <RowList title="Guides" line="Plain answers from the studio." tone="brand" items={guides} />}
+      </div>
     </div></section>
   )}
   {entry.id === 'longevity-centers' && <Journey />}

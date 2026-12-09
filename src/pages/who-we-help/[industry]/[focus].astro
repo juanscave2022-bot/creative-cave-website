@@ -1,0 +1,42 @@
+---
+// One page per industry and service pair. Copy lives in src/content/niche. Builder drafts until Lola reviews.
+import Go from '../../../components/Go.astro';
+import { render } from 'astro:content';
+import Page from '../../../components/Page.astro';
+import Art from '../../../components/Art.astro';
+import RowList from '../../../components/RowList.astro';
+import WorkStrip from '../../../components/work/WorkStrip.astro';
+import { getNiche, nicheUrl, getIndustries, industryUrl, getGuides, guideUrl } from '../../../lib/content';
+export async function getStaticPaths() { return (await getNiche()).map((entry) => ({ params: { industry: entry.data.industry, focus: entry.data.slug }, props: { entry } })); }
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const industry = (await getIndustries()).find((i) => i.id === d.industry)!;
+const path = nicheUrl(d.industry, d.slug);
+const lower = industry.data.title.charAt(0).toLowerCase() + industry.data.title.slice(1);
+const others = (await getNiche(d.industry)).filter((n) => n.id !== entry.id).map((n) => ({ title: `${n.data.title} ${n.data.em}`.replace(/\.$/, ""), line: n.data.line, href: nicheUrl(d.industry, n.data.slug), icon: n.data.icon }));
+const hub = { title: industry.data.title, line: industry.data.line, href: industryUrl(d.industry), icon: industry.data.icon };
+const guides = (await getGuides()).filter((g) => g.data.industry === d.industry).map((g) => ({ title: g.data.title, line: g.data.line, href: guideUrl(g.id), icon: 'i-brush' }));
+---
+<Page path={path} title={d.seoTitle} description={d.description}
+  crumbs={[{ name: 'Who we help', url: '/who-we-help/' }, { name: industry.data.title, url: industryUrl(d.industry) }, { name: d.crumb, url: path }]}
+  eyebrow={industry.data.title} heading={d.title} headingEm={d.em} lede={d.lede}
+  faq={d.faq} relatedServices={d.services}>
+  <section class="sec sec--tight"><div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">At a glance</span>
+      <h2>What you get. <em>And what you never have to do.</em></h2>
+      <ul class="checks">{d.points.map((p) => <li>{p}</li>)}</ul>
+      <Go />
+    </div>
+    <Art art={d.art} motion={d.artMotion} alt={d.artAlt} pos="100% 0%" />
+  </div></section>
+  <section class="sec sec--tight"><div class="wrap"><div class="how rv prose prose--wide"><Content /></div><Go rv /></div></section>
+  <section class="sec sec--tight" aria-label={`More for ${lower}`}><div class="wrap">
+    <div class="lanes lanes--2">
+      <RowList title={`More for ${lower}`} line="What else we make." tone="content" items={[hub, ...others]} />
+      {guides.length > 0 && <RowList title="Guides" line="Plain answers from the studio." tone="brand" items={guides} />}
+    </div>
+  </div></section>
+  <WorkStrip slot="work" heading={`What we've made for ${lower}`} industry={d.industry} type={d.workType} />
+</Page>
