@@ -5,6 +5,7 @@ import Nav from '../components/Nav.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Footer from '../components/Footer.astro';
 import SeatDialog from '../components/SeatDialog.astro';
+import SearchAtlas from '../components/SearchAtlas.astro';
 import PlayerDialog from '../components/work/PlayerDialog.astro';
 import { getAreas, getMenus } from '../lib/content';
 import { SITE, NAME, OG_IMAGE, abs } from '../lib/site';
@@ -28,9 +29,9 @@ const canonical = abs(path);
 const areas = (await getAreas()).map((a) => a.data.title);
 const menus = await getMenus();
 const graph = [...siteGraph(areas), ...(crumbs.length ? [breadcrumbNode(path, crumbs)] : []), faqNode(path, faq), ...schema].filter(Boolean);
-// Search Atlas can rewrite titles, headings, links and page HTML from its dashboard.
-// Juan wants the home page and the Work library left alone, so it never loads there.
-const searchAtlas = !noindex && path !== '/' && !path.startsWith('/work/');
+// Search Atlas script and its guard: see SearchAtlas.astro for what it may change.
+// Juan wants the Work library left alone, so it never loads there. He added the home page on Dec 15, 2026.
+const searchAtlas = !noindex && !path.startsWith('/work/');
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---
 <!DOCTYPE html>
@@ -66,7 +67,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;600&display=swap" rel="stylesheet">
-{searchAtlas && <script is:inline defer nowprocket nitro-exclude type="text/javascript" id="sa-dynamic-optimization" data-uuid="dac1628e-619c-402e-b30a-279979a8f2c0" data-analytics="off" src="https://dashboard.searchatlas.com/scripts/dynamic_optimization.js"></script>}
+{searchAtlas && <SearchAtlas />}
 </head>
 <body id="top">
 <Icons />

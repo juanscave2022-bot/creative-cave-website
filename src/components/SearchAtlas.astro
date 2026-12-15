@@ -1,0 +1,42 @@
+---
+// Search Atlas script, plus a guard that keeps it away from anything visitors see.
+// Search Atlas sends its edits from one address. The guard reads that reply first and
+// passes on only the page title and the search and share descriptions in <head>.
+// Headings, text, links, images, inserted HTML, CSS, scripts, canonical and robots are dropped.
+// If the reply can't be read, nothing is passed on. The guard must stay above the Search Atlas tag.
+---
+<script is:inline>
+(function () {
+  var real = window.fetch;
+  if (!real) return;
+  var allowed = ['description', 'og:title', 'og:description', 'twitter:title', 'twitter:description'];
+  var empty = function () { return new Response(null, { status: 204 }); };
+  var clean = function (data) {
+    var list = data && Array.isArray(data.header_replacements) ? data.header_replacements : [];
+    return list.filter(function (r) {
+      if (!r || typeof r.recommended_value !== 'string' || !r.recommended_value.trim()) return false;
+      if (/[<>]|&(lt|gt|#)/i.test(r.recommended_value)) return false;
+      if (r.type === 'title') return true;
+      return r.type === 'meta' && allowed.indexOf(String(r.name || r.property || '').trim()) > -1;
+    }).map(function (r) {
+      return r.type === 'title'
+        ? { type: 'title', recommended_value: r.recommended_value }
+        : { type: 'meta', name: r.name, property: r.property, recommended_value: r.recommended_value };
+    });
+  };
+  window.fetch = function (input) {
+    var url = String(input && input.url ? input.url : input);
+    var call = real.apply(this, arguments);
+    if (url.indexOf('/otto-url-details/') === -1) return call;
+    return call.then(function (res) {
+      if (res.status !== 200) return empty();
+      return res.json().then(function (data) {
+        var keep = clean(data);
+        if (!keep.length) return empty();
+        return new Response(JSON.stringify({ header_replacements: keep }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }).catch(empty);
+    });
+  };
+})();
+</script>
+<script is:inline defer nowprocket nitro-exclude type="text/javascript" id="sa-dynamic-optimization" data-uuid="dac1628e-619c-402e-b30a-279979a8f2c0" data-analytics="off" src="https://dashboard.searchatlas.com/scripts/dynamic_optimization.js"></script>
