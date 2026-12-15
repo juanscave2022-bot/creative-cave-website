@@ -99,6 +99,7 @@ export async function getAllPages(): Promise<PageRef[]> {
     { url: '/', title: 'Creative Cave', line: 'Video podcasts for Orlando business owners, and the studio behind them.' },
     { url: '/services/', title: 'Services', line: 'Content, brand and systems under one roof.' },
     ...services.map((s) => ({ url: serviceUrl(s.id), title: s.data.title, line: s.data.line })),
+    { url: '/orlando/content-agency/', title: 'Content agency in Orlando', line: 'Content creation for Orlando businesses: video podcasts, social media content, content days and media days' },
     { url: '/services/on-location-video-podcasts/', title: 'On-location video podcasts', line: 'Recorded at your office, clinic, shop or home in Orlando and Central Florida' },
     { url: '/work/', title: 'Work', line: 'Video podcasts and social content, sorted by industry.' },
     { url: '/who-we-help/', title: 'Who we help', line: 'The industries Creative Cave works with.' },

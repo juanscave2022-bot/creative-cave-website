@@ -1,0 +1,87 @@
+---
+// Orlando content agency: a search page for people looking for a content or content creation agency in Orlando.
+// Builder draft for Lola to review. No prices, no turnaround, no results.
+import Go from '../../components/Go.astro';
+import Page from '../../components/Page.astro';
+import Art from '../../components/Art.astro';
+import RowList from '../../components/RowList.astro';
+import WorkStrip from '../../components/work/WorkStrip.astro';
+import { getAreas, getIndustries, industryUrl } from '../../lib/content';
+import { serviceNode } from '../../lib/schema';
+const path = '/orlando/content-agency/';
+const title = 'Content agency';
+const description = 'Creative Cave is a content agency in Orlando, FL. We handle content creation for local businesses: video podcasts, social media content, content days and media days, filmed, edited and written for you.';
+const areas = await getAreas();
+const industries = (await getIndustries()).map((i) => ({ title: i.data.title, line: i.data.line, href: industryUrl(i.id), icon: i.data.icon ?? 'i-check' }));
+const make = [
+  { title: 'Video podcasts', line: 'One hour of real conversation, made into a show', href: '/services/video-podcasts/', icon: 'i-mic' },
+  { title: 'Social content at volume', line: 'Clips and posts cut for each platform', href: '/services/social-content-at-volume/', icon: 'i-grid' },
+  { title: 'Content days', line: 'One planned filming day for what you need to post', href: '/services/content-days/', icon: 'i-cam' },
+  { title: 'Media days', line: 'Headshots, testimonials and b-roll, on site', href: '/services/media-days/', icon: 'i-cam' },
+  { title: 'On-location video podcasts', line: 'Recorded at your office, clinic, shop or home', href: '/services/on-location-video-podcasts/', icon: 'i-mic' },
+  { title: 'All services', line: 'Brand, websites, SEO, email and automation', href: '/services/', icon: 'i-spark' },
+];
+const points = [
+  'Content creation for Orlando businesses, from filming to posting plan',
+  'Video podcasts, short clips, posts, photos and captions',
+  'Made for Instagram, TikTok, YouTube, LinkedIn and Facebook',
+  'We bring the crew and the gear, to your place or a studio space',
+  'Nothing is published until you approve it',
+];
+const faq = [
+  { q: 'Is Creative Cave a content agency in Orlando?', a: 'Yes. Creative Cave is a content agency and video podcast studio based in Orlando, FL. We film, edit and write content for local business owners, and we also handle branding, websites, SEO and email.' },
+  { q: 'What does a content agency do?', a: 'A content agency plans, films, edits and writes the content a business posts: videos, clips, photos, captions and emails. A good one also builds the posting plan so finished work does not sit in a folder.' },
+  { q: 'What kind of content does Creative Cave make?', a: 'Video podcasts, short clips for social media, posts and carousels, photos, captions, and emails written from what you said on camera. Content days and media days cover the planned shots a conversation will not.' },
+  { q: 'Which platforms do you make content for?', a: 'Instagram, TikTok, YouTube, LinkedIn and Facebook, each cut and captioned for the way people use that platform.' },
+  { q: 'What kinds of Orlando businesses do you work with?', a: 'Owner-operators who are the face of the business: dentists, doctors and medical practices, longevity centers, wellness brands, gyms, shops and founders.' },
+  { q: 'How is Creative Cave different from a social media marketing agency?', a: 'Most of what we post starts from you talking on camera for about an hour, with no script. The content is cut from that, so it sounds like you and not like a template.' },
+  { q: 'Do I have to film every week?', a: 'No. One recording gives us enough for many clips and posts, so you can post often without filming often.' },
+  { q: 'How much does a content agency in Orlando cost?', a: 'It depends on how often you record and how much we handle after. Fill out the partner application and Juan will walk you through it on a call.' },
+];
+---
+<Page path={path} title="Content Agency in Orlando, FL: Video and Social Media Content Creation | Creative Cave" description={description}
+  crumbs={[{ name: 'Orlando', url: '/orlando/' }, { name: 'Content agency', url: path }]}
+  eyebrow="Orlando, FL" heading="Content agency in Orlando." headingEm="Content creation that sounds like you."
+  lede="Creative Cave is a content agency and video podcast studio in Orlando, FL. We film, edit and write the content your business posts, starting from one real conversation with you."
+  faq={faq} relatedServices={['video-podcasts', 'social-content-at-volume', 'content-days', 'media-days']}
+  schema={[serviceNode(path, title, description, areas.map((a) => a.data.title))]}>
+  <section class="sec sec--tight"><div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">At a glance</span>
+      <h2>One Orlando agency. <em>All of your content.</em></h2>
+      <ul class="checks">{points.map((p) => <li>{p}</li>)}</ul>
+      <Go />
+    </div>
+    <Art art="loop-approve" />
+  </div></section>
+  <section class="sec sec--tight"><div class="wrap"><div class="how rv prose prose--wide">
+    <h2>What a content agency does</h2>
+    <p>A content agency takes the job of making content off your plate. That means planning what to say, filming it, editing it, writing the captions and building the posting plan. Your part is being on camera and approving the work.</p>
+    <p>Creative Cave does that for business owners in Orlando and the cities around it. We are a small studio, and everything is made by hand.</p>
+    <h2>How our content creation works</h2>
+    <p><strong>You talk.</strong> Most of our content starts with a video podcast: about an hour of you in a real conversation, with no script and no teleprompter.</p>
+    <p><strong>We make the content.</strong> We edit the full episode, pull the moments that stand on their own, cut them for each platform and write the titles, captions, posts and emails.</p>
+    <p><strong>You approve.</strong> You see every piece before it goes out. Once you say yes, it gets scheduled.</p>
+    <h2>What we make</h2>
+    <ul>
+      <li><strong>Video podcasts.</strong> The full episode, on video and audio.</li>
+      <li><strong>Social media content.</strong> Short clips, posts and carousels for Instagram, TikTok, YouTube, LinkedIn and Facebook.</li>
+      <li><strong>Content days.</strong> One planned filming day that covers the short videos and photos you need to post.</li>
+      <li><strong>Media days.</strong> One visit to your space for team headshots, testimonials and footage of the place itself.</li>
+      <li><strong>Lobby loops.</strong> A brand video for the screens in your waiting room or front desk.</li>
+    </ul>
+    <h2>More than content</h2>
+    <p>Many owners piece together a videographer, a designer, a web person and a marketing agency. We do it under one roof, so everything sounds like the same brand: branding, creative design, websites, SEO, email marketing and automation.</p>
+    <h2>Who we work with in Orlando</h2>
+    <p>Owner-operators who are the face of the business and have no hours left over: dentists, doctors and medical practices, longevity centers, wellness brands, gyms, shops and founders. If people already trust you face to face, content lets more of them get to know you the same way.</p>
+    <h2>Where we work</h2>
+    <p>We are based in Orlando, FL and record across Central Florida, at your office, clinic, shop or home, or in a studio space. We also work with owners in Tampa, Daytona Beach, Miami and Austin.</p>
+  </div><Go rv /></div></section>
+  <section class="sec sec--tight" aria-label="What we make and who we help"><div class="wrap">
+    <div class="lanes lanes--2">
+      <RowList title="What we make" line="Content services in Orlando." tone="content" items={make} />
+      <RowList title="Who we help" line="Content by industry." tone="brand" items={industries} />
+    </div>
+  </div></section>
+  <WorkStrip slot="work" heading="Content we've made" />
+</Page>

@@ -7,11 +7,12 @@ import { getLane, getMenus, LANES } from '../../lib/content';
 const menu = (await getMenus()).find((m) => m.id === 'services')!;
 const faq = [
   { q: 'Do you only make podcasts?', a: 'No. Video podcasts are where most of what we make starts, and a founder seat is how you start one. Creative Cave is also a full digital marketing studio: content days, media days, branding, creative design, websites, SEO, email marketing, automation and ongoing support.' },
+  { q: 'Is Creative Cave a content agency?', a: 'Yes. Creative Cave is a content agency and video podcast studio in Orlando, FL. Content creation is the center of what we do, and brand, websites, SEO and email are built around it.' },
   { q: 'Where should I start?', a: 'With a show. An hour of you talking in your own words gives us the material for clips, posts, emails and pages, so everything else sounds like you.' },
   { q: 'Do I have to buy everything?', a: 'No. You can start with one service and add others when they make sense for your business.' },
 ];
 ---
-<Page path="/services/" title="Video Podcast, Social Content and Marketing Services in Orlando | Creative Cave" description="Everything Creative Cave does for Orlando businesses: content, brand and systems, from one studio."
+<Page path="/services/" title="Video Podcast, Social Content and Marketing Services in Orlando | Creative Cave" description="Everything Creative Cave does for Orlando businesses: content creation, brand and systems, from one content agency and studio."
   crumbs={[{ name: 'Services', url: '/services/' }]} eyebrow="Services" heading="Content, brand, growth." headingEm="One studio runs all of it."
   lede="Most practices piece together a videographer, a designer, a web person and an agency. We do it under one roof, so everything sounds like the same brand." faq={faq}>
   <section class="sec sec--tight"><div class="wrap">
@@ -21,6 +22,7 @@ const faq = [
     <div class="after rv"><p class="after__head"><b>Then we stay with you.</b> Long after launch day.</p>
       <ul data-pop>{menu.foot.map((it) => <li><a class="rowlink" href={it.href}><svg class="ico"><use href={`#${it.icon}`}/></svg><div><b>{it.title}</b><span>{it.line}</span></div></a></li>)}</ul>
     </div>
+    <p class="go-row go-row--center rv"><a class="btn btn--ghost btn--sm" href="/orlando/content-agency/">Our Orlando content agency</a></p>
     <Go center rv />
   </div></section>
   <Journey />

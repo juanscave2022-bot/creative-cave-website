@@ -7,11 +7,13 @@ description: "Creative Cave is a video podcast and digital marketing studio in O
 faq:
   - q: "Where is Creative Cave based?"
     a: "Orlando, FL."
+  - q: "Is Creative Cave a content agency in Orlando?"
+    a: "Yes. We handle content creation for Orlando businesses: video podcasts, social media content, content days and media days."
   - q: "Do you work outside the city of Orlando?"
     a: "Yes. We also work with owners in Tampa, Austin, Daytona Beach and Miami."
 ---
 
-Creative Cave is based in Orlando, and this is where we do our work. We make video podcasts and content for the owner-operators who give this city its character: dentists and doctors, longevity and wellness founders, gym owners, shop owners and founders.
+Creative Cave is a content agency and video podcast studio based in Orlando, and this is where we do our work. We make video podcasts and content for the owner-operators who give this city its character: dentists and doctors, longevity and wellness founders, gym owners, shop owners and founders.
 
 Orlando is home, but it isn't the only place we work. We also make shows and content for owners in Tampa, Austin, Daytona Beach and Miami, and each city has its own page here.
 
