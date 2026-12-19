@@ -22,6 +22,10 @@ Your email list is the one audience you own. No algorithm decides who sees it. B
 
 We write it for you. Campaigns for the news that matters, like a new service, an event or a new episode. Sequences that run on their own, like a welcome series for new customers or a follow-up after a visit. Everything is written to sound like you, and the best material usually comes from things you've already said out loud.
 
+### Email copywriting in Orlando
+
+Email copywriting is the writing itself: the subject lines, the campaigns and the sequences. We write it for Orlando business owners in your voice, and the first draft often starts with something you said on your show. Nothing sends until you approve it.
+
 What you get:
 
 - Campaigns written and designed in your brand

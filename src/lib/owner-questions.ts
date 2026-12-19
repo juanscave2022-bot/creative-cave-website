@@ -7,7 +7,7 @@ import type { Item } from './content';
 import type { Qa } from './schema';
 
 export type OwnerQuestion = {
-  id: string; question: string; crumb: string; line: string; icon: string; description: string;
+  id: string; question: string; crumb: string; line: string; icon: string; description: string; seoTitle?: string;
   answer: string; faq: Qa[]; services: string[]; more: Item[];
 };
 
@@ -83,6 +83,7 @@ export const OWNER_QUESTIONS: OwnerQuestion[] = [
   {
     id: 'what-does-a-video-podcast-production-company-do', icon: 'i-mic', crumb: 'What we do',
     question: 'What does a video podcast production company do?',
+    seoTitle: 'Podcast video production: what a studio handles | Creative Cave',
     line: 'Everything except the talking',
     description: 'What a done-for-you video podcast studio handles for an Orlando business owner, from planning and recording to editing, clips and publishing.',
     answer: "Everything except the talking. At Creative Cave we plan the show with you, find and book your guests, set up the cameras, lights and microphones, and record. Then we edit the full episode, cut short clips, write the titles and show notes, and publish once you approve. You show up and talk.",
@@ -156,7 +157,7 @@ export const OWNER_QUESTIONS: OwnerQuestion[] = [
     id: 'what-is-ai-automation-for-a-small-business', icon: 'i-loop', crumb: 'AI automation',
     question: 'What is AI automation for a small business?',
     line: 'Repeat work that runs on its own',
-    description: 'What AI automation means for an Orlando small business: follow-ups, reminders and handoffs that run on their own. Creative Cave builds it for any Orlando owner, with or without a show.',
+    description: 'What AI automation means for an Orlando small business: follow-ups, reminders and handoffs that run on their own, with or without a show.',
     answer: "It's software that handles the repeat work around your marketing: replying to new inquiries, sending reminders, moving leads into your CRM, asking for reviews and turning an episode into show notes. Simple steps follow fixed rules, and AI handles the ones that need a little judgment. We build it for any Orlando owner, with or without a show.",
     faq: [
       { q: 'Is AI automation worth it for a small business?', a: "It's worth it when the same messages and handoffs eat hours every week, or when a lead slipped away because nobody followed up. We map how the work moves today, then automate only the steps that don't need a person." },

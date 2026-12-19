@@ -9,10 +9,10 @@ em: "for longevity clinics."
 seoTitle: "Video Podcast Production for Longevity Clinics | Creative Cave"
 line: "A show that explains your care in real conversation"
 lede: "Creative Cave produces video podcasts for longevity clinics and centers. Your founders and clinicians sit down for about an hour and talk. We handle the cameras, the edit, the clips and the publishing, and you approve everything before it goes out."
-description: "Done-for-you video podcast production for longevity clinics and centers. Your team talks for about an hour, we handle the rest, and no health claims are made for you."
+description: "Video podcast production for longevity clinics. Your team talks for about an hour, we handle the rest, and no health claims are made for you."
 art: m-lv-podcast
 artMotion: true
-artAlt: "The Creative Cave bear and a clinician in a white coat record a podcast at a round table."
+artAlt: "Oslo, the longevity bear, and a clinician in a white coat record a podcast at a round table."
 points:
   - "A show planned with you: the name, the look, the first topics and the first guests"
   - "Recording at your clinic or in a studio space, with a camera and microphone for every voice"

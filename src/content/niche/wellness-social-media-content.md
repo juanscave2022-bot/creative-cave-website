@@ -9,7 +9,7 @@ em: "for wellness brands."
 seoTitle: "Social Media Content for Wellness Brands | Creative Cave"
 line: "Clips and posts that sound like your people"
 lede: "Creative Cave makes social media content for wellness brands. We film your team, your classes and your space, cut clips for each platform and write the captions. You approve every piece before it is posted."
-description: "Social media content creation for wellness brands, studios and practitioners: clips, posts and captions made from real footage of your team, approved by you before posting."
+description: "Social media content for wellness brands and studios: clips, posts and captions made from real footage of your team, approved by you before posting."
 art: m-social
 artMotion: true
 artAlt: "Five phone-shaped frames in a row show a podcast recording, a portrait shoot, a microphone, a thumbs up and a coffee mug."

@@ -9,7 +9,7 @@ em: "for wellness brands."
 seoTitle: "Branding and Design for Wellness Brands | Creative Cave"
 line: "Identity, voice and design that feel like one brand"
 lede: "Creative Cave builds brand identity, voice and design for wellness brands. We work out how you look and sound, write it down as guidelines, and design the graphics and print pieces that carry it."
-description: "Branding and creative design for wellness brands, studios and practitioners: identity, voice, guidelines, graphics and print, built to match the people behind the brand."
+description: "Branding and design for wellness brands and studios: identity, voice, guidelines, graphics and print, built to match the people behind the brand."
 art: m-brand
 artMotion: true
 artAlt: "A design board with color swatches, shapes, a stack of cards, a pen and a brush."

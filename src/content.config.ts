@@ -136,6 +136,7 @@ export const collections = {
       date: z.coerce.date().optional(),
       draft: z.boolean().default(false),
       industry: z.string().optional(),      // an id from src/content/industries, to list the guide on that page
+      seoTitle: z.string().optional(),      // optional search wording for the page title. The main heading stays as title.
       faq,
     }),
   }),

@@ -10,7 +10,7 @@ import { getAreas, areaUrl } from '../../lib/content';
 import { serviceNode } from '../../lib/schema';
 const path = '/services/on-location-video-podcasts/';
 const title = 'On-location video podcast production';
-const description = 'Creative Cave records video podcasts on location in Orlando and across Central Florida: at your office, clinic, shop or home. We bring the cameras, lights and microphones and handle the edit, the clips and the publishing.';
+const description = 'Creative Cave records video podcasts on location in Orlando and Central Florida. We bring the cameras, lights and microphones, then edit, clip and publish.';
 const areas = await getAreas();
 const cities = areas.map((a) => ({ title: a.data.title, line: a.data.line, href: areaUrl(a.id), icon: 'i-search' }));
 const more = [

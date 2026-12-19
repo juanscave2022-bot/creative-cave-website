@@ -10,7 +10,7 @@ import { getAreas, getIndustries, industryUrl } from '../../lib/content';
 import { serviceNode } from '../../lib/schema';
 const path = '/orlando/content-agency/';
 const title = 'Content agency';
-const description = 'Creative Cave is a content agency in Orlando, FL. We handle content creation for local businesses: video podcasts, social media content, content days and media days, filmed, edited and written for you.';
+const description = 'Creative Cave is a content agency in Orlando, FL: video podcasts, social media content, content days and media days, filmed, edited and written for you.';
 const areas = await getAreas();
 const industries = (await getIndustries()).map((i) => ({ title: i.data.title, line: i.data.line, href: industryUrl(i.id), icon: i.data.icon ?? 'i-check' }));
 const make = [

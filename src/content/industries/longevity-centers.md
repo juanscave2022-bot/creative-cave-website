@@ -6,14 +6,14 @@ order: 0
 art: m-lv-lobby
 gallery:
   - art: m-lv-podcast
-    alt: "The Creative Cave bear and a clinician in a white coat record a podcast at a round table."
+    alt: "Oslo, the longevity bear, and a clinician in a white coat record a podcast at a round table."
     motion: true
   - art: m-lv-mic
     alt: "A clinician in a white coat talks into a podcast microphone at a desk, with a camera recording."
   - art: m-lv-room
     alt: "A calm room with two white recliners, a small table and a screen showing a sunrise."
 lede: "Creative Cave makes video podcasts and brand content for longevity centers in Orlando. Longevity is where so much of our work lives, and a show is a natural way to explain care most people haven't tried yet."
-description: "Marketing for longevity clinics and centers: video podcasts, social content, media days and lobby loops. Explain what you do in real conversation, with no health claims made for you."
+description: "Marketing for longevity clinics in Orlando: video podcasts, social content, media days and lobby loops. Real conversation, no health claims made for you."
 seoTitle: "Longevity Clinic Marketing: Video Podcasts and Social Content | Creative Cave"
 h1: "Longevity clinic marketing."
 h1Em: "Video podcasts and social content."

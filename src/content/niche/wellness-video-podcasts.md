@@ -9,7 +9,7 @@ em: "for wellness brands."
 seoTitle: "Video Podcast Production for Wellness Brands | Creative Cave"
 line: "A show hosted by the people behind your brand"
 lede: "Creative Cave produces video podcasts for wellness brands. Your founders, practitioners or coaches talk for about an hour. We handle the cameras, the edit, the clips and the publishing, and you approve everything before it goes out."
-description: "Done-for-you video podcast production for wellness brands, studios and practitioners. Your team talks for about an hour, we handle the rest, with no health claims made for you."
+description: "Video podcast production for wellness brands and studios. Your team talks for about an hour, we handle the rest, with no health claims made for you."
 art: loop-podcast
 artMotion: true
 artAlt: "Two faceless characters talk across a round table with podcast microphones."

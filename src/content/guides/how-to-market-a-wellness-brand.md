@@ -2,6 +2,7 @@
 title: "How to market a wellness brand"
 line: "A plain guide for owners in a crowded space: lead with your people, show the experience, and skip the promises."
 industry: wellness-brands
+seoTitle: "Marketing wellness: how to market a wellness brand | Creative Cave"
 faq:
   - q: "What is the best way to market a wellness brand?"
     a: "Lead with the people behind it and show what the experience is really like. Wellness is crowded, and people choose the brand whose founders, instructors or practitioners they feel they already know."

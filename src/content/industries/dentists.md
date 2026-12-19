@@ -4,7 +4,7 @@ line: "Practices ready for a brand overhaul"
 icon: i-cam
 order: 2
 lede: "Creative Cave makes video podcasts and brand content for dentists in Orlando. You talk about the work you know, we make it into a show plus the photos and video your practice needs, and nothing goes out until you approve it."
-description: "Marketing for dentists and dental practices: video podcasts, social content, media days and lobby loops. Let patients meet you before they book, in your own words, approved by you."
+description: "Marketing for dentists in Orlando: video podcasts, social content, media days and lobby loops. Patients meet you before they book, in your own words."
 seoTitle: "Dental Practice Marketing: Video Podcasts and Social Content | Creative Cave"
 h1: "Dental practice marketing."
 h1Em: "Video podcasts and social content."

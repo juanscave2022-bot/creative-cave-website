@@ -2,7 +2,7 @@
 // The partner application. Every "Get a founder seat" and "Get started today" link opens it.
 // A short bear loader, then four small steps with the progress along the top, then a thank you.
 // It goes to email through Web3Forms: the access key lives in src/scripts/forms.js. Steps and motion: src/scripts/seat.js.
-// The bear is our Longevity Bear, standing alone on white: wave, jog (the loader loop), cheer and a face crop, in static/media/lbear-*. Facts and wins under the form: src/data/apply-facts.json.
+// The bear is Oslo, the longevity bear, standing alone on white: wave, jog (the loader loop), cheer and a face crop, in static/media/lbear-*. Facts and wins under the form: src/data/apply-facts.json.
 // TODO Lola: every line of copy in here is a builder draft.
 import Arrow from './Arrow.astro';
 import data from '../data/apply-facts.json';
@@ -85,7 +85,7 @@ const times = ['Morning', 'Midday', 'Afternoon', 'Evening'];
       </form>
 
       <div class="app__done" data-form-ok hidden role="status" tabindex="-1">
-        <img src="/media/lbear-cheer.jpg" alt="The Longevity Bear jumps with both arms in the air." width="520" height="520">
+        <img src="/media/lbear-cheer.jpg" alt="Oslo, the longevity bear, jumps with both arms in the air." width="520" height="520">
         <h3>That's it<span data-app-name></span>. You're in.</h3>
         <p>We have your application and we'll reach out to you shortly to set up a call.</p>
         <button class="btn btn--ghost" type="button" data-app-close>Back to the site</button>

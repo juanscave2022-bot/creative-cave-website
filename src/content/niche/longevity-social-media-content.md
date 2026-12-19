@@ -9,7 +9,7 @@ em: "for longevity clinics."
 seoTitle: "Social Media Content for Longevity Clinics | Creative Cave"
 line: "Clips and posts in your team's own words"
 lede: "Creative Cave makes social media content for longevity clinics and centers. We film your team, cut clips and posts for each platform, and write the captions. You approve every piece, and we never make health claims for you."
-description: "Social media content creation for longevity clinics and centers: clips, posts and captions made from real conversations with your team, approved by you before posting."
+description: "Social media content for longevity clinics: clips, posts and captions made from real conversations with your team, approved by you before posting."
 art: m-lv-mic
 artAlt: "A clinician in a white coat talks into a podcast microphone at a desk, with a camera recording."
 points:

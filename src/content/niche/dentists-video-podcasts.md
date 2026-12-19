@@ -9,7 +9,7 @@ em: "for dentists."
 seoTitle: "Video Podcast Production for Dentists and Dental Practices | Creative Cave"
 line: "Let patients meet you before they book"
 lede: "Creative Cave produces video podcasts for dentists and dental practices. You talk for about an hour about the work you know. We handle the cameras, the edit, the clips and the publishing, and nothing goes out until you approve it."
-description: "Done-for-you video podcast production for dentists and dental practices. You talk for about an hour, we handle the rest, and no clinical claims are written for you."
+description: "Video podcast production for dentists and dental practices. You talk for about an hour, we handle the rest, and no clinical claims are written for you."
 art: loop-podcast
 artMotion: true
 artAlt: "Two faceless characters talk across a round table with podcast microphones."
