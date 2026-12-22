@@ -933,3 +933,106 @@ html.is-locked{overflow:hidden}
   [data-swipe]>*{flex:0 0 84%;scroll-snap-align:center}
   [data-swipe]>.rv{opacity:1;transform:none}
 }
+
+/* ============================================================
+   SMALL MOTION (src/scripts/motion.js)
+   Arrows that open on hover, icons and words that swap softly, cards that lean to the pointer,
+   and the touches inside the partner application. Still states only when motion is reduced.
+   ============================================================ */
+/* Button arrows: a chevron at rest, the shaft draws in on hover */
+.ar-shaft{stroke-dasharray:10;stroke-dashoffset:10;transition:stroke-dashoffset .35s var(--ease)}
+.ar-head{transform:translateX(-3px);transition:transform .35s var(--ease)}
+:is(a,button):is(:hover,:focus-visible) .ar-shaft{stroke-dashoffset:0}
+:is(a,button):is(:hover,:focus-visible) .ar-head{transform:none}
+.btn:disabled{pointer-events:none}
+
+/* FAQ and phone menu rows: plus becomes minus */
+.faq__icon{transition:none}
+.faq__icon::after{transition:transform .3s var(--ease),opacity .2s}
+.faq__item--open .faq__icon,.acc__btn[aria-expanded="true"] .faq__icon{transform:none}
+.faq__item--open .faq__icon::after,.acc__btn[aria-expanded="true"] .faq__icon::after{transform:rotate(90deg) scaleX(0);opacity:0}
+
+/* Words with a soft band of light passing through them */
+.shimmer{background:linear-gradient(100deg,var(--mute) 38%,var(--navy) 50%,var(--mute) 62%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent !important;animation:shimmer 1.8s linear infinite}
+.shimmer--light{background-image:linear-gradient(100deg,rgba(255,255,255,.55) 38%,#fff 50%,rgba(255,255,255,.55) 62%)}
+@keyframes shimmer{to{background-position:0 0}}
+
+/* Rows of pills: the one under the pointer lifts and its neighbours lift a little with it */
+@media (hover:hover){
+  .tags li:has(a),.app__chip>span{transition:transform .4s var(--pop),box-shadow .2s,background .2s,color .2s,border-color .2s}
+  .tags li:has(a):hover,.app__chip:hover>span{transform:translateY(-4px)}
+  .tags li:has(a):hover+li,.tags li:has(+li:hover):has(a),.app__chip:hover+.app__chip>span,.app__chip:has(+.app__chip:hover)>span{transform:translateY(-2px)}
+}
+
+/* Cards lean toward the pointer, with a soft light under it */
+.tilt{position:relative}
+.tilt::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),rgba(159,216,243,.25) 28%,rgba(159,216,243,0) 55%)}
+.tilt.is-tilting{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);transition:transform .18s ease-out,box-shadow .5s var(--soft);
+  box-shadow:0 2px 4px rgba(7,45,89,.05),0 22px 48px -18px rgba(7,45,89,.28)}
+.tilt.is-tilting::after{opacity:1}
+
+/* Partner application */
+.app__in{transition:opacity .45s ease,filter .45s ease}
+.app.is-loading .app__in{filter:blur(10px)}
+.app__load{transition:opacity .35s ease,filter .35s ease,visibility 0s .35s}
+.app:not(.is-loading) .app__load{filter:blur(10px)}
+@property --glow{syntax:"<angle>";inherits:false;initial-value:0deg}
+.app__load::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.9;
+  background:conic-gradient(from var(--glow),#DBF2FC,#fff 18%,#FFD2CB 34%,#fff 52%,#9FD8F3 72%,#fff 88%,#DBF2FC);
+  -webkit-mask:radial-gradient(farthest-side,transparent 58%,#000 108%);mask:radial-gradient(farthest-side,transparent 58%,#000 108%);
+  animation:glow 6s linear infinite}
+@keyframes glow{to{--glow:360deg}}
+.app__step:is(.is-fwd,.is-back) .app__say b{animation:say .5s ease .1s both}
+.app__step:is(.is-fwd,.is-back) .say2{animation:say .6s ease .32s both}
+@keyframes say{from{opacity:0;filter:blur(5px)}}
+.wform input.is-bad{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+.app__opts.is-bad .app__opt>span,.app__chips.is-bad .app__chip>span{border-color:#b3261e}
+.app__opt>span::after{content:"";position:absolute;left:21px;top:50%;width:9px;height:5px;margin-top:-4.5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg);clip-path:inset(0 100% 0 0);transition:clip-path .28s ease-out .08s}
+.app__opt input:checked+span::before{box-shadow:inset 0 0 0 9px var(--navy)}
+.app__opt input:checked+span::after{clip-path:inset(0)}
+.app__wins b span{display:inline;font-size:inherit;line-height:inherit;color:inherit}
+.dg,.app__wins b .dg{display:inline-block}
+.dg-go .dg{animation:dg-in .55s var(--pop) both;animation-delay:calc(var(--d,0) * 45ms)}
+@keyframes dg-in{from{opacity:0;transform:translateY(.5em);filter:blur(5px)}}
+.app__cheer{position:relative;width:200px;margin:0 auto}
+.okmark{position:absolute;right:14px;bottom:6px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px #fff;animation:ok-in .6s var(--pop) .25s both}
+.okmark svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.okmark path{stroke-dasharray:18;stroke-dashoffset:18;animation:ok-draw .35s ease-out .6s forwards}
+@keyframes ok-in{from{opacity:0;transform:scale(.4);filter:blur(12px)}}
+@keyframes ok-draw{to{stroke-dashoffset:0}}
+.confetti{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;left:0;top:0;border-radius:1.5px;will-change:transform}
+
+/* The line under a section heading trails in after it */
+.sec .rv--in .lede{animation:trail .9s var(--rise) .25s both}
+@keyframes trail{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+
+/* A short note at the bottom of the screen */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 28px);padding:11px 16px 11px 12px;border-radius:99px;
+  background:#fff;color:var(--navy);font-size:14px;font-weight:500;letter-spacing:-.01em;box-shadow:0 0 0 1px var(--line),0 2px 4px rgba(7,45,89,.06),0 18px 40px -14px rgba(7,45,89,.35);
+  opacity:0;pointer-events:none;transform:translate(-50%,0)}
+.toast svg{flex:none;width:20px;height:20px}
+.toast circle{fill:var(--navy)}
+.toast path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.toast--in{animation:toast-in .5s var(--pop) both}
+.toast--out{animation:toast-out .16s ease-in both}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,18px) scale(.94);filter:blur(6px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes toast-out{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,8px) scale(.98)}}
+
+/* The menu panel grows out of the button that opened it */
+@media (prefers-reduced-motion:no-preference){
+  .mega__panel{animation:megaGrow .3s var(--ease)}
+}
+@keyframes megaGrow{from{opacity:0;transform:scale(.9);filter:blur(4px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .ar-shaft,.ar-head,.faq__icon::after,.app__opt>span::after,.tilt::after{transition:none}
+  .shimmer{animation:none;background:none;color:inherit !important}
+  .shimmer--light{color:#fff !important}
+  .app__load::before,.dg-go .dg,.okmark,.app__step .app__say b,.app__step .say2,.sec .rv--in .lede{animation:none}
+  .okmark path{animation:none;stroke-dashoffset:0}
+  .app__in,.app__load{filter:none !important}
+  .toast--in{animation:none;opacity:1}
+  .toast--out{animation:none;opacity:0}
+}

@@ -29,6 +29,8 @@ export default function init() {
     hide();
     open = b; b.setAttribute('aria-expanded', 'true');
     var p = panelOf(b); p.hidden = false; place(b, p);
+    var m = mega.getBoundingClientRect(), r = b.getBoundingClientRect();   // the panel grows out of its own button
+    p.style.transformOrigin = Math.round(r.left + r.width / 2 - m.left - p.offsetLeft) + 'px 0';
   }
   function hide() {
     clearTimeout(openTimer);

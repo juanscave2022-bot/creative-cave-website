@@ -1,5 +1,6 @@
 import { reduce } from './util.js';
 import { wire } from './forms.js';
+import { swapText, shake, digits, confetti, toast } from './motion.js';
 
 export default function init() {
   /* PARTNER APPLICATION. Every [data-founder-link] opens the dialog: a short bear loader, then four steps.
@@ -50,8 +51,8 @@ export default function init() {
     steps[i].classList.add(dir < 0 ? 'is-back' : 'is-fwd');
     at = i; err.hidden = true;
     back.hidden = i === 0;
-    nextLabel.textContent = i === steps.length - 1 ? 'Send my application' : 'Next';
-    count.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+    swapText(nextLabel, i === steps.length - 1 ? 'Send my application' : 'Next');
+    swapText(count, 'Step ' + (i + 1) + ' of ' + steps.length);
     progress((i + 1) / (steps.length + 1));
     greet();
   };
@@ -66,6 +67,7 @@ export default function init() {
       err.textContent = fields[i].type === 'radio' ? 'Pick one to keep going.' : fields[i].validity.valueMissing ? 'This one is needed to keep going.' : fields[i].validity.customError ? fields[i].validationMessage : 'That does not look right yet.';
       err.hidden = false;
       fields[i].focus();
+      shake(fields[i].type === 'radio' ? fields[i].closest('[role=radiogroup]') : fields[i]);
       return false;
     }
     return true;
@@ -78,11 +80,19 @@ export default function init() {
     if (at < steps.length - 1) { e.preventDefault(); e.stopImmediatePropagation(); show(at + 1, 1); focusFirst(); }
   });
   back.addEventListener('click', function() { if (at > 0) { show(at - 1, -1); focusFirst(); } });
-  form.addEventListener('input', function() { err.hidden = true; save(); if (at === 0) greet(); });
+  form.addEventListener('input', function(e) {
+    err.hidden = true; save(); if (at === 0) greet();
+    var bad = e.target.closest && e.target.closest('.is-bad, [role=radiogroup]');
+    e.target.classList.remove('is-bad'); if (bad) bad.classList.remove('is-bad');
+  });
   form.addEventListener('form:sent', function() {
-    sent = true; progress(1); count.textContent = 'Sent';
+    sent = true; progress(1); swapText(count, 'Sent');
     try { sessionStorage.removeItem(KEY); } catch (e) {}
     var done = dlg.querySelector('[data-form-ok]'); greet(); done.focus();
+    requestAnimationFrame(function() {                 // confetti from the check mark on the thank you
+      var mk = dlg.querySelector('.okmark'), d = dlg.getBoundingClientRect(), k = mk.getBoundingClientRect();
+      setTimeout(function() { confetti(dlg, k.left - d.left + k.width / 2, k.top - d.top + k.height / 2); }, 450);
+    });
   });
 
   var open = function(e) {
@@ -93,11 +103,25 @@ export default function init() {
     var jog = dlg.querySelector('[data-app-jog]');
     if (jog && !reduce) { jog.currentTime = 0; var pl = jog.play(); if (pl && pl.catch) pl.catch(function(){}); }
     clearTimeout(loadTimer);
-    loadTimer = setTimeout(function() { dlg.classList.remove('is-loading'); if (jog) jog.pause(); if (!sent) focusFirst(); }, reduce ? 250 : 1500);
+    loadTimer = setTimeout(function() {
+      dlg.classList.remove('is-loading'); if (jog) jog.pause(); if (!sent) focusFirst();
+      for (var w = 0; w < wins.length; w++) digits(wins[w]);
+    }, reduce ? 250 : 1500);
   };
   var links = document.querySelectorAll('[data-founder-link]');
   for (var l = 0; l < links.length; l++) links[l].addEventListener('click', open);
+  var wins = dlg.querySelectorAll('.app__wins b');
   var close = function() { dlg.close(); };
+  /* Closing part way through keeps the answers for the visit (see save above), and a short note says so. */
+  dlg.addEventListener('close', function() {
+    clearTimeout(loadTimer);
+    if (sent) return;
+    for (var i = 0; i < form.elements.length; i++) {
+      var el = form.elements[i];
+      if (!el.name || el.name === 'botcheck') continue;
+      if (el.type === 'radio' ? el.checked : el.value.trim()) { toast('Your answers are saved while you look around.'); return; }
+    }
+  });
   document.getElementById('seatClose').addEventListener('click', close);
   dlg.querySelector('[data-app-close]').addEventListener('click', close);
   dlg.addEventListener('click', function(e) { if (e.target === dlg) close(); });

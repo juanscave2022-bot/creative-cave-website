@@ -7,5 +7,6 @@ import page from './page.js';
 import menu from './menu.js';
 import work from './work.js';
 import swipe from './swipe.js';
+import motion from './motion.js';
 
-demo(); sky(); loops(); seat(); page(); menu(); work(); swipe();
+demo(); sky(); loops(); seat(); page(); menu(); work(); swipe(); motion();

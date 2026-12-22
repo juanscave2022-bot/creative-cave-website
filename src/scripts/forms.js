@@ -58,7 +58,7 @@ export function wire(form, subject) {
     if (data.botcheck) return;   // a hidden box only a bot would tick
     delete data.botcheck;
     var btn = form.querySelector('[type=submit]'), label = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Sending';
+    btn.disabled = true; btn.innerHTML = '<span class="shimmer shimmer--light">Sending</span>';
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
       .then(function(r) { return r.json(); })
       .then(function(j) {
