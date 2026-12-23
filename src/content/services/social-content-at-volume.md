@@ -22,7 +22,7 @@ faq:
 
 Most owners have plenty to say and no time to turn it into posts. Social content at volume takes that job off your plate.
 
-We start from what you've already recorded: a podcast episode, a content day, a media day. We find the moments that stand on their own, like a strong answer, a story or an opinion, and cut each one for the place it will live. Vertical for Reels, TikTok and Shorts. Square or landscape where that works better. Captions on every clip, written so they read like you.
+We start from the [video content](/orlando/video-content/) you've already recorded: a podcast episode, a content day, a media day. We find the moments that stand on their own, like a strong answer, a story or an opinion, and cut each one for the place it will live. Vertical for Reels, TikTok and Shorts. Square or landscape where that works better. Captions on every clip, written so they read like you.
 
 Then we build the posting plan. You see every piece before it goes out, approve it, and it gets scheduled.
 

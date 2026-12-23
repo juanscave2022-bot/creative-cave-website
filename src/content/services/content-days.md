@@ -36,6 +36,6 @@ What you get:
 
 ### Content days for Orlando business owners
 
-We're based in Orlando and we film where you work: your office, your practice, your studio or your shop. One planned day covers the list we built together. Afterward we edit and caption everything and send it to you to approve. A video podcast is one long conversation. A content day is a list of specific shots.
+We're based in Orlando and we film where you work: your office, your practice, your studio or your shop. One planned day covers the list we built together. It's a simple way to get a batch of [video content in Orlando](/orlando/video-content/). Afterward we edit and caption everything and send it to you to approve. A video podcast is one long conversation. A content day is a list of specific shots.
 
 It's a good fit for owners who know they should be posting but never find the hour to film. It also pairs well with a video podcast. The show gives you long conversations, and a content day fills in the pieces a conversation won't cover, like a tour of your space or your newest product.

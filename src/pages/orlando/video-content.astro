@@ -1,0 +1,84 @@
+---
+// Orlando video content: a search page for people looking for video content, a video content studio or video content creation in Orlando.
+// Builder draft for Lola to review. No prices, no turnaround, no results.
+import Go from '../../components/Go.astro';
+import Page from '../../components/Page.astro';
+import Art from '../../components/Art.astro';
+import RowList from '../../components/RowList.astro';
+import WorkStrip from '../../components/work/WorkStrip.astro';
+import { getAreas, getIndustries, industryUrl } from '../../lib/content';
+import { serviceNode } from '../../lib/schema';
+const path = '/orlando/video-content/';
+const title = 'Video content creation';
+const description = 'Video content in Orlando, filmed, edited and captioned for you. Creative Cave makes video podcasts, reels and brand videos at your place or in a studio.';
+const areas = await getAreas();
+const industries = (await getIndustries()).map((i) => ({ title: i.data.title, line: i.data.line, href: industryUrl(i.id), icon: i.data.icon ?? 'i-check' }));
+const make = [
+  { title: 'Video podcasts', line: 'One hour of real conversation, made into a show', href: '/services/video-podcasts/', icon: 'i-mic' },
+  { title: 'Reels and short clips', line: 'Vertical video cut for each platform', href: '/services/social-content-at-volume/', icon: 'i-play' },
+  { title: 'Content days', line: 'A batch of short videos from one planned day', href: '/services/content-days/', icon: 'i-cal' },
+  { title: 'Media days', line: 'Testimonials, team and b-roll, on site', href: '/services/media-days/', icon: 'i-cam' },
+  { title: 'Lobby loops', line: 'A brand video for the screens in your space', href: '/services/lobby-loops/', icon: 'i-loop' },
+  { title: 'On-location recording', line: 'We come to your office, clinic, shop or home', href: '/services/on-location-video-podcasts/', icon: 'i-mic' },
+];
+const points = [
+  'Video content for Orlando businesses, from the plan to the finished post',
+  'Reels, podcast episodes, testimonials and brand videos',
+  'Filmed at your place or in a studio space, with our crew and gear',
+  'Edited, captioned and sized for each platform',
+  'Nothing goes out until you approve it',
+];
+const faq = [
+  { q: 'Who makes video content in Orlando?', a: 'Creative Cave is a video content studio based in Orlando, FL. We film, edit and caption video podcasts, reels, testimonials and brand videos for local business owners. Orlando also has studios you can rent by the hour and larger production companies that make commercials.' },
+  { q: 'What is a video content studio?', a: 'A video content studio makes the videos a business posts week to week, like reels, podcast episodes and customer stories. Some only rent you the room. Others, like Creative Cave, also plan, film, edit and write the captions.' },
+  { q: 'Should I rent a studio or hire a team to make my video content?', a: 'Rent a studio if you already have someone to film and edit and you just need a good looking room. Hire a team if you want to show up, talk, and get finished videos back to approve.' },
+  { q: 'Do I need to come to a studio?', a: 'No. We can bring the crew and the gear to your office, clinic, shop or home anywhere in Orlando and Central Florida. If you would rather be somewhere else, we help you find a studio space.' },
+  { q: 'I am not comfortable on camera. Can this still work?', a: 'Yes. There is no script and no teleprompter. You have a real conversation about work you already know, and we cut the best parts.' },
+  { q: 'What kind of video content should my business post?', a: 'Start with the questions customers ask you every week. Answer them on camera, then add a look inside your space, the people on your team and customers telling their own story.' },
+  { q: 'Do you edit the videos and write the captions?', a: 'Yes. We edit every video, add on-screen captions, size it for Instagram, TikTok, YouTube, LinkedIn and Facebook, and write the post that goes with it.' },
+  { q: 'How much does video content cost in Orlando?', a: 'It depends on how often you record, where we film and how much we handle after. Fill out the partner application and Juan will go over it with you on a call before you commit to anything.' },
+];
+---
+<Page path={path} title="Orlando Video Content Studio: Video Content Creation | Creative Cave" description={description}
+  crumbs={[{ name: 'Orlando', url: '/orlando/' }, { name: 'Video content', url: path }]}
+  eyebrow="Orlando, FL" heading="Video content in Orlando." headingEm="Filmed, edited and ready to post."
+  lede="Creative Cave is a video content studio in Orlando, FL. You talk about the work you know. We film it, edit it and turn it into videos your business can post."
+  faq={faq} relatedServices={['video-podcasts', 'social-content-at-volume', 'content-days', 'media-days', 'lobby-loops']}
+  schema={[serviceNode(path, title, description, areas.map((a) => a.data.title))]}>
+  <section class="sec sec--tight"><div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">At a glance</span>
+      <h2>You show up and talk. <em>We make the videos.</em></h2>
+      <ul class="checks">{points.map((p) => <li>{p}</li>)}</ul>
+      <Go />
+    </div>
+    <Art art="m-social" motion />
+  </div></section>
+  <WorkStrip slot="work" heading="Video content we've made" />
+  <section class="sec sec--tight" aria-label="Video content we make and who it is for"><div class="wrap">
+    <div class="lanes lanes--2">
+      <RowList title="What we film" line="Video content services in Orlando." tone="content" items={make} />
+      <RowList title="Who it's for" line="Video content by industry." tone="brand" items={industries} />
+    </div>
+  </div></section>
+  <section class="sec sec--tight"><div class="wrap"><div class="how rv prose prose--wide">
+    <h2>How we make video content in Orlando</h2>
+    <p><strong>We plan it with you.</strong> We start with the questions your customers ask, the services you want to fill and what is coming up on your calendar.</p>
+    <p><strong>We film it.</strong> It might be an hour of conversation for a video podcast, or a content day with a list of short videos to get through. We bring the crew, cameras, lights and sound.</p>
+    <p><strong>We edit it.</strong> We pull the moments that stand on their own, add captions and cut each video for the platform it is going to.</p>
+    <p><strong>You approve it.</strong> You see every video before anyone else does. Once you say yes, it gets scheduled.</p>
+    <h2>Renting a studio, or having the video content made for you</h2>
+    <p>If you search for video content in Orlando, you will mostly find three things: studios you rent by the hour, production companies that make commercials, and teams that make the videos you post every week. They solve different problems.</p>
+    <ul>
+      <li><strong>Rent a studio</strong> when you have your own camera person and editor and need a room with good light.</li>
+      <li><strong>Hire a production company</strong> when you need one big piece, like a commercial or an animated explainer.</li>
+      <li><strong>Work with Creative Cave</strong> when you need steady video for your business and you do not have the hours to film, edit and write it yourself.</li>
+    </ul>
+    <h2>Video content that sounds like you</h2>
+    <p>Most business videos sound stiff because somebody is reading. We do not use scripts. You have a real conversation about your work, the same way you would with a customer, and the videos come out of that.</p>
+    <p>It also means one recording goes a long way. A single conversation gives you a full episode, short clips, posts and emails, all in your own words.</p>
+    <h2>Where we film</h2>
+    <p>We are based in Orlando and film across Central Florida. That covers Winter Park, Lake Nona, Dr. Phillips, Windermere, Winter Garden and Ocoee. We can come to your office, clinic, shop or home, or find a studio space that fits. We also work with owners in <a href="/tampa/">Tampa</a>, <a href="/daytona-beach/">Daytona Beach</a>, <a href="/miami/">Miami</a> and <a href="/austin/">Austin</a>.</p>
+    <p>Looking for more than video? See what our <a href="/orlando/content-agency/">Orlando content agency</a> handles, or read <a href="/learn/how-to-choose-a-video-podcast-production-company-in-orlando/">how to choose a video podcast production company in Orlando</a>.</p>
+  </div><Go rv /></div></section>
+</Page>

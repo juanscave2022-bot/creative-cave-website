@@ -44,4 +44,4 @@ Neither is better for everyone. Pick the one where you will sound most like your
 
 ## How Creative Cave works
 
-We are a video podcast and digital marketing studio based in Orlando, FL. You talk for about an hour with no script. We bring the cameras, lights and microphones, record at your place or in a studio space, edit the episode, cut the clips and write the titles, show notes and captions. Nothing goes out until you approve it.
+We are a video podcast and digital marketing studio based in Orlando, FL, and we make other [video content for Orlando businesses](/orlando/video-content/) too. You talk for about an hour with no script. We bring the cameras, lights and microphones, record at your place or in a studio space, edit the episode, cut the clips and write the titles, show notes and captions. Nothing goes out until you approve it.
