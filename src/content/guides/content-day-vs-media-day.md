@@ -45,3 +45,5 @@ A video podcast gives you long conversations to cut into clips. A content day fi
 - Nothing to post this month? Start with a **content day**.
 - Old headshots and a dated website? Start with a **media day**.
 - Want people to get to know you? Start with a **video podcast** and add the other two as you need them.
+
+All three are ways we make [video content in Orlando](/orlando/video-content/). If you are deciding between a studio rental and a crew, read [should you rent a video studio or hire a team](/learn/rent-a-video-studio-or-hire-a-video-content-team-in-orlando/).

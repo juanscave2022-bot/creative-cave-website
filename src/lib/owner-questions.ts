@@ -18,6 +18,7 @@ const work: Item = { title: 'Work', line: 'Shows and clips we can share', href: 
 const social: Item = { title: 'Social content', line: 'Clips and posts cut for each platform', href: '/services/social-content-at-volume/', icon: 'i-grid' };
 const automation: Item = { title: 'Automation', line: 'Follow-ups and handoffs that run on their own', href: '/services/automation/', icon: 'i-loop' };
 const agentic: Item = { title: 'Agentic workflows', line: 'Designed to optimize your digital marketing', href: '/services/agentic-workflows/', icon: 'i-flow' };
+const videoContent: Item = { title: 'Video content in Orlando', line: 'Reels, testimonials and brand videos, filmed and edited for you', href: '/orlando/video-content/', icon: 'i-play' };
 const orlando: Item = { title: 'Orlando', line: 'Where we are based', href: '/orlando/', icon: 'i-search' };
 const who: Item = { title: 'Who we help', line: 'The kinds of businesses we know best', href: '/who-we-help/', icon: 'i-check' };
 
@@ -93,7 +94,7 @@ export const OWNER_QUESTIONS: OwnerQuestion[] = [
       { q: 'Do you use AI?', a: 'Yes. We use industry-leading large language models every day, behind the scenes, so the work moves faster. The parts that matter stay human: the conversation, the crew in the room, and your approval before anything goes out.' },
     ],
     services: ['video-podcasts', 'social-content-at-volume'],
-    more: [podcasts, work, glossary],
+    more: [podcasts, videoContent, work, glossary],
   },
   {
     id: 'what-do-i-get-from-one-video-podcast-recording', icon: 'i-grid', crumb: 'What you get',
@@ -122,7 +123,7 @@ export const OWNER_QUESTIONS: OwnerQuestion[] = [
       { q: 'Do you work outside Orlando?', a: 'Yes. Orlando is home, and we also work with owners in Tampa, Austin, Daytona Beach and Miami.' },
     ],
     services: ['video-podcasts', 'media-days'],
-    more: [podcasts, orlando, glossary],
+    more: [videoContent, podcasts, orlando, glossary],
   },
   {
     id: 'who-should-i-interview-on-my-business-podcast', icon: 'i-check', crumb: 'Guests',

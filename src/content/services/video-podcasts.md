@@ -33,6 +33,6 @@ From one recording you get:
 - Posts and emails written from what you said
 - A trailer for the show
 
-It fits Orlando owner-operators who are the face of the business and have no hours left over. If people already trust you face to face, a show lets more of them get to know you the same way. It works especially well for practices and studios, where people want to know who they're trusting before they book.
+It fits Orlando owner-operators who are the face of the business and have no hours left over. If a show is more than you need right now, see the other [video content we make in Orlando](/orlando/video-content/). If people already trust you face to face, a show lets more of them get to know you the same way. It works especially well for practices and studios, where people want to know who they're trusting before they book.
 
 To start, get a founder seat. Tell us a little about your business and Juan will reach out to you personally to talk through your show.

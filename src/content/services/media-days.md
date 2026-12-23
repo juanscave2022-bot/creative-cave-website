@@ -34,4 +34,4 @@ Before the day, we plan the schedule with you around your hours, so the practice
 
 After the day, we edit and deliver the photos and video, sized for your website, social and screens. You approve everything before any of it is used.
 
-It fits dental practices, longevity centers, medical practices and wellness brands ready for a brand overhaul. It also pairs well with a video podcast, because the footage gives every episode and clip a look that matches the rest of your brand.
+It fits dental practices, longevity centers, medical practices and wellness brands ready for a brand overhaul. It is one of the ways we make [video content in Orlando](/orlando/video-content/), and it pairs well with a video podcast, because the footage gives every episode and clip a look that matches the rest of your brand.
