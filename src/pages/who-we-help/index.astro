@@ -2,8 +2,10 @@
 import Go from '../../components/Go.astro';
 import Page from '../../components/Page.astro';
 import RowList from '../../components/RowList.astro';
-import { getMenus } from '../../lib/content';
+import { getMenus, getIndustries, industryUrl } from '../../lib/content';
 const menu = (await getMenus()).find((m) => m.id === 'who')!;
+// This page lists every industry, including the ones the menus leave out.
+const everyone = (await getIndustries()).map((i) => ({ title: i.data.title, line: i.data.line, href: industryUrl(i.id), icon: i.data.icon }));
 const faq = [
   { q: 'Do you only work with health and wellness businesses?', a: 'No. Wellness and longevity are our specialty, and we also work with dentists, doctors, gyms, shops and founders across Orlando.' },
   { q: 'Is my business a fit?', a: "If you're the face of your business, people already trust you face to face, and you have no hours left over for marketing, you're who we make shows for." },
@@ -15,7 +17,7 @@ const faq = [
   lede="For Orlando owner-operators with no hours left over. If people already trust you face to face, a show lets more of them get to know you." faq={faq}>
   <section class="sec sec--tight"><div class="wrap">
     <div class="lanes lanes--2">
-      {menu.columns.map((c, i) => <RowList title={c.title} line={c.line} tone={i ? 'brand' : 'content'} items={c.items} />)}
+      {menu.columns.map((c, i) => <RowList title={c.title} line={c.line} tone={i ? 'brand' : 'content'} items={c.key === 'industry' ? everyone : c.items} />)}
     </div>
     <Go center rv />
   </div></section>

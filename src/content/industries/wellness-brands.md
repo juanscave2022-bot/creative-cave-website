@@ -29,4 +29,6 @@ Where wellness brands usually start:
 - Content days for classes, products and the space
 - Branding and creative design, so everything feels like one brand
 
+If your brand is a med spa, start with our [med spa video content](/who-we-help/med-spas/) page.
+
 We know this space and we care about it. We also keep it honest, with no health claims and no promised results. You speak in your own words, and you approve every clip and caption.

@@ -1,9 +1,9 @@
 ---
-import { getLane, getIndustries, getAreas, serviceUrl, industryUrl, areaUrl, LANES, type LaneKey } from '../lib/content';
+import { getLane, getMenuIndustries, getAreas, serviceUrl, industryUrl, areaUrl, LANES, type LaneKey } from '../lib/content';
 import { INSTAGRAM, LINKEDIN } from '../lib/site';
 const lanes = await Promise.all((Object.keys(LANES) as LaneKey[]).map(async (k) => ({ title: LANES[k].title, items: await getLane(k) })));
 const ongoing = await getLane('ongoing');
-const industries = await getIndustries();
+const industries = await getMenuIndustries();
 const areas = await getAreas();
 ---
 <footer>

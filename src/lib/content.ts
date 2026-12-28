@@ -22,6 +22,7 @@ const laneRank = { content: 0, brand: 1, systems: 2, ongoing: 3 } as const;
 export async function getServices() { return (await getCollection('services')).sort((a, b) => laneRank[a.data.lane] - laneRank[b.data.lane] || a.data.order - b.data.order); }
 export async function getLane(lane: string) { return (await getServices()).filter((s) => s.data.lane === lane); }
 export async function getIndustries() { return (await getCollection('industries')).sort(byOrder); }
+export async function getMenuIndustries() { return (await getIndustries()).filter((i) => i.data.inMenu); }
 export async function getAreas() { return (await getCollection('areas')).sort(byOrder); }
 export async function getEpisodes() { return (await getCollection('episodes')).filter((e) => showDrafts || !e.data.draft); }
 export async function getGuides() { return (await getCollection('guides')).filter((g) => showDrafts || !g.data.draft); }
@@ -40,7 +41,7 @@ export type Menu = { id: string; label: string; size: 'wide' | 'small'; columns:
 
 /** The five top-bar menus. Desktop panels and the mobile sheet both read this. */
 export async function getMenus(): Promise<Menu[]> {
-  const [services, industries, areas, work] = await Promise.all([getServices(), getIndustries(), getAreas(), getBrandPages()]);
+  const [services, industries, areas, work] = await Promise.all([getServices(), getMenuIndustries(), getAreas(), getBrandPages()]);
   const svc = (lane: string): Item[] => services.filter((s) => s.data.lane === lane).map((s) => ({ title: s.data.title, line: s.data.line, href: serviceUrl(s.id), icon: s.data.icon }));
   const tone = { content: 'navy', brand: 'white', systems: 'coral' } as const;
   return [

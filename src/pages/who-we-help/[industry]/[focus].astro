@@ -12,6 +12,7 @@ const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const industry = (await getIndustries()).find((i) => i.id === d.industry)!;
+const workFrom = (await getIndustries()).find((i) => i.id === industry.data.workFrom);
 const path = nicheUrl(d.industry, d.focus);
 const lower = industry.data.title.charAt(0).toLowerCase() + industry.data.title.slice(1);
 const others = (await getNiche(d.industry)).filter((n) => n.id !== entry.id).map((n) => ({ title: `${n.data.title} ${n.data.em}`.replace(/\.$/, ""), line: n.data.line, href: nicheUrl(d.industry, n.data.focus), icon: n.data.icon }));
@@ -38,5 +39,5 @@ const guides = (await getGuides()).filter((g) => g.data.industry === d.industry)
       {guides.length > 0 && <RowList title="Guides" line="Plain answers from the studio." tone="brand" items={guides} />}
     </div>
   </div></section>
-  <WorkStrip slot="work" heading={`What we've made for ${lower}`} industry={d.industry} type={d.workType} />
+  <WorkStrip slot="work" heading={`What we've made for ${workFrom ? workFrom.data.title.toLowerCase() : lower}`} industry={workFrom?.id ?? d.industry} type={d.workType} />
 </Page>

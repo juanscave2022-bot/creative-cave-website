@@ -16,7 +16,7 @@ const { title, description, path, crumbs, eyebrow, heading, headingEm, lede, faq
 const allCrumbs = [{ name: 'Home', url: '/' }, ...crumbs];
 const items = faq.length ? faq : [1, 2, 3].map((n) => ({ q: `DRAFT: question ${n} for Lola to write`, a: DRAFT }));
 const services = await getServices();
-const industries = await getIndustries();
+const industries = (await getIndustries()).filter((i) => i.data.inMenu || path !== '/work/');   // the Work page lists menu industries only
 const svc = (relatedServices?.length ? services.filter((s) => relatedServices.includes(s.id)) : services.filter((s) => s.data.lane !== 'ongoing')).filter((s) => serviceUrl(s.id) !== path).slice(0, relatedServices?.length ? 99 : 6);
 const ind = (relatedIndustries?.length ? industries.filter((i) => relatedIndustries.includes(i.id)) : industries).filter((i) => industryUrl(i.id) !== path);
 ---

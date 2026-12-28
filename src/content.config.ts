@@ -35,6 +35,10 @@ export const collections = {
       lede: z.string().optional(),
       description: z.string().optional(),
       services: z.array(z.string()).default([]),
+      // false keeps the industry out of the menus, the footer and the Work page. Its own pages, lists and the sitemap still show it.
+      inMenu: z.boolean().default(true),
+      // Borrow another industry's cleared work when this one has none of its own. The heading names the industry it came from.
+      workFrom: z.string().optional(),
       // Optional search wording for the page title and main heading. Falls back to the shared pattern.
       seoTitle: z.string().optional(),
       h1: z.string().optional(),

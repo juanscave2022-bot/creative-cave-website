@@ -16,6 +16,7 @@ const { Content } = await render(entry);
 const path = industryUrl(entry.id);
 const lower = d.title.charAt(0).toLowerCase() + d.title.slice(1);
 const deeper = (await getNiche(entry.id)).map((n) => ({ title: `${n.data.title} ${n.data.em}`.replace(/\.$/, ""), line: n.data.line, href: nicheUrl(entry.id, n.data.focus), icon: n.data.icon }));
+const workFrom = (await getIndustries()).find((i) => i.id === d.workFrom);   // borrowed work keeps its own industry's name
 const guides = (await getGuides()).filter((g) => g.data.industry === entry.id).map((g) => ({ title: g.data.title, line: g.data.line, href: guideUrl(g.id), icon: 'i-brush' }));
 ---
 <Page path={path} title={d.seoTitle ?? `Video Podcasts and Social Content for ${d.title} | Creative Cave`} description={d.description ?? `Video podcasts, content and marketing for ${lower} in Orlando, FL, from Creative Cave.`}
@@ -51,5 +52,5 @@ const guides = (await getGuides()).filter((g) => g.data.industry === entry.id).m
     </div></section>
   )}
   {entry.id === 'longevity-centers' && <Journey />}
-  <WorkStrip slot="work" heading={`What we've made for ${lower}`} industry={entry.id} />
+  <WorkStrip slot="work" heading={`What we've made for ${workFrom ? workFrom.data.title.toLowerCase() : lower}`} industry={workFrom?.id ?? entry.id} />
 </Page>

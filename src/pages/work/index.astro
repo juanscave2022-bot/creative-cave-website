@@ -5,7 +5,7 @@ import Block from '../../components/Block.astro';
 import PieceCard from '../../components/work/PieceCard.astro';
 import WorkReel from '../../components/work/WorkReel.astro';
 import LogoWall from '../../components/work/LogoWall.astro';
-import { getIndustries } from '../../lib/content';
+import { getMenuIndustries } from '../../lib/content';
 import { getBrands, getBrandPages, piecesOf, mixed, TYPE_LABEL, type PieceType } from '../../lib/work';
 import { INSTAGRAM } from '../../lib/site';
 // Client names stay off this page. Work is shown by industry, and clients appear only as logos.
@@ -13,7 +13,7 @@ const brands = await getBrandPages();
 const reel = mixed(brands).filter((p) => p.type !== 'bts');
 const bts = piecesOf(brands, 'bts');
 const logos = (await getBrands()).filter((b) => b.cleared && b.data.logo);
-const industries = await getIndustries();
+const industries = await getMenuIndustries();
 const typeChips = (['podcast', 'social'] as PieceType[]).filter((t) => reel.some((p) => p.type === t));
 const industryChips = industries.filter((i) => reel.some((p) => p.industry === i.id));
 const faq = [

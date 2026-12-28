@@ -42,4 +42,6 @@ A typical show for a longevity center:
 
 Many centers also need the space itself to sell the experience. A media day captures the team, the rooms and the feel of a visit, and lobby loops put your brand on the screens while people wait.
 
+Run a med spa as well? See our [med spa video content in Orlando](/who-we-help/med-spas/).
+
 We don't make health claims for you or promise results. You and your team speak in your own words, and you approve every clip, caption and page before it's used.
