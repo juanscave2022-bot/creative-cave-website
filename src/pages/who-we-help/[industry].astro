@@ -52,5 +52,5 @@ const guides = (await getGuides()).filter((g) => g.data.industry === entry.id).m
     </div></section>
   )}
   {entry.id === 'longevity-centers' && <Journey />}
-  <WorkStrip slot="work" heading={`What we've made for ${workFrom ? workFrom.data.title.toLowerCase() : lower}`} industry={workFrom?.id ?? entry.id} />
+  <WorkStrip slot="work" heading={`What we've made for ${workFrom ? workFrom.data.title.toLowerCase() : lower}`} industry={d.workBrand ? undefined : workFrom?.id ?? entry.id} brand={d.workBrand} as={d.workBrand ? d : undefined} />
 </Page>

@@ -39,6 +39,8 @@ export const collections = {
       inMenu: z.boolean().default(true),
       // Borrow another industry's cleared work when this one has none of its own. The heading names the industry it came from.
       workFrom: z.string().optional(),
+      // Or show one cleared brand's work, when that brand also belongs to this industry. An id from src/content/work.
+      workBrand: z.string().optional(),
       // Optional search wording for the page title and main heading. Falls back to the shared pattern.
       seoTitle: z.string().optional(),
       h1: z.string().optional(),

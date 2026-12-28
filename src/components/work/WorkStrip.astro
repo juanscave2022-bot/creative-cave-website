@@ -5,11 +5,18 @@ import Arrow from '../Arrow.astro';
 import WorkReel from './WorkReel.astro';
 import { getBrandPages, mixed, type PieceType } from '../../lib/work';
 interface Props { heading: string; headingEm?: string;   // headingEm: an optional second, lighter half of the heading
-  eyebrow?: string; type?: PieceType; industry?: string; limit?: number; id?: string }
-const { heading, headingEm, eyebrow = 'Our work', type, industry, limit = 12, id = 'our-work' } = Astro.props;
+  eyebrow?: string; type?: PieceType; industry?: string; brand?: string; as?: { title: string; line: string; icon: string }; limit?: number; id?: string }
+const { heading, headingEm, eyebrow = 'Our work', type, industry, brand, as, limit = 12, id = 'our-work' } = Astro.props;
 let brands = await getBrandPages();
-if (industry) brands = brands.filter((b) => b.data.industry === industry);
-const clips = mixed(brands, type).slice(0, limit);
+// brand: one brand's work only. as: the industry this page is about, so the clip's brief matches the page.
+if (brand) brands = brands.filter((b) => b.id === brand);
+else if (industry) brands = brands.filter((b) => b.data.industry === industry);
+const all = industry ?? brands[0]?.data.industry;   // where See all work goes
+const clips = mixed(brands, type).slice(0, limit).map((p) => (as ? {
+  ...p, industryTitle: as.title, industryLine: as.line,
+  label: p.label.replace(p.industryTitle, as.title), alt: p.alt.replace(p.industryTitle.toLowerCase(), as.title.toLowerCase()),
+  icons: p.icons.map((i) => (i.title === p.industryTitle ? { icon: as.icon, title: as.title } : i)),
+} : p));
 ---
 {clips.length > 0 && (
   <section class="sec" id={id} aria-labelledby={`${id}-title`}>
@@ -19,7 +26,7 @@ const clips = mixed(brands, type).slice(0, limit);
           <span class="eyebrow">{eyebrow}</span>
           <h2 id={`${id}-title`}>{heading}{headingEm && <> <em>{headingEm}</em></>}</h2>
         </div>
-        <a class="btn btn--ghost btn--sm" href={industry ? `/work/?industry=${industry}#reel` : '/work/'}>See all work <Arrow /></a>
+        <a class="btn btn--ghost btn--sm" href={(brand || industry) && all ? `/work/?industry=${all}#reel` : '/work/'}>See all work <Arrow /></a>
       </div>
       <WorkReel pieces={clips} label={heading} />
     </div>
