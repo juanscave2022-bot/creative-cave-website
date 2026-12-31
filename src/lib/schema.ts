@@ -14,10 +14,10 @@ export function siteGraph(areas: string[]) {
   return [
     ...base,
     {
-      '@type': 'ProfessionalService', '@id': SERVICE_ID, name: 'Creative Cave', url: SITE + '/',
+      '@type': 'ProfessionalService', '@id': SERVICE_ID, name: 'Creative Cave', alternateName: 'Creative Cave Orlando', url: SITE + '/',
       image: abs('/og-image-2026-11b.png'), parentOrganization: { '@id': ORG_ID },
       address: { '@type': 'PostalAddress', addressLocality: 'Orlando', addressRegion: 'FL', addressCountry: 'US' },
-      areaServed: areas.map((name) => ({ '@type': 'City', name: `${name}, FL` })), sameAs: [INSTAGRAM],
+      areaServed: areas.map((name) => ({ '@type': 'City', name: `${name}, ${name === 'Austin' ? 'TX' : 'FL'}` })), sameAs: [INSTAGRAM],
     },
     { '@type': 'Person', '@id': PERSON_ID, name: 'Juan Mejia', jobTitle: 'Founder', worksFor: { '@id': ORG_ID } },
   ];

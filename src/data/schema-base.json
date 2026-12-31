@@ -3,11 +3,22 @@
     "@type": "Organization",
     "@id": "https://www.creativecave.io/#org",
     "name": "Creative Cave",
+    "alternateName": "Creative Cave Orlando",
     "url": "https://www.creativecave.io/",
     "logo": "https://www.creativecave.io/cc-logo.png",
     "image": "https://www.creativecave.io/og-image-2026-11b.png",
-    "description": "Video podcasts for Orlando business owners, made by hand.",
+    "description": "Creative Cave is a video podcast and digital marketing studio in Orlando, FL.",
+    "disambiguatingDescription": "The Orlando, Florida video podcast and digital marketing studio founded by Juan Mejia.",
     "foundingDate": "2022",
+    "founder": {
+      "@id": "https://www.creativecave.io/#juan-mejia"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Orlando",
+      "addressRegion": "FL",
+      "addressCountry": "US"
+    },
     "areaServed": [
       {
         "@type": "City",
@@ -16,7 +27,8 @@
     ],
     "sameAs": [
       "https://www.instagram.com/creativecave.io/",
-      "https://www.linkedin.com/company/105533040"
+      "https://www.linkedin.com/company/105533040",
+      "https://www.youtube.com/@creativecaveorlando"
     ]
   },
   {
@@ -24,6 +36,7 @@
     "@id": "https://www.creativecave.io/#site",
     "url": "https://www.creativecave.io/",
     "name": "Creative Cave",
+    "alternateName": "Creative Cave Orlando",
     "publisher": {
       "@id": "https://www.creativecave.io/#org"
     },
