@@ -1,0 +1,106 @@
+---
+// Orlando digital marketing agency: a search page for owners looking for one team to run their marketing.
+// Builder draft for Lola to review. No prices, no turnaround, no results, no ranking promises. We do not list paid ads as a service.
+import Go from '../../components/Go.astro';
+import Page from '../../components/Page.astro';
+import Art from '../../components/Art.astro';
+import RowList from '../../components/RowList.astro';
+import WorkStrip from '../../components/work/WorkStrip.astro';
+import { getAreas, getServices, serviceUrl } from '../../lib/content';
+import { serviceNode } from '../../lib/schema';
+const path = '/orlando/digital-marketing-agency/';
+const title = 'Digital marketing agency';
+const description = 'Creative Cave is an Orlando digital marketing agency for local business owners: video, social media, SEO, websites, branding, email and automation from one team.';
+const areas = await getAreas();
+const services = await getServices();
+const pick = (ids: string[]) => ids.map((id) => services.find((s) => s.id === id)!).map((s) => ({ title: s.data.title, line: s.data.line, href: serviceUrl(s.id), icon: s.data.icon }));
+const found = pick(['seo', 'website-development', 'branding', 'creative-design', 'offer-development']);
+const seen = pick(['video-podcasts', 'social-content-at-volume', 'content-days', 'media-days']);
+const systems = pick(['email-marketing', 'automation', 'agentic-workflows', 'crm-sourcing', 'crm-development']);
+const steady = pick(['ongoing-consulting', 'ongoing-support']);
+const points = [
+  'One Orlando team for video, social media, SEO, websites, branding, email and automation',
+  'Built around you, the owner, and what you already say to customers every day',
+  'Start with one service and add more when it makes sense',
+  'You approve everything before it goes out',
+  'Straight answers, including when we are not the right fit',
+];
+const faq = [
+  { q: 'Is Creative Cave a digital marketing agency in Orlando?', a: 'Yes. Creative Cave is a digital marketing agency and video podcast studio based in Orlando, FL. We handle video, social media content, SEO, websites, branding, email marketing and automation for local business owners.' },
+  { q: 'What does a digital marketing agency do?', a: 'A digital marketing agency helps people find your business online and gives them a reason to choose you. That can include your website, SEO, social media, video, email and the follow-up after someone reaches out.' },
+  { q: 'Which digital marketing services should a small business start with?', a: 'Start with whatever is losing you customers today. If people cannot find you, begin with SEO and your Google Business Profile. If they find you and leave, fix the website. If they do not know you yet, start with video and social content.' },
+  { q: 'Do you run paid ads?', a: 'Paid ads are not one of our listed services. We focus on content, search, websites, email and automation. If ads are the only thing you need, an agency that specializes in them is a better fit.' },
+  { q: 'Do you guarantee first page rankings?', a: 'No. Nobody honest can. We do the work that gives you a fair shot and show you what we changed.' },
+  { q: 'Can we hire you for just one service?', a: 'Yes. You can start with one service, like a website or SEO, and add others later.' },
+  { q: 'What kinds of Orlando businesses do you work with?', a: 'Mostly owners who are the face of their business: dentists, doctors and medical practices, med spas, longevity centers, wellness brands, gyms, shops and founders.' },
+  { q: 'How much does a digital marketing agency in Orlando cost?', a: 'It depends on which services you need and how much you want us to handle. Fill out the partner application and Juan will go over the plan and the cost with you on a call before you commit to anything.' },
+];
+---
+<Page path={path} title="Orlando Digital Marketing Agency for Local Owners | Creative Cave" description={description}
+  crumbs={[{ name: 'Orlando', url: '/orlando/' }, { name: 'Digital marketing agency', url: path }]}
+  eyebrow="Orlando, FL" heading="Orlando digital marketing agency." headingEm="Marketing that sounds like you."
+  lede="Creative Cave is a digital marketing agency based in Orlando, FL. We help local owners get found, get known and stay in touch, with one team for video, social media, SEO, websites and email."
+  faq={faq} relatedServices={['seo', 'website-development', 'social-content-at-volume', 'email-marketing', 'branding', 'automation']}
+  schema={[serviceNode(path, title, description, areas.map((a) => a.data.title))]}>
+  <section class="sec sec--tight"><div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">At a glance</span>
+      <h2>One team to call. <em>For all of your marketing.</em></h2>
+      <ul class="checks">{points.map((p) => <li>{p}</li>)}</ul>
+      <Go />
+    </div>
+    <Art art="m-web" motion />
+  </div></section>
+  <section class="sec sec--tight" aria-label="Digital marketing services"><div class="wrap">
+    <div class="lanes lanes--2">
+      <RowList title="Get found" line="Search, websites and brand." tone="brand" items={found} />
+      <RowList title="Get known" line="Video and social media." tone="content" items={seen} />
+      <RowList title="Stay in touch" line="Email, follow-up and CRM." tone="systems" items={systems} />
+      <RowList title="Keep it going" line="Help after launch." tone="content" items={steady} />
+    </div>
+  </div></section>
+  <section class="sec sec--tight"><div class="wrap"><div class="how rv prose prose--wide">
+    <h2>What our Orlando digital marketing agency does</h2>
+    <p>Most local owners do not need more marketing. They need the pieces to work together. Someone hears about you, looks you up, watches a video, visits your site and decides whether to call. We work on each of those steps.</p>
+    <ul>
+      <li><strong><a href="/services/seo/">SEO</a>:</strong> helps you show up when people in Orlando search for what you do, on Google, on Maps and in AI assistants.</li>
+      <li><strong><a href="/services/website-development/">Websites</a>:</strong> a clear site in plain words, built for phones first.</li>
+      <li><strong><a href="/orlando/social-media-videos/">Social media videos</a>:</strong> planned, filmed, edited and captioned for each platform.</li>
+      <li><strong><a href="/services/video-podcasts/">Video podcasts</a>:</strong> an hour of real conversation, made into a show and clips.</li>
+      <li><strong><a href="/services/branding/">Branding</a>:</strong> a look and a voice that stay the same everywhere people meet you.</li>
+      <li><strong><a href="/services/email-marketing/">Email marketing</a>:</strong> campaigns and follow-ups that sound like you wrote them.</li>
+      <li><strong><a href="/services/automation/">Automation</a>:</strong> replies, reminders and review requests that do not depend on someone remembering.</li>
+    </ul>
+    <h2>Why we start with a conversation</h2>
+    <p>You already explain your work better than any ad could. So we record you talking about it, with no script, and build from there. The same conversation can become a video, a social post, an email and a page on your site that answers a real question.</p>
+    <p>That keeps your marketing in your own words, and it means you are not starting from a blank page for every channel.</p>
+    <h2>How it works</h2>
+    <p><strong>We look at where you stand.</strong> Your site, your Google Business Profile, your social media and what happens when someone reaches out.</p>
+    <p><strong>We pick what comes first.</strong> You get a short plan with the work that matters most now, and what can wait.</p>
+    <p><strong>We make it.</strong> We film, write, design and build. You approve each piece.</p>
+    <p><strong>We keep improving it.</strong> We look at your real numbers together and decide the next move.</p>
+    <h2>Digital marketing for Orlando businesses, by industry</h2>
+    <ul>
+      <li><a href="/who-we-help/dentists/">Dentists</a></li>
+      <li><a href="/who-we-help/doctors-and-medical-practices/">Doctors and medical practices</a></li>
+      <li><a href="/who-we-help/med-spas/">Med spas</a></li>
+      <li><a href="/who-we-help/longevity-centers/">Longevity centers</a></li>
+      <li><a href="/who-we-help/wellness-brands/">Wellness brands</a></li>
+      <li><a href="/who-we-help/gyms/">Gyms</a>, <a href="/who-we-help/shops/">shops</a> and <a href="/who-we-help/founders/">founders</a></li>
+    </ul>
+    <h2>How to choose a digital marketing agency in Orlando</h2>
+    <p>Whoever you talk to, ask these before you sign:</p>
+    <ul>
+      <li>Who will do the work, and who will I talk to?</li>
+      <li>Can I see work you made for businesses like mine?</li>
+      <li>Will I own my website, my content and my accounts?</li>
+      <li>Do I approve things before they go out?</li>
+      <li>How will you show me what you did and whether it is working?</li>
+    </ul>
+    <p>Be careful with anyone who promises a number one ranking or a set number of new customers.</p>
+    <h2>When we are the right fit</h2>
+    <p>We work best with owners who are the face of the business and are willing to talk on camera. If you only want paid ads managed, or you want marketing with nobody from the business in it, another agency will suit you better.</p>
+    <p>Mostly need content? See our <a href="/orlando/content-agency/">Orlando content agency</a> page. We are based in <a href="/orlando/">Orlando</a> and also work with owners in <a href="/tampa/">Tampa</a>, <a href="/daytona-beach/">Daytona Beach</a>, <a href="/miami/">Miami</a> and <a href="/austin/">Austin</a>.</p>
+  </div><Go rv /></div></section>
+  <WorkStrip slot="work" heading="Work from our Orlando studio" />
+</Page>

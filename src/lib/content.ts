@@ -102,6 +102,7 @@ export async function getAllPages(): Promise<PageRef[]> {
     ...services.map((s) => ({ url: serviceUrl(s.id), title: s.data.title, line: s.data.line })),
     { url: '/orlando/video-content/', title: 'Video content in Orlando', line: 'A video content studio for Orlando businesses: reels, video podcasts, testimonials and brand videos, filmed and edited for you' },
     { url: '/orlando/social-media-videos/', title: 'Social media videos in Orlando', line: 'Who can create videos for your social media in Orlando: reels, TikToks, Shorts and LinkedIn videos, planned, filmed, edited and captioned for you' },
+    { url: '/orlando/digital-marketing-agency/', title: 'Digital marketing agency in Orlando', line: 'One Orlando team for video, social media, SEO, websites, branding, email and automation' },
     { url: '/orlando/content-agency/', title: 'Content agency in Orlando', line: 'Content creation for Orlando businesses: video podcasts, social media content, content days and media days' },
     { url: '/services/on-location-video-podcasts/', title: 'On-location video podcasts', line: 'Recorded at your office, clinic, shop or home in Orlando and Central Florida' },
     { url: '/work/', title: 'Work', line: 'Video podcasts and social content, sorted by industry.' },
