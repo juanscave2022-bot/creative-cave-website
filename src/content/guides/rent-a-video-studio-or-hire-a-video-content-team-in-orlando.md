@@ -63,4 +63,4 @@ A rental gives you a space and a block of time. What you leave with is raw foota
 
 We are a [video content studio in Orlando](/orlando/video-content/), on the team side of this choice. You have a real conversation, with no script. We bring the crew, cameras, lights and microphones, film at your place or in a studio space, then edit, caption and size every video. Nothing goes out until you approve it.
 
-If you are not sure what to film first, read [content day vs media day](/learn/content-day-vs-media-day/).
+If the videos are for your social media, see [who can create social media videos in Orlando](/orlando/social-media-videos/). If you are not sure what to film first, read [content day vs media day](/learn/content-day-vs-media-day/).

@@ -19,6 +19,7 @@ const social: Item = { title: 'Social content', line: 'Clips and posts cut for e
 const automation: Item = { title: 'Automation', line: 'Follow-ups and handoffs that run on their own', href: '/services/automation/', icon: 'i-loop' };
 const agentic: Item = { title: 'Agentic workflows', line: 'Designed to optimize your digital marketing', href: '/services/agentic-workflows/', icon: 'i-flow' };
 const videoContent: Item = { title: 'Video content in Orlando', line: 'Reels, testimonials and brand videos, filmed and edited for you', href: '/orlando/video-content/', icon: 'i-play' };
+const socialVideos: Item = { title: 'Social media videos in Orlando', line: 'Who can create them, and how it works', href: '/orlando/social-media-videos/', icon: 'i-play' };
 const orlando: Item = { title: 'Orlando', line: 'Where we are based', href: '/orlando/', icon: 'i-search' };
 const who: Item = { title: 'Who we help', line: 'The kinds of businesses we know best', href: '/who-we-help/', icon: 'i-check' };
 
@@ -152,7 +153,7 @@ export const OWNER_QUESTIONS: OwnerQuestion[] = [
       { q: 'Can you run my social media accounts for me?', a: 'Yes. On our fullest plan, we run your social channels for you. On every plan, nothing posts until you approve it.' },
     ],
     services: ['social-content-at-volume', 'video-podcasts', 'content-days'],
-    more: [social, podcasts, work],
+    more: [socialVideos, social, podcasts, work],
   },
   {
     id: 'what-is-ai-automation-for-a-small-business', icon: 'i-loop', crumb: 'AI automation',

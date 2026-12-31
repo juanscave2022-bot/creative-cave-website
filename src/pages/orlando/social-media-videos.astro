@@ -1,0 +1,113 @@
+---
+// Orlando social media videos: a search page that answers "who can create videos for our social media in Orlando".
+// Builder draft for Lola to review. No prices, no turnaround, no results.
+import Go from '../../components/Go.astro';
+import Page from '../../components/Page.astro';
+import Art from '../../components/Art.astro';
+import RowList from '../../components/RowList.astro';
+import WorkStrip from '../../components/work/WorkStrip.astro';
+import { getAreas } from '../../lib/content';
+import { serviceNode } from '../../lib/schema';
+const path = '/orlando/social-media-videos/';
+const title = 'Social media video production';
+const description = 'Who can create videos for your social media in Orlando? Creative Cave plans, films, edits and captions reels, TikToks, Shorts and LinkedIn videos for you.';
+const areas = await getAreas();
+const ways = [
+  { title: 'Content days', line: 'A batch of short videos from one planned day', href: '/services/content-days/', icon: 'i-cal' },
+  { title: 'Video podcasts', line: 'One hour of conversation, cut into clips', href: '/services/video-podcasts/', icon: 'i-mic' },
+  { title: 'Media days', line: 'Testimonials, your team and your space', href: '/services/media-days/', icon: 'i-cam' },
+  { title: 'Social content at volume', line: 'Clips and posts cut for each platform', href: '/services/social-content-at-volume/', icon: 'i-grid' },
+];
+const guides = [
+  { title: 'What done-for-you content includes', line: 'What to expect and what to check first', href: '/learn/what-does-done-for-you-social-media-content-include/', icon: 'i-check' },
+  { title: 'How often to post', line: 'A pace you can keep in your busiest months', href: '/learn/everything-you-need-to-know/how-often-should-a-small-business-post-on-social-media/', icon: 'i-cal' },
+  { title: 'Content day or media day', line: 'Which kind of filming day you need', href: '/learn/content-day-vs-media-day/', icon: 'i-loop' },
+  { title: 'Rent a studio or hire a team', line: 'Which one fits your business', href: '/learn/rent-a-video-studio-or-hire-a-video-content-team-in-orlando/', icon: 'i-cam' },
+];
+const points = [
+  'Reels, TikToks, YouTube Shorts, and LinkedIn and Facebook videos',
+  'We plan, film, edit, caption and size every video',
+  'Filmed at your business or in a studio space, with our crew and gear',
+  'You and your team on camera, with no script to memorize',
+  'Nothing goes out until you approve it',
+];
+const faq = [
+  { q: 'Who can create videos for our social media in Orlando?', a: 'Creative Cave can. We are based in Orlando, FL, and we plan, film, edit and caption social media videos for local businesses. Freelance videographers, production companies and in-house staff can make them too. The right pick depends on how often you post and how much of the work you want to hand off.' },
+  { q: 'Can you film at our business?', a: 'Yes. We bring the crew, cameras, lights and microphones to your office, clinic, shop or gym in Orlando and across Central Florida. If your space does not work for filming, we help you find a studio space.' },
+  { q: 'Which platforms do you make videos for?', a: 'Instagram, TikTok, YouTube, LinkedIn and Facebook. Each video is cut and captioned for the way people use that platform.' },
+  { q: 'Do you post the videos for us?', a: 'Once you approve a video, we can schedule it. On our fullest plan we run your social channels for you. On every plan, nothing posts without your yes.' },
+  { q: 'Do we need to come up with the ideas?', a: 'No. We plan the videos with you, starting with the questions your customers ask, what you want to be known for and what is coming up on your calendar.' },
+  { q: 'What if nobody on our team likes being on camera?', a: 'Most people are nervous at first. There are no lines to memorize. You have a normal conversation about work you already know, and we keep the best parts.' },
+  { q: 'How much do social media videos cost in Orlando?', a: 'It depends on how often we film, where we film and how much we handle after. Fill out the partner application and Juan will go over the cost with you on a call before you commit to anything.' },
+];
+---
+<Page path={path} title="Social Media Video Production in Orlando, FL | Creative Cave" description={description}
+  crumbs={[{ name: 'Orlando', url: '/orlando/' }, { name: 'Social media videos', url: path }]}
+  eyebrow="Orlando, FL" heading="Who can create videos for our social media in Orlando?" headingEm="We can."
+  lede="Creative Cave makes social media videos for Orlando businesses. We plan them with you, film them, edit them and add the captions. You show up, talk and approve."
+  faq={faq} relatedServices={['social-content-at-volume', 'content-days', 'video-podcasts', 'media-days']}
+  schema={[serviceNode(path, title, description, areas.map((a) => a.data.title))]}>
+  <section class="sec sec--tight"><div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">At a glance</span>
+      <h2>Social media videos, <em>made for you.</em></h2>
+      <ul class="checks">{points.map((p) => <li>{p}</li>)}</ul>
+      <Go />
+    </div>
+    <Art art="m-calendar" motion />
+  </div></section>
+  <WorkStrip slot="work" heading="Social media videos we've made" type="social" />
+  <section class="sec sec--tight"><div class="wrap"><div class="how rv prose prose--wide">
+    <h2>Your options for social media videos in Orlando</h2>
+    <p>Four kinds of people can make videos for your social media. Here is what each one is good at, and what stays on your plate.</p>
+    <table>
+      <thead><tr><th>Who</th><th>Good fit when</th><th>What you still do</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Someone on your team</strong></td><td>You want quick, casual videos from the day to day</td><td>Ideas, filming, editing and keeping it going</td></tr>
+        <tr><td><strong>A freelance videographer</strong></td><td>You know what you want filmed and need a skilled pair of hands</td><td>Often the plan, the captions and the posting</td></tr>
+        <tr><td><strong>A video production company</strong></td><td>You need one big piece, like a commercial</td><td>Often the week to week videos after it</td></tr>
+        <tr><td><strong>A content studio like Creative Cave</strong></td><td>You need steady videos and have no hours left to make them</td><td>Being on camera and approving the work</td></tr>
+      </tbody>
+    </table>
+    <h2>How social media video production works with us</h2>
+    <p><strong>We plan it with you.</strong> We list the questions your customers ask, the services you want to talk about and the people who should be on camera.</p>
+    <p><strong>We film it.</strong> Sometimes that is a <a href="/services/content-days/">content day</a> with a list of short videos. Sometimes it is an hour of conversation that we cut into clips.</p>
+    <p><strong>We edit it.</strong> Every video gets captions, a clear opening and the right shape for where it is going.</p>
+    <p><strong>You approve it.</strong> You see each video first. After your yes, it gets scheduled.</p>
+    <h2>Social media videos we can make for your business</h2>
+    <ul>
+      <li><strong>Answers to common questions.</strong> The ones your front desk hears every day.</li>
+      <li><strong>Meet the team.</strong> The people a customer will see when they walk in.</li>
+      <li><strong>Behind the scenes.</strong> How the work gets done and what your space looks like.</li>
+      <li><strong>Customer stories.</strong> Told by the customer, with a signed release.</li>
+      <li><strong>Your point of view.</strong> The things you wish more people knew about your field.</li>
+      <li><strong>News and events.</strong> A new location, a new service or a day worth sharing.</li>
+    </ul>
+    <h2>One video, made for each platform</h2>
+    <ul>
+      <li><strong>Instagram Reels, TikTok and YouTube Shorts:</strong> vertical, captioned, with the point up front.</li>
+      <li><strong>LinkedIn:</strong> a clear idea from the owner, made for people who may be watching at work with the sound off.</li>
+      <li><strong>Facebook:</strong> local faces, events and stories your regulars will want to share.</li>
+      <li><strong>YouTube:</strong> the longer conversation, for people who want the whole answer.</li>
+    </ul>
+    <h2>What to ask before you hire anyone</h2>
+    <ul>
+      <li>Can I see videos you made for businesses like mine?</li>
+      <li>Who comes up with the ideas?</li>
+      <li>Are editing and captions included?</li>
+      <li>Do I approve every video before it is posted?</li>
+      <li>Who owns the footage?</li>
+      <li>Will you film at our location?</li>
+    </ul>
+    <h2>Who we make social media videos for</h2>
+    <p>Mostly owners who are the face of their business: <a href="/who-we-help/med-spas/social-media-content/">med spas</a>, <a href="/who-we-help/longevity-centers/">longevity centers</a>, <a href="/who-we-help/dentists/">dentists</a>, <a href="/who-we-help/wellness-brands/social-media-content/">wellness brands</a>, medical practices, gyms, shops and founders. See everyone <a href="/who-we-help/">we help</a>.</p>
+    <p>We film in Orlando, Winter Park, Lake Nona, Dr. Phillips, Windermere, Winter Garden, Ocoee and the rest of Central Florida.</p>
+    <p>Need more than social? See all the <a href="/orlando/video-content/">video content we make in Orlando</a>, or what our <a href="/orlando/content-agency/">Orlando content agency</a> handles.</p>
+  </div><Go rv /></div></section>
+  <section class="sec sec--tight" aria-label="Ways to make social media videos, and guides"><div class="wrap">
+    <div class="lanes lanes--2">
+      <RowList title="Ways we make them" line="Pick one, or start with a call." tone="content" items={ways} />
+      <RowList title="Guides" line="Plain answers from the studio." tone="brand" items={guides} />
+    </div>
+  </div></section>
+</Page>
